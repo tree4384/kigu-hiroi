@@ -11,6 +11,9 @@
 2. `python3 tools/mksw.py` を実行する(sw.js の保存ファイル一覧を作り直し、CACHE の番号を1つ上げる。iPhoneのホーム画面アプリに新しい版を届けるため。写真や js を足したときも必ず)。
 3. main にコミットして push(作業用の枝があればそこにも)。
 4. アーティファクトにも index.html を上げる(ファイル数の上限 512 に注意。sw.js・manifest・アイコンはアーティファクトには不要)。
+5. Googleドライブにバックアップ(タイチの希望。ほかのアプリと同じ「00.アプリ」フォルダ、id 1YQsuz4azDN_XaxXajJh1gUxzXai6UOeC):
+   `python3 tools/backup.py <作業フォルダ>` で zip を作る(写真が多く、ドライブの接続の上限 約7MB を超えるので 6MB 以下ずつに分ける。名前は 配線器具拾い_<日時>_<更新番号>_<n>of<N>.zip)。
+   Google Drive の create_file に base64Content を「sha256:<ハッシュ>:<zipの絶対パス>」で渡して上げる(中身は書き写さない)。上げ終わったら、前の版の 配線器具拾い_*.zip をゴミ箱へ。
 
 ## オフライン(GitHub Pages のみ)
 - index.html の先頭のスクリプトが、github.io / localhost で開いたときだけ manifest・アイコンを付けて sw.js を登録する。アーティファクトでは何もしない。
