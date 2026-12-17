@@ -4,6 +4,18 @@
 - ウェブアプリ: GitHub Pages(https://tree4384.github.io/kigu-hiroi/、main の直下)。タイチの希望(2026-12-17)で、写真ごと一般公開。
 - 同じ中身を Claude のアーティファクト(https://claude.ai/artifact/YRhUHbLXkb1oVFGNCxjX6A)にも置いている。
 アプリを直したら、main にコミットして push し、アーティファクトも同じ中身で更新する。
+- タイチの方針(2026-12-17): アプリは形ができたら GitHub に移す(オフラインで使うため)。こちらが本体。
+
+## 更新の手順
+1. index.html などを直す。
+2. `python3 tools/mksw.py` を実行する(sw.js の保存ファイル一覧を作り直し、CACHE の番号を1つ上げる。iPhoneのホーム画面アプリに新しい版を届けるため。写真や js を足したときも必ず)。
+3. main にコミットして push(作業用の枝があればそこにも)。
+4. アーティファクトにも index.html を上げる(ファイル数の上限 512 に注意。sw.js・manifest・アイコンはアーティファクトには不要)。
+
+## オフライン(GitHub Pages のみ)
+- index.html の先頭のスクリプトが、github.io / localhost で開いたときだけ manifest・アイコンを付けて sw.js を登録する。アーティファクトでは何もしない。
+- sw.js(tools/sw.template.js から作る): 最初に全ファイル(写真486枚を含む)を保存。ページ本体はネット優先(4秒で保存版)、ほかは保存版優先。
+- 保存先: アーティファクトは Claude の db、GitHub Pages は端末の localStorage(両者のデータは別)。CSV は Pages では共有メニュー/ダウンロードで保存。
 
 ## 方針
 - 表記はビジネス用語・漢字表記にそろえる(例: 使用場所・数量・拾い出し・組合せ作成・キャンセル・該当品なし)。です・ます調。くだけた言い回しは使わない。

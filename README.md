@@ -10,7 +10,10 @@
 - `amx.js` … アメリカン電機 全品番(517品番)のデータ
 - `phx1.js`〜`phx18.js` … 器具・部品の写真データ(base64)
 - `ph/` … 写真ファイル
-- `tools/` … データ作成用スクリプト(`build_amx.py`、`spxfix.py`)
+- `sw.js` … オフライン用(`tools/mksw.py` で作る)、`manifest.webmanifest`・`icon-*.png` … ホーム画面アプリ用
+- `tools/` … データ作成用スクリプト(`build_amx.py`、`spxfix.py`、`mksw.py`、`mkicon.py`)
+
+iPhone では Safari で開き、共有ボタン →「ホーム画面に追加」で、電波がなくても使えます。
 
 ## URL
 https://tree4384.github.io/kigu-hiroi/

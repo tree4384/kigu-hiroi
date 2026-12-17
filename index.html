@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
+<script>/* GitHub Pages で開いたときだけ: ホーム画面アプリの設定とオフライン保存(sw.js)。Claude のアーティファクトでは使わない */
+if(/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){for(const[r,h]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}for(const[n,c]of[['theme-color','#0c7380'],['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title','器具拾い']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの型番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の下の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーカタログから切り抜いた器具の写真と品番を表示(パナソニック・神保電器・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
@@ -618,7 +620,8 @@ $('csv').onclick=async()=>{const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v
 /* ---- 読み込み ---- */
 const start=()=>{S.places.sort((a,b)=>a.ord-b.ord);if(!P())cur=S.places[0]?.id||null;if(!allSer().includes(S.sel.k))S.sel={k:'pf',t:'モダン',c:'ホワイト'};ready=true;note('');render()};
 const local=()=>{try{const o=JSON.parse(localStorage.getItem(LS));if(o)S={...S,...o}}catch{}start()};
-async function boot(){if(!window.claude?.use)return local();
+async function boot(){if(!window.claude?.use){ // アーティファクト以外(GitHub Pages など): CSV は共有メニューかダウンロードで保存
+  dl={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};$('csv').hidden=false;return local()}
   claude.use('downloads').then(d=>{dl=d;$('csv').hidden=!d}).catch(()=>{});
   const slow=setTimeout(()=>{if(!ready)note('保存データに接続できていません。通信状態を確認し、しばらくお待ちください')},10000);
   try{db=await claude.use('db')}catch{db=null}
