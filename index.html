@@ -558,7 +558,7 @@ $('symIn').oninput=()=>{$('symMsg').hidden=true};
 $('tiles').addEventListener('input',e=>{if(e.target.id==='xfq'){XF.q=e.target.value;xfApply()}});$('tiles').addEventListener('keydown',e=>{if(e.target.id==='xfq'&&e.key==='Enter')e.target.blur()});
 $('job').oninput=e=>{S.job=e.target.value;saveMeta()};
 $('pname').oninput=e=>{const p=needPlace();p.name=e.target.value;savePl(p);const b=$('chips').querySelector('[aria-pressed=true] span');if(b)b.textContent=p.name||'使用場所'+(S.places.indexOf(p)+1)};
-function twice(b,f){if(b.classList.contains('arm'))return f();b.classList.add('arm');b.textContent='再タップで削除';setTimeout(()=>{if(b.classList.contains('arm')){b.classList.remove('arm');b.textContent='削除'}},3000)}
+function twice(b,f){if(b.classList.contains('arm'))return f();b.classList.add('arm');b.textContent='削除確定';setTimeout(()=>{if(b.classList.contains('arm')){b.classList.remove('arm');b.textContent='削除'}},3000)}
 $('pcopy').onclick=()=>{const p=P(),q={id:uid(),name:plName(p)+'(複製)',ord:Date.now(),rows:p.rows.map(r=>({...r,id:uid()}))};S.places.push(q);cur=q.id;savePl(q);render()};
 $('pdel').onclick=e=>twice(e.target,()=>{const p=P(),i=S.places.indexOf(p);S.places.splice(i,1);cur=S.places[Math.max(0,i-1)]?.id||null;savePl(p);render()});
 $('serDel').onclick=e=>twice(e.target,()=>{const k=catK,used=S.places.some(p=>p.rows.some(r=>r.k===k));if(used){$('catNote').textContent='このシリーズは拾い出しで使用中のため削除できません。';draw.cat&&($('serDel').className='mini ng',$('serDel').textContent='削除');return}delete S.cat[k];if(S.sel.k===k)S.sel={k:'pf',t:'モダン',c:'ホワイト'},saveMeta();catK='pf';saveCat(k);render()});
