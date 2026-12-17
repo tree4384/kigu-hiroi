@@ -2,23 +2,22 @@
 
 配線器具拾いアプリです。持ち主はタイチ。
 - ウェブアプリ: GitHub Pages(https://tree4384.github.io/kigu-hiroi/、main の直下)。タイチの希望(2026-12-17)で、写真ごと一般公開。
-- 同じ中身を Claude のアーティファクト(https://claude.ai/artifact/YRhUHbLXkb1oVFGNCxjX6A)にも置いている。
-アプリを直したら、main にコミットして push し、アーティファクトも同じ中身で更新する。
+- Claude のアーティファクト版は 2026-12-18 にタイチの希望で削除した(GitHub 版だけ)。
+アプリを直したら、main にコミットして push する。
 - タイチの方針(2026-12-17): アプリは形ができたら GitHub に移す(オフラインで使うため)。こちらが本体。
 
 ## 更新の手順
 1. index.html などを直す。
 2. `python3 tools/mksw.py` を実行する(sw.js の保存ファイル一覧を作り直し、CACHE の番号を1つ上げる。iPhoneのホーム画面アプリに新しい版を届けるため。写真や js を足したときも必ず)。
 3. main にコミットして push(作業用の枝があればそこにも)。
-4. アーティファクトにも index.html を上げる(ファイル数の上限 512 に注意。sw.js・manifest・アイコンはアーティファクトには不要)。
-5. Googleドライブにバックアップ(タイチの希望。ほかのアプリと同じ「00.アプリ」フォルダ、id 1YQsuz4azDN_XaxXajJh1gUxzXai6UOeC):
+4. Googleドライブにバックアップ(タイチの希望。ほかのアプリと同じ「00.アプリ」フォルダ、id 1YQsuz4azDN_XaxXajJh1gUxzXai6UOeC):
    `python3 tools/backup.py <作業フォルダ>` で zip を作る(写真が多く、ドライブの接続の上限 約7MB を超えるので 6MB 以下ずつに分ける。名前は 配線器具拾い_<日時>_<更新番号>_<n>of<N>.zip)。
    Google Drive の create_file に base64Content を「sha256:<ハッシュ>:<zipの絶対パス>」で渡して上げる(中身は書き写さない)。上げ終わったら、前の版の 配線器具拾い_*.zip をゴミ箱へ。
 
 ## オフライン(GitHub Pages のみ)
-- index.html の先頭のスクリプトが、github.io / localhost で開いたときだけ manifest・アイコンを付けて sw.js を登録する。アーティファクトでは何もしない。
+- index.html の先頭のスクリプトが、github.io / localhost で開いたときだけ manifest・アイコンを付けて sw.js を登録する。
 - sw.js(tools/sw.template.js から作る): 最初に全ファイル(写真486枚を含む)を保存。ページ本体はネット優先(4秒で保存版)、ほかは保存版優先。
-- 保存先: アーティファクトは Claude の db、GitHub Pages は端末の localStorage(両者のデータは別)。CSV は Pages では共有メニュー/ダウンロードで保存。
+- 保存先: 端末の localStorage。CSV は共有メニュー/ダウンロードで保存(window.claude がある画面では Claude の db を使うコードも残っている)。
 
 ## 方針
 - 表記はビジネス用語・漢字表記にそろえる(例: 使用場所・数量・拾い出し・組合せ作成・キャンセル・該当品なし)。です・ます調。くだけた言い回しは使わない。
