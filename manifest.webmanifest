@@ -1,6 +1,9 @@
 {
+  "id": "./",
   "name": "配線器具拾い",
   "short_name": "器具拾い",
+  "description": "図面の記号と数量から、配線器具の品番と数量を集計します",
+  "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
