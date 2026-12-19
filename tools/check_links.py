@@ -61,7 +61,7 @@ def check(e, delay, tmp):
         return 'fail', '検索ページ(品番のページではない)'
     if 'dbook' in url:
         return 'catalog', 'カタログ掲載頁(品番ごとのページが無い品番)'
-    st, eff, ct, b, err = fetch(url, delay, tmp, head='/cad/file/' in url)  # PDF は先頭1KBだけ
+    st, eff, ct, b, err = fetch(url, delay, tmp, head='/cad/file/' in url or url.endswith('.pdf'))  # PDF は先頭1KBだけ
     if st not in ('200', '206'):
         return 'fail', f'HTTP {st} {err}'.strip()
     if m == 'パナソニック':
@@ -89,6 +89,15 @@ def check(e, delay, tmp):
         if '/cad/file/' in url:
             ok = b[:4] == b'%PDF' or 'pdf' in ct
             return ('ok' if ok else 'fail'), f'{ct} {len(b)}bytes'
+    if m == '明工社':  # 2026-12-19: 品番別製品図(PDF) か、図面データの品番検索(結果の表にその品番があること)
+        if url.endswith('.pdf'):
+            ok = b[:4] == b'%PDF' or 'pdf' in ct
+            return ('ok' if ok else 'fail'), f'{ct} {len(b)}bytes'
+        if '/data/drowing/' in url:
+            import unicodedata
+            t = unicodedata.normalize('NFKC', txt(b))
+            ok = re.search(r'(?<![A-Za-z0-9-])' + re.escape(base) + r'(?![A-Za-z0-9])', t) is not None
+            return ('ok' if ok else 'fail'), ('検索結果に品番あり' if ok else '検索結果に品番なし')
     return 'fail', '確かめ方が未定義のメーカー・URL'
 
 
@@ -98,7 +107,7 @@ def main():
     ap.add_argument('--maker')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--delay', type=float, default=0.6)
-    ap.add_argument('--out', default='check_links_result.json')
+    ap.add_argument('--out', default=os.path.join(tempfile.gettempdir(), 'check_links_result.json')  # リポジトリに結果を残さない)
     a = ap.parse_args()
     codes = json.load(open(a.codes, encoding='utf-8'))
     if a.maker:

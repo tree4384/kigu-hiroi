@@ -1,0 +1,2349 @@
+{
+ "maker": "明工社",
+ "catalog": "明工社 総合カタログ 2026-2027",
+ "catalogPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/01/2026-2027-meiko-catalog_s.pdf",
+ "catalogPageUrl": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/01/2026-2027-meiko-catalog_s.pdf#page={印刷ページ+1}",
+ "devices": [
+  {
+   "code": "MR2770W",
+   "name": "角形コンセント(送り端子なし)",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 290,
+   "screw": "M4",
+   "mounting": "取付穴ピッチ35.5",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2770W.pdf"
+   ],
+   "drawingTitle": "角形コンセント（送り端子なし）"
+  },
+  {
+   "code": "MR2732W",
+   "name": "角形コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 305,
+   "screw": "M4",
+   "mounting": "取付穴ピッチ35.5",
+   "note": "送り端子付",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2732W.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2732W.pdf"
+   ],
+   "drawingTitle": "角形コンセント"
+  },
+  {
+   "code": "MR2741W",
+   "name": "ダブルコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 490,
+   "screw": "M4",
+   "mounting": "取付穴 31×57",
+   "note": "送り端子付。2026-06-02 受注一時中止→生産再開のお知らせあり(サイトのお知らせ)",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2741W.zip"
+   ],
+   "drawingTitle": "ダブルコンセント（白）"
+  },
+  {
+   "code": "MR2775W",
+   "name": "トリプルコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 785,
+   "screw": "M4",
+   "mounting": "取付穴 31×73",
+   "note": "送り端子付",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2775W.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2775W.pdf"
+   ],
+   "drawingTitle": "トリプルコンセント（白）"
+  },
+  {
+   "code": "MR2755",
+   "name": "エレガントコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 430,
+   "screw": "M4",
+   "mounting": "取付穴 43×46",
+   "note": "送り端子付・3M端子",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2755.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2755.pdf"
+   ],
+   "drawingTitle": "エレガントコンセント"
+  },
+  {
+   "code": "MR2756",
+   "name": "エレガントダブルコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 670,
+   "screw": "M4",
+   "mounting": "取付穴 43×60",
+   "note": "送り端子付・3M端子",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2756.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2756.pdf"
+   ],
+   "drawingTitle": "エレガントダブルコンセント"
+  },
+  {
+   "code": "MR2776",
+   "name": "エレガントトリプルコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 1160,
+   "screw": "M4",
+   "mounting": "取付穴 43×68",
+   "note": "送り端子付・3M端子",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2776.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2776.pdf"
+   ],
+   "drawingTitle": "エレガントトリプルコンセント"
+  },
+  {
+   "code": "ME2726W",
+   "name": "接地コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 490,
+   "screw": "M4",
+   "mounting": "取付穴 25×36",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2726W.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2726W.pdf"
+   ],
+   "drawingTitle": "15A125V 接地コンセント"
+  },
+  {
+   "code": "ME2746W",
+   "name": "接地ダブルコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 785,
+   "screw": "M4",
+   "mounting": "取付穴 31×74",
+   "note": "送り端子付",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2746W.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2746W.pdf"
+   ],
+   "drawingTitle": "15A 125V 接地ダブルコンセント"
+  },
+  {
+   "code": "ME2743W",
+   "name": "接地ダブルコンセントアースターミナル付",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 970,
+   "screw": "M4",
+   "mounting": "取付穴 31×74",
+   "note": "送り端子付",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/ME2743W.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2743W.zip"
+   ],
+   "drawingTitle": "接地ダブルコンセント アースターミナル付"
+  },
+  {
+   "code": "ME8641",
+   "name": "接地ダブルコンセント(仮設用)",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 1050,
+   "mounting": "取付穴 100×33",
+   "note": "送り端子付・ML端子(速結端子)。仮設用",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME8641.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME8641.pdf"
+   ],
+   "drawingTitle": "接地ダブルコンセント(仮設用)"
+  },
+  {
+   "code": "ME8631",
+   "name": "抜け止め接地ダブルコンセント(仮設用)",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P(抜け止め)",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 1440,
+   "mounting": "取付穴 100(50+50)×33",
+   "note": "送り端子付・ML端子(速結端子)。仮設用",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME8631.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME8631.pdf"
+   ],
+   "drawingTitle": "抜け止め接地ダブルコンセント（仮設用）"
+  },
+  {
+   "code": "MR2757",
+   "name": "15A/20A エレガントコンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 670,
+   "screw": "M4",
+   "mounting": "取付穴 36(縦5ずれ)",
+   "note": "15A/20A兼用。サイトのお知らせ: 2026-11-11より生産再開・受注停止解除",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2757.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2757.pdf"
+   ],
+   "drawingTitle": "15A/20A エレガントコンセント"
+  },
+  {
+   "code": "ME2759",
+   "name": "15A/20A エレガント接地コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。W付きは白を示すと思われるが、文字では色の表記なし",
+   "plates": [],
+   "price": 785,
+   "screw": "M4",
+   "mounting": "取付穴 36(縦5ずれ)",
+   "note": "15A/20A兼用。サイトのお知らせ: 2026-11-11より生産再開・受注停止解除",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2759.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2759.pdf"
+   ],
+   "drawingTitle": "15A/20Aエレガント接地コンセント"
+  },
+  {
+   "code": "MR3020",
+   "name": "エレガントタンブラスイッチ(片切)",
+   "type": "露出スイッチ",
+   "poles": "片切",
+   "a": "10",
+   "v": "300",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。文字では色の表記なし",
+   "plates": [],
+   "price": 430,
+   "screw": "M4",
+   "mounting": "取付穴ピッチ35.5×35.5 / 外形49.3×49.3×27.5",
+   "form": "switch",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3020.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3020.pdf"
+   ],
+   "drawingTitle": "エレガントタンブラスイッチ(片切)"
+  },
+  {
+   "code": "MR3021",
+   "name": "エレガントタンブラスイッチ(3路)",
+   "type": "露出スイッチ",
+   "poles": "3路",
+   "a": "10",
+   "v": "300",
+   "mount": "露出",
+   "page": "P.100",
+   "color": "白",
+   "colorSrc": "写真(白)。文字では色の表記なし",
+   "plates": [],
+   "price": 775,
+   "screw": "M4",
+   "mounting": "取付穴ピッチ35.5×35.5 / 外形49.3×49.3×27.5",
+   "form": "switch",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3021.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3021.pdf"
+   ],
+   "drawingTitle": "エレガントタンブラスイッチ(3路)"
+  },
+  {
+   "code": "MR2751",
+   "name": "3P 15A 角形コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "3P",
+   "a": "15",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 750,
+   "screw": "M4",
+   "mounting": "取付穴 37×37",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2751.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2751.pdf"
+   ],
+   "drawingTitle": "3P 15A 角形コンセント"
+  },
+  {
+   "code": "MR2752",
+   "name": "接地3P 15A 角形コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地3P",
+   "a": "15",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 900,
+   "screw": "M4",
+   "mounting": "取付穴 37×37",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2752.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2752.pdf"
+   ],
+   "drawingTitle": "接地3P 15A 角形コンセント"
+  },
+  {
+   "code": "MR2739",
+   "name": "接地3P 50A コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地3P",
+   "a": "50",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒(本体)・白(器台)",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 7770,
+   "screw": "M5",
+   "mounting": "取付穴 80 / 35・50",
+   "note": "在庫◆。ご注意: 本体器台が磁器製で取付ねじ穴位置に多少の誤差あり",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2739.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2739.pdf"
+   ],
+   "drawingTitle": "接地3P 50A コンセント"
+  },
+  {
+   "code": "MR2747",
+   "name": "2P 20A 角形コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "取付穴 対角(50・33°)",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2747.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2747.pdf"
+   ],
+   "drawingTitle": "2P 20A 角形コンセント（黒）"
+  },
+  {
+   "code": "ME2760",
+   "name": "15A/20A 250V エレガント接地コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "白",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 970,
+   "screw": "M4",
+   "mounting": "取付穴 36(縦5ずれ)",
+   "note": "15A/20A兼用",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2760.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2760.pdf"
+   ],
+   "drawingTitle": "15A/20A 250V エレガント接地コンセント"
+  },
+  {
+   "code": "MR2748",
+   "name": "3P 20A 角形コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "3P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 980,
+   "screw": "M4",
+   "mounting": "取付穴 対角(45°)",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2748.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2748.pdf"
+   ],
+   "drawingTitle": "3P 20A 角形コンセント"
+  },
+  {
+   "code": "MR2749",
+   "name": "接地3P 20A 角形コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地3P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 1280,
+   "screw": "M4",
+   "mounting": "取付穴 45",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2749.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2749.pdf"
+   ],
+   "drawingTitle": "接地3P 20A 角形コンセント"
+  },
+  {
+   "code": "MR2711",
+   "name": "2P 30A コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "2P",
+   "a": "30",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒(本体)・白(器台)",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 2180,
+   "screw": "M4.5",
+   "mounting": "取付穴 φ55・30°",
+   "note": "在庫◆。ご注意: 本体器台が磁器製",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2711.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2711.pdf"
+   ],
+   "drawingTitle": "2P 30A コンセント"
+  },
+  {
+   "code": "ME8603W",
+   "name": "接地2P 30A コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地2P",
+   "a": "30",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "白",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 3980,
+   "screw": "圧着端子(R5.5-5)同梱",
+   "mounting": "取付穴 70×70(74)",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME8603W.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME8603W.pdf"
+   ],
+   "drawingTitle": "接地2P 30A 露出コンセント（白）"
+  },
+  {
+   "code": "MR2708",
+   "name": "3P 30A コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "3P",
+   "a": "30",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒(本体)・白(器台)",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 2550,
+   "screw": "M4.5",
+   "mounting": "取付穴 φ56・40°",
+   "note": "在庫◆。ご注意: 本体器台が磁器製",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2708.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2708.pdf"
+   ],
+   "drawingTitle": "3P 30A コンセント"
+  },
+  {
+   "code": "MR2722",
+   "name": "接地3P 30A コンセント",
+   "type": "平刃 露出コンセント",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.101",
+   "color": "黒(本体)・白(器台)",
+   "colorSrc": "写真。文字では色の表記なし",
+   "plates": [],
+   "price": 3680,
+   "screw": "M4.5",
+   "mounting": "取付穴 φ65",
+   "note": "在庫◆。ご注意: 本体器台が磁器製",
+   "form": "平刃 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2722.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2722.pdf"
+   ],
+   "drawingTitle": "接地3P 30A コンセント"
+  },
+  {
+   "code": "ME2860",
+   "name": "接地埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 570,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/02/ME2860.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/02/ME2860.zip"
+   ],
+   "drawingTitle": "15A 125V 接地埋込コンセント"
+  },
+  {
+   "code": "ME2817",
+   "name": "接地埋込ダブルコンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MFE6785"
+   ],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/ME2817.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2817.zip"
+   ],
+   "drawingTitle": "15A 125V接地埋込ダブルコンセント"
+  },
+  {
+   "code": "ME2859",
+   "name": "15A 250V 接地埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 800,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "ME2829のリニューアル品",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/02/ME2859.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/02/ME2859.zip"
+   ],
+   "drawingTitle": "15A 250V 接地埋込コンセント"
+  },
+  {
+   "code": "ME2830",
+   "name": "15A 250V 接地埋込ダブルコンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MFE6785"
+   ],
+   "price": 1250,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/ME2830.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2830.zip"
+   ],
+   "drawingTitle": "15A 250V 接地埋込ダブルコンセント"
+  },
+  {
+   "code": "MU2808-N",
+   "name": "3P 15A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "3P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 600,
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "MU2808-NはMU2808のリニューアル品",
+   "colorPair": "MU2808WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2808-N.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2808-N.pdf"
+   ],
+   "drawingTitle": "3P15A埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2808WW",
+   "name": "3P 15A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "3P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 600,
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "在庫が無くなり次第MU2808WW-Nにリニューアル(在庫△)",
+   "colorPair": "MU2808-N",
+   "form": "平刃 埋込コンセント"
+  },
+  {
+   "code": "MU2818",
+   "name": "接地3P 15A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2818WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2818.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2818.pdf"
+   ],
+   "drawingTitle": "接地3P 15A 埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2818WW",
+   "name": "接地3P 15A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "在庫△",
+   "colorPair": "MU2818",
+   "form": "平刃 埋込コンセント"
+  },
+  {
+   "code": "MU2804",
+   "name": "2P 20A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 750,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2804WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/MU2804.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/MU2804.pdf"
+   ],
+   "drawingTitle": "2P 20A 埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2804WW",
+   "name": "2P 20A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 750,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2804",
+   "form": "平刃 埋込コンセント"
+  },
+  {
+   "code": "MU2809",
+   "name": "3P 20A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 900,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2809WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2809.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2809.pdf"
+   ],
+   "drawingTitle": "3P 20A 埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2809WW",
+   "name": "3P 20A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 900,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2809",
+   "form": "平刃 埋込コンセント"
+  },
+  {
+   "code": "MU2821",
+   "name": "接地3P 20A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 980,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2821WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2821.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2821.pdf"
+   ],
+   "drawingTitle": "接地3P 20A 埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2821WW",
+   "name": "接地3P 20A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.102(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 980,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2821",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2821WW.pdf"
+   ],
+   "drawingTitle": "接地3P 20A 埋込コンセント（白）"
+  },
+  {
+   "code": "MU2813",
+   "name": "2P 30A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "2P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.103(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 1650,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2813.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2813.pdf"
+   ],
+   "drawingTitle": "2P 30A 埋込コンセント"
+  },
+  {
+   "code": "MU2814",
+   "name": "3P 30A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.103(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1027"
+   ],
+   "price": 3450,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "在庫◆",
+   "colorPair": "MU2814WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2814.zip"
+   ],
+   "drawingTitle": "3P 30A 埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2814WW",
+   "name": "3P 30A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.103(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1027"
+   ],
+   "price": 3450,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "在庫◆",
+   "colorPair": "MU2814",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2814WW.pdf"
+   ],
+   "drawingTitle": "3P 30A 埋込コンセント（白）"
+  },
+  {
+   "code": "MU2815",
+   "name": "接地3P 30A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.103(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1027"
+   ],
+   "price": 4200,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "colorPair": "MU2815WW",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2815.zip"
+   ],
+   "drawingTitle": "接地3P 30A 埋込コンセント（黒）"
+  },
+  {
+   "code": "MU2815WW",
+   "name": "接地3P 30A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.103(プレートはP.102 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1027"
+   ],
+   "price": 4200,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "note": "在庫△",
+   "colorPair": "MU2815",
+   "form": "平刃 埋込コンセント"
+  },
+  {
+   "code": "MU2822",
+   "name": "接地3P 50A 埋込コンセント",
+   "type": "平刃 埋込コンセント",
+   "poles": "接地3P",
+   "a": "50",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.103(プレートはP.102 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1027"
+   ],
+   "price": 9420,
+   "screw": "M5",
+   "mounting": "専用取付金具一体(連用枠なし)。取付ピッチ83.5(寸法図P.103)。3M端子",
+   "form": "平刃 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2822.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2822.pdf"
+   ],
+   "drawingTitle": "接地3P 50A 埋込コンセント",
+   "note": "在庫◆"
+  },
+  {
+   "code": "MH8712",
+   "name": "接地2P15A引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.82・P.112",
+   "nema": "L5-15R",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 960,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "受口の識別色 緑(125V)",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8712.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8712.pdf"
+   ],
+   "drawingTitle": ""
+  },
+  {
+   "code": "MH8722",
+   "name": "接地2P15A引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.82・P.112",
+   "nema": "L6-15R",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 1030,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "受口の識別色 オレンジ(250V)",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8722.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8722.pdf"
+   ],
+   "drawingTitle": ""
+  },
+  {
+   "code": "MH8714",
+   "name": "接地2P20A引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.82・P.112",
+   "nema": "L5-20R",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 1140,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "受口の識別色 緑(125V)",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8714.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8714.zip"
+   ],
+   "drawingTitle": "接地2P20A125V引掛埋込コンセント (L5-20R 準拠)",
+   "manual": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8714-1.pdf",
+   "drawingNote": "MH8714-1.pdf は図面ではなく MH8714・MH8724 共通の取扱説明書(検証で中身を確認)"
+  },
+  {
+   "code": "MH8724",
+   "name": "接地2P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.82・P.112",
+   "nema": "L6-20R",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 1140,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "受口の識別色 オレンジ(250V)",
+   "colorPair": "MH8724W",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8724.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8724.zip"
+   ],
+   "drawingTitle": "接地2P20A250V引掛埋込コンセント (L6-20R 準拠) 白",
+   "drawingNote": "MH8724-1.pdf は MH8724.pdf と同じファイル。図面は MH8724・MH8724W 共通(色は別表)"
+  },
+  {
+   "code": "MH8724W",
+   "name": "接地2P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.82・P.112",
+   "nema": "L6-20R",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 1140,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "白はWW でなく W(P.82・P.112 とも 300dpiで確認)",
+   "colorPair": "MH8724",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8724.pdf",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8724.zip"
+   ],
+   "drawingNote": "MH8724 と共通の図面(図面内に MH8724W・色は別表)"
+  },
+  {
+   "code": "MH8716",
+   "name": "接地2P30A引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "30",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.82・P.112",
+   "nema": "L5-30R",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 2210,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "新商品。プレート φ41.5 は P.113 TOPICS・P.157",
+   "form": "引掛 埋込コンセント(NEMA)"
+  },
+  {
+   "code": "MH2878",
+   "name": "接地2P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.83・P.112",
+   "nema": "L6-30R",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 2210,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "モデルチェンジ予定(P.22参照)",
+   "colorPair": "MH2878WW",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2878.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2878.pdf"
+   ],
+   "drawingTitle": "接地2P 30A 引掛埋込コンセント （L6-30R 準拠）"
+  },
+  {
+   "code": "MH2878WW",
+   "name": "接地2P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.83・P.112",
+   "nema": "L6-30R",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 2210,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "モデルチェンジ予定(P.22参照)",
+   "colorPair": "MH2878",
+   "form": "引掛 埋込コンセント(NEMA)"
+  },
+  {
+   "code": "MH2879",
+   "name": "接地3P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.83・P.112",
+   "nema": "L15-30R",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 3450,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2879WW",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/MH2879.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/MH2879.pdf"
+   ],
+   "drawingTitle": "接地3P 30A 引掛埋込コンセント （L15-30R 準拠）"
+  },
+  {
+   "code": "MH2879WW",
+   "name": "接地3P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.83・P.112",
+   "nema": "L15-30R",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 3450,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2879",
+   "form": "引掛 埋込コンセント(NEMA)"
+  },
+  {
+   "code": "MH2880",
+   "name": "480V 接地3P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "480",
+   "mount": "埋込",
+   "page": "P.83・P.112",
+   "nema": "L16-30R",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 4390,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2880.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2880.pdf"
+   ],
+   "drawingTitle": "480V 接地3P 30A 引掛埋込コンセント"
+  },
+  {
+   "code": "MH2881",
+   "name": "600V 接地3P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント(NEMA)",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "600",
+   "mount": "埋込",
+   "page": "P.83・P.112",
+   "nema": "L17-30R",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 5040,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "form": "引掛 埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2881.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2881.pdf"
+   ],
+   "drawingTitle": "600V 接地3P 30A 引掛埋込コンセント"
+  },
+  {
+   "code": "MH2855",
+   "name": "3P 30A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "3P",
+   "a": "30",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.112",
+   "jis": "JIS C 8303",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 2100,
+   "screw": "M4.5",
+   "mounting": "専用取付金具一体。3M端子",
+   "note": "カタログは「JIS C 8303」表示(NEMA寸法ではない「MH2855は除く」)。サイトの図面名は「L11-30R 準拠」",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2855.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2855.pdf"
+   ],
+   "drawingTitle": "3P 30A 引掛埋込コンセント（L11-30R 準拠）"
+  },
+  {
+   "code": "MH8712T01",
+   "name": "機器用接地2P15A引掛埋込コンセント",
+   "type": "引掛 機器用埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "機器組込(パネル)",
+   "page": "P.82",
+   "nema": "L5-15R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 960,
+   "screw": "M4",
+   "mounting": "P83.5 楕円穴。機器組み込み用なので市販の標準プレートは使用できません",
+   "note": "壁用ではなく機器組込用",
+   "form": "引掛 機器用埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8712T01.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8712T01.pdf"
+   ],
+   "drawingTitle": "機器用接地2P15A125V引掛埋込コンセント P83.5 楕円 (L5-15R 準拠)",
+   "wall": false
+  },
+  {
+   "code": "MH8722T01",
+   "name": "機器用接地2P15A引掛埋込コンセント",
+   "type": "引掛 機器用埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "250",
+   "mount": "機器組込(パネル)",
+   "page": "P.82",
+   "nema": "L6-15R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 1140,
+   "screw": "M4",
+   "mounting": "P83.5 楕円穴。機器組み込み用なので市販の標準プレートは使用できません",
+   "note": "壁用ではなく機器組込用",
+   "form": "引掛 機器用埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8722T01.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8722T01.pdf"
+   ],
+   "drawingTitle": "機器用接地2P15A250V引掛埋込コンセント P83.5 楕円 (L6-15R 準拠)",
+   "wall": false
+  },
+  {
+   "code": "MH8714T01",
+   "name": "機器用接地2P20A引掛埋込コンセント",
+   "type": "引掛 機器用埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "125",
+   "mount": "機器組込(パネル)",
+   "page": "P.82",
+   "nema": "L5-20R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 1140,
+   "screw": "M4",
+   "mounting": "P83.5 楕円穴。機器組み込み用なので市販の標準プレートは使用できません",
+   "note": "壁用ではなく機器組込用",
+   "form": "引掛 機器用埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8714T01.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8714T01.pdf"
+   ],
+   "drawingTitle": "機器用接地2P20A125V引掛埋込コンセント P83.5 楕円 (L5-20R 準拠)",
+   "wall": false
+  },
+  {
+   "code": "MH8724T01",
+   "name": "機器用接地2P20A引掛埋込コンセント",
+   "type": "引掛 機器用埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "20",
+   "v": "250",
+   "mount": "機器組込(パネル)",
+   "page": "P.82",
+   "nema": "L6-20R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 1140,
+   "screw": "M4",
+   "mounting": "P83.5 楕円穴。機器組み込み用なので市販の標準プレートは使用できません",
+   "note": "壁用ではなく機器組込用",
+   "form": "引掛 機器用埋込コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8724T01.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH8724T01.pdf"
+   ],
+   "drawingTitle": "機器用接地2P20A250V引掛埋込コンセント P83.5 楕円 (L6-20R 準拠)",
+   "wall": false
+  },
+  {
+   "code": "MH8716T01",
+   "name": "機器用接地2P30A引掛埋込コンセント",
+   "type": "引掛 機器用埋込コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "30",
+   "v": "125",
+   "mount": "機器組込(パネル)",
+   "page": "P.82",
+   "nema": "L5-30R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 2210,
+   "screw": "M4.5",
+   "mounting": "P83.5 楕円穴。機器組み込み用なので市販の標準プレートは使用できません",
+   "note": "壁用ではなく機器組込用。新商品",
+   "form": "引掛 機器用埋込コンセント(NEMA)",
+   "wall": false
+  },
+  {
+   "code": "MH2889",
+   "name": "接地2P 30A 引掛コンセント",
+   "type": "引掛 露出コンセント(NEMA)",
+   "poles": "接地2P",
+   "a": "30",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.83・P.112",
+   "nema": "L6-30R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 3300,
+   "screw": "M4.5",
+   "mounting": "取付穴ピッチ55 / 外形76×76×46.3。3M端子",
+   "form": "引掛 露出コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2889.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2889.pdf"
+   ],
+   "drawingTitle": "接地2P 30A 引掛コンセント （L6-30R 準拠）"
+  },
+  {
+   "code": "MH2890",
+   "name": "接地3P 30A 引掛コンセント",
+   "type": "引掛 露出コンセント(NEMA)",
+   "poles": "接地3P",
+   "a": "30",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.83・P.112",
+   "nema": "L15-30R",
+   "color": "黒",
+   "colorSrc": "写真(黒)",
+   "plates": [],
+   "price": 4200,
+   "screw": "M4.5",
+   "mounting": "取付穴ピッチ55 / 外形76×76×46.3。3M端子",
+   "form": "引掛 露出コンセント(NEMA)",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2890.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2890.pdf"
+   ],
+   "drawingTitle": "接地3P 30A 引掛コンセント （L15-30R 準拠）"
+  },
+  {
+   "code": "MH2871",
+   "name": "2P 15A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 750,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2871.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/MH2871.pdf"
+   ],
+   "drawingTitle": "2P 15A 引掛埋込コンセント（黒）"
+  },
+  {
+   "code": "MH2872",
+   "name": "接地2P 15A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2872WW",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2872.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2872.pdf"
+   ],
+   "drawingTitle": ""
+  },
+  {
+   "code": "MH2872WW",
+   "name": "接地2P 15A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2872",
+   "form": "引掛 埋込コンセント"
+  },
+  {
+   "code": "MH2864AT01",
+   "name": "接地2P 15A 引掛埋込ダブルコンセント(A形)",
+   "type": "引掛 埋込コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [
+    "MFE6785"
+   ],
+   "price": 1760,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "ダブル。プレートは MFE6785(P.113 TOPICS・P.157)。サイトの図面名は「機器用…A形 P:83.5 楕円」",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2864AT01.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2864AT01.pdf"
+   ],
+   "drawingTitle": "機器用接地2P 15A引掛埋込ダブルコンセント A形 P:83.5 楕円"
+  },
+  {
+   "code": "MH2874",
+   "name": "2P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 980,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "在庫◆",
+   "colorPair": "MH2874WW",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2874.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2874.pdf"
+   ],
+   "drawingTitle": "2P 20A 引掛埋込コンセント（黒）"
+  },
+  {
+   "code": "MH2874WW",
+   "name": "2P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 980,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "note": "在庫◆",
+   "colorPair": "MH2874",
+   "form": "引掛 埋込コンセント"
+  },
+  {
+   "code": "MH2875",
+   "name": "3P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 1130,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2875WW",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2875.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2875.pdf"
+   ],
+   "drawingTitle": "3P 20A 引掛埋込コンセント（黒）"
+  },
+  {
+   "code": "MH2875WW",
+   "name": "3P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1014",
+    "MLE1760",
+    "MLE1770"
+   ],
+   "price": 1130,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2875",
+   "form": "引掛 埋込コンセント"
+  },
+  {
+   "code": "MH2876",
+   "name": "接地3P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "接地3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 1800,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2876WW",
+   "form": "引掛 埋込コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2876.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2876.pdf"
+   ],
+   "drawingTitle": "接地3P 20A 引掛埋込コンセント（黒）"
+  },
+  {
+   "code": "MH2876WW",
+   "name": "接地3P 20A 引掛埋込コンセント",
+   "type": "引掛 埋込コンセント",
+   "poles": "接地3P",
+   "a": "20",
+   "v": "250",
+   "mount": "埋込",
+   "page": "P.111(プレートはP.113 TOPICS・P.157)",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [
+    "MLE1015",
+    "MLE1761",
+    "MLE1771"
+   ],
+   "price": 1800,
+   "screw": "M4",
+   "mounting": "専用取付金具一体(連用枠なし)。3M端子",
+   "colorPair": "MH2876",
+   "form": "引掛 埋込コンセント"
+  },
+  {
+   "code": "MH2882",
+   "name": "2P 15A 引掛コンセント",
+   "type": "引掛 露出コンセント",
+   "poles": "2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.111",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [],
+   "price": 830,
+   "screw": "M4",
+   "mounting": "取付穴ピッチ35.5 / 外形49×49×32",
+   "form": "引掛 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2882.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2882.pdf"
+   ],
+   "drawingTitle": "2P 15A 引掛コンセント"
+  },
+  {
+   "code": "MH2883",
+   "name": "接地2P 15A 引掛コンセント",
+   "type": "引掛 露出コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.111",
+   "color": "黒",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [],
+   "price": 900,
+   "screw": "M4",
+   "mounting": "取付穴 36×36 / 外形56×56×38",
+   "colorPair": "MH2883W",
+   "form": "引掛 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/10/MH2883.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/MH2883.pdf"
+   ],
+   "drawingTitle": "接地2P 15A 引掛コンセント（白）"
+  },
+  {
+   "code": "MH2883W",
+   "name": "接地2P 15A 引掛コンセント",
+   "type": "引掛 露出コンセント",
+   "poles": "接地2P",
+   "a": "15",
+   "v": "125",
+   "mount": "露出",
+   "page": "P.111",
+   "color": "白",
+   "colorSrc": "品番の(黒)(白)表記",
+   "plates": [],
+   "price": 900,
+   "screw": "M4",
+   "mounting": "取付穴 36×36 / 外形56×56×38",
+   "note": "白はWWでなくW(P.111を拡大して確認)。在庫△",
+   "colorPair": "MH2883",
+   "form": "引掛 露出コンセント"
+  },
+  {
+   "code": "MH2885",
+   "name": "2P 20A 引掛コンセント",
+   "type": "引掛 露出コンセント",
+   "poles": "2P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.111",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [],
+   "price": 1050,
+   "screw": "M4",
+   "mounting": "取付穴 40×40(42) / 外形58×58×41",
+   "form": "引掛 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2885.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2885.pdf"
+   ],
+   "drawingTitle": "2P 20A 引掛コンセント"
+  },
+  {
+   "code": "MH2886",
+   "name": "3P 20A 引掛コンセント",
+   "type": "引掛 露出コンセント",
+   "poles": "3P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.111",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [],
+   "price": 1200,
+   "screw": "M4",
+   "mounting": "取付穴 41×41 / 外形62×62×41",
+   "form": "引掛 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2886.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2886.pdf"
+   ],
+   "drawingTitle": "3P 20A 引掛コンセント"
+  },
+  {
+   "code": "MH2887",
+   "name": "接地3P 20A 引掛コンセント",
+   "type": "引掛 露出コンセント",
+   "poles": "接地3P",
+   "a": "20",
+   "v": "250",
+   "mount": "露出",
+   "page": "P.111",
+   "color": "黒",
+   "colorSrc": "写真(黒)。文字では色の表記なし",
+   "plates": [],
+   "price": 1880,
+   "screw": "M4",
+   "mounting": "取付穴 50×50(53) / 外形70×70×43",
+   "form": "引掛 露出コンセント",
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2887.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MH2887.pdf"
+   ],
+   "drawingTitle": "接地3P 20A 引掛コンセント"
+  }
+ ],
+ "plates": [
+  {
+   "code": "MLE1014",
+   "name": "1コ用コンセントプレート φ35.5",
+   "material": "エレガント",
+   "price": 260,
+   "page": "P.102・P.113・P.157",
+   "siteTitle": "MLエレガントプレート1コ用コンセント（φ35.5）",
+   "fits": [
+    "ME2860",
+    "ME2859",
+    "MU2808-N",
+    "MU2808WW",
+    "MU2818",
+    "MU2818WW",
+    "MU2804",
+    "MU2804WW",
+    "MU2809",
+    "MU2809WW",
+    "MU2821",
+    "MU2821WW",
+    "MH8712",
+    "MH8722",
+    "MH8714",
+    "MH8724",
+    "MH8724W",
+    "MH2871",
+    "MH2872",
+    "MH2872WW",
+    "MH2874",
+    "MH2874WW",
+    "MH2875",
+    "MH2875WW"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1014.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1014.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MLE1760",
+   "name": "1コ用コンセントプレート φ35.5",
+   "material": "新金属",
+   "price": 570,
+   "page": "P.102・P.113・P.157",
+   "siteTitle": "ML新金属コンセント用プレート P:101 φ35.5",
+   "fits": [
+    "ME2860",
+    "ME2859",
+    "MU2808-N",
+    "MU2808WW",
+    "MU2818",
+    "MU2818WW",
+    "MU2804",
+    "MU2804WW",
+    "MU2809",
+    "MU2809WW",
+    "MU2821",
+    "MU2821WW",
+    "MH8712",
+    "MH8722",
+    "MH8714",
+    "MH8724",
+    "MH8724W",
+    "MH2871",
+    "MH2872",
+    "MH2872WW",
+    "MH2874",
+    "MH2874WW",
+    "MH2875",
+    "MH2875WW"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1760.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1760.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MLE1770",
+   "name": "1コ用コンセントプレート φ35.5",
+   "material": "ステンレス",
+   "price": 490,
+   "page": "P.102・P.113・P.157",
+   "siteTitle": "MLステンレスコンセント用プレート P:101 φ35.5",
+   "fits": [
+    "ME2860",
+    "ME2859",
+    "MU2808-N",
+    "MU2808WW",
+    "MU2818",
+    "MU2818WW",
+    "MU2804",
+    "MU2804WW",
+    "MU2809",
+    "MU2809WW",
+    "MU2821",
+    "MU2821WW",
+    "MH8712",
+    "MH8722",
+    "MH8714",
+    "MH8724",
+    "MH8724W",
+    "MH2871",
+    "MH2872",
+    "MH2872WW",
+    "MH2874",
+    "MH2874WW",
+    "MH2875",
+    "MH2875WW"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1770.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1770.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MLE1015",
+   "name": "1コ用コンセントプレート φ41.5",
+   "material": "エレガント",
+   "price": 260,
+   "page": "P.102・P.113・P.157",
+   "siteTitle": "MLエレガントプレート1コ用コンセント（φ41.5）",
+   "fits": [
+    "MU2813",
+    "MH8716",
+    "MH2878",
+    "MH2878WW",
+    "MH2879",
+    "MH2879WW",
+    "MH2880",
+    "MH2881",
+    "MH2855",
+    "MH2876",
+    "MH2876WW"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1015.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1015.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MLE1761",
+   "name": "1コ用コンセントプレート φ41.5",
+   "material": "新金属",
+   "price": 570,
+   "page": "P.102・P.113・P.157",
+   "siteTitle": "ML新金属コンセント用プレート P:101 φ41.5",
+   "fits": [
+    "MU2813",
+    "MH8716",
+    "MH2878",
+    "MH2878WW",
+    "MH2879",
+    "MH2879WW",
+    "MH2880",
+    "MH2881",
+    "MH2855",
+    "MH2876",
+    "MH2876WW"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1761.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1761.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MLE1771",
+   "name": "1コ用コンセントプレート φ41.5",
+   "material": "ステンレス",
+   "price": 490,
+   "page": "P.102・P.113・P.157",
+   "siteTitle": "MLステンレスコンセント用プレート P:101 φ41.5",
+   "fits": [
+    "MU2813",
+    "MH8716",
+    "MH2878",
+    "MH2878WW",
+    "MH2879",
+    "MH2879WW",
+    "MH2880",
+    "MH2881",
+    "MH2855",
+    "MH2876",
+    "MH2876WW"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1771.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1771.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MLE1027",
+   "name": "1コ用コンセントプレート φ58.5",
+   "material": "エレガント",
+   "price": 520,
+   "page": "P.102・P.157",
+   "note": "新金属・ステンレスはなし(—)",
+   "siteTitle": "MLエレガントプレート1コ用コンセント（φ58.5）",
+   "fits": [
+    "MU2814",
+    "MU2814WW",
+    "MU2815",
+    "MU2815WW",
+    "MU2822"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1027.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1027.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  },
+  {
+   "code": "MFE6785",
+   "name": "ダブルコンセント用プレート",
+   "material": "新金属",
+   "price": 600,
+   "page": "P.102・P.113・P.157",
+   "note": "エレガント・ステンレスはなし",
+   "siteTitle": "連用新金属プレート埋込ダブルコンセント用",
+   "fits": [
+    "ME2817",
+    "ME2830",
+    "MH2864AT01"
+   ],
+   "drawing": [
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MFE6785.zip",
+    "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MFE6785.pdf"
+   ],
+   "fitsNote": "白(WW/W)品番の適合プレートは、TOPICS・P.157 の適合一覧に黒の品番しか載っていないため、同じ本体の黒品番と同じとした(推定)"
+  }
+ ],
+ "p157FitList": {
+  "φ35.5": [
+   "ME2860",
+   "MU2804",
+   "ME2859",
+   "MU2808",
+   "MH2871",
+   "MU2809",
+   "MH2872",
+   "MU2818",
+   "MH2874",
+   "MU2821",
+   "MH2875",
+   "MH8712",
+   "MH8722",
+   "MH8714",
+   "MH8724"
+  ],
+  "φ41.5": [
+   "MH2855",
+   "MH2880",
+   "MH2876",
+   "MH2881",
+   "MH2878",
+   "MU2813",
+   "MH2879",
+   "MH8716",
+   "MH8726"
+  ],
+  "φ58.5": [
+   "MU2814",
+   "MU2815",
+   "MU2822"
+  ],
+  "ダブル(MFE6785)": [
+   "ME2817",
+   "MH2864AT01",
+   "ME2830",
+   "ME2851"
+  ]
+ },
+ "productUrlPattern": "明工社のサイトには品番ごとの製品ページなし。品番ごとの「図面データ」(WordPress の drowing 投稿) があり、図面PDFは https://www.meiko-g.co.jp/cms/wp-content/uploads/<年>/<月>/<品番>.pdf (CADは同じ名前の .zip)。<年>/<月> は品番ごとに違う(多くは 2024/06)ので devices[].drawing に実際のURLを入れた。一覧は https://www.meiko-g.co.jp/wp-json/wp/v2/media?per_page=100 (タイトル=品番) と /wp-json/wp/v2/drowing (タイトル=品名) から取得。総合カタログPDFは https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/01/2026-2027-meiko-catalog_s.pdf (PDFのページ番号=印刷ページ+1、#page= で開ける)。電子カタログ(dencata): https://www.dencata.jp/iportal/cv.do?c=2374440000&pg=<pageGroupId>&v=DENCATA",
+ "photoUrlPattern": null,
+ "photoNote": "サイトに製品写真の画像なし(media の画像は 62 件で、バナー・ロゴのみ。品番名の画像なし)。写真はカタログPDFから切り出す必要あり(PDFのページ番号=印刷ページ+1)。",
+ "examples": [
+  {
+   "code": "MH2883",
+   "drawingPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/MH2883.pdf",
+   "zip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/10/MH2883.zip",
+   "drowingPost": "https://www.meiko-g.co.jp/wp-json/wp/v2/drowing/1147 (タイトル「接地2P 15A 引掛コンセント（黒）」、添付 media?parent=1147 に MH2883.pdf・H2883-60A1.pdf)",
+   "verified": "REST APIで確認(ファイルの中身は未取得)"
+  },
+  {
+   "code": "MR2770W",
+   "drawingPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR2770W.pdf",
+   "verified": "media一覧で確認"
+  },
+  {
+   "code": "MU2821WW",
+   "drawingPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2821WW.pdf",
+   "verified": "media一覧で確認"
+  },
+  {
+   "code": "MLE1014",
+   "drawingPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1014.pdf",
+   "verified": "media一覧で確認"
+  },
+  {
+   "code": "電子カタログ",
+   "url": "https://www.dencata.jp/iportal/cv.do?c=2374440000&pg=67&v=DENCATA",
+   "verified": "サイトのリンク「医療施設用配線器具」。開くと「明工社 総合カタログ 2026-2027」(pageGroupId=67)。カタログの医用コンセントは印刷P.134-135なので pg≈印刷ページ/2 と思われるが、NEMA製品カタログのリンクが pg=42(印刷P.80 ならpg=40)で合わず、対応は未確認"
+  }
+ ],
+ "notes": [
+  "ページ: カタログPDFのページ番号=印刷ページ+1(タスク文の+2ではない。P.100・P.101で確認)。",
+  "露出(平刃・引掛)・露出スイッチはプレートなし(器具だけ)。取付は器具の取付穴(寸法を mounting に記載)。",
+  "埋込の平刃・引掛コンセント(MU/ME28xx・MH28xx・MH87xx)は専用の取付金具一体形で、連用枠ではなく明工社のオリジナルプレート(穴の径 φ35.5/φ41.5/φ58.5、ダブル)を使う(P.102・P.113 TOPICS、P.157)。",
+  "P.82「(2)機器用引掛埋込コンセント」(T01): 機器組み込み用なので市販の標準プレートは使用できません。壁用としては使わない(devices に type 機器用で入れた)。",
+  "NEMA 引掛埋込の受口には定格電圧別の識別色(125V=緑、250V=オレンジ)がある(P.82)。本体色は黒、MH8724W・MH2878WW・MH2879WW は白。",
+  "白の品番の付け方は器具ごとに違う: MU28xxWW・MH2872WW・MH2874WW・MH2875WW・MH2876WW・MH2878WW・MH2879WW は WW、MH8724W・MH2883W は W(拡大して確認)。",
+  "P.91・P.107 の一覧と照合: 平刃埋込(P.102)は 15A125V接地2P・15A250V接地2P/3P/接地3P・20A250V 2P/3P/接地3P・30A250V 2P/3P/接地3P・50A接地3P。15A125V 2P・20A125V などの埋込は ML(P.151・P.153)で今回の範囲外。",
+  "引掛 埋込で P.107 に載っている 15A125V 2P/接地2P・20A250V 2P/3P/接地3P は P.111、NEMA と 30A は P.112。",
+  "プラグ・コネクターボディ(MH25xx・MH71xx・MH81xx・MH26xx・MH70xx など P.113-116)は壁用ではないので除外。フランジインレット・パネル用コンセントは読んだページになし。",
+  "MR2711・MR2708・MR2722・MR2739 は本体器台が磁器製で取付ねじ穴位置に多少の誤差あり(P.101 ご注意)。",
+  "色: 品番に(黒)(白)が書いてあるものは colorSrc=品番の表記。それ以外は文字に色の表記がなく、写真で見た色(colorSrc に明記)。",
+  "サイトのお知らせ(トップページ): MR2757・ME2759 は 2026-11-11 から生産再開・受注停止解除、MR2741W は 2026-06 に生産再開。ME8586(接地2P30A埋込コンセント)は生産終了(カタログには載っていない)。",
+  "検証(2026-12-19 別エージェント): P.80・82・83・90・91・100〜103・106・107・111〜116・157 をPDFから描き直して全品番・価格・定格・極数・色記号・プレート適合を照合。PDFページ番号=印刷ページ+1 を確認。誤りは図面URL(MH8714-1.pdf が取扱説明書)だけで、ほかは一致。全図面URL(148件)は HTTP 200 を確認。"
+ ],
+ "uncertain": [
+  "MH8716T02: P.83 の寸法図一覧にだけ品番があり、商品の掲載(定格・価格)はなし。",
+  "MH8726・ME2851: P.157 の適合コンセント品番にだけあり、読んだページに商品の掲載なし。",
+  "MU2808: P.157 の適合一覧は MU2808(旧品番)。現行は MU2808-N(P.102)。MU2808WW-N は「在庫が無くなり次第リニューアル」の予告だけで、まだ掲載品番ではない。",
+  "MH2855: カタログは JIS C 8303 表示、サイトの図面名は「L11-30R 準拠」。",
+  "露出 平刃(MR27xx・ME27xx)のうち W 付きでない MR2755・MR2756・MR2776・MR3020・MR3021・ME8641・ME8631・MR2757・ME2759 も写真は白だが、文字の色表記なし。",
+  "図面PDFが見つからなかった品番(白の WW/W 品番の多く、MH8716・MH8716T01): media 一覧 1987/2014 件しか取れなかったため、無いとは言い切れない。",
+  "電子カタログ(dencata)の pg と印刷ページの対応は未確認。",
+  "MU2847: P.103 の寸法表(2P)にだけあり、商品の掲載なし。サイトに図面 https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MU2847.pdf あり(2P 15A 125V 埋込コンセント)。P.91 の一覧で 15A125V 2P 埋込は「—」なのでカタログ掲載品ではない。",
+  "ME2753: P.101 の寸法表(2P+E 露出)にだけあり、商品の掲載なし。サイトに図面 https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ME2753.pdf あり(接地コンセントアースターミナル付 2P+E 20A 125V 色:白)。カタログの商品欄にないので入れていない。",
+  "ME2851: P.157 の適合一覧にだけある。サイトの図面では「医用接地埋込ダブルコンセント 2P+E 15A 125V」(医用で今回の範囲外)。",
+  "白(WW/W)品番のプレート適合は黒品番からの推定(カタログの適合一覧は黒品番のみ)。"
+ ]
+}

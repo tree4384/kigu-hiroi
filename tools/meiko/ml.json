@@ -1,0 +1,2547 @@
+{
+ "maker": "明工社",
+ "series": "ML(MLカラー配線器具)",
+ "source": "明工社 総合カタログ 2026-2027 (2026-2027-meiko-catalog_s.pdf)。印刷ページ = PDFの0始まりindex - 1 = 1始まりページ番号 - 2(検証で確認: 印刷150 = index 151 = PDF 152ページ目、印刷149 = index 150)",
+ "colours": [
+  "白(W)",
+  "赤(R)",
+  "緑(M)",
+  "チョコ(C)"
+ ],
+ "colourNotes": "スイッチ・ほとんどの器具は白(W)のみ。赤: ML1288R・ML1288R-C・ML1259R・ML1259R-C・ML1287R・ML1287T2R・ML1286R。緑・チョコ: ML1287M/C・ML1287T2M/C のみ。プレートは種類(エレガント/新金属/ステンレス)で、色の選択なし。引掛シーリングはミルキーホワイト",
+ "appColsProposal": [
+  "白",
+  "赤",
+  "緑",
+  "チョコ"
+ ],
+ "devices": [
+  {
+   "code_by_colour": {
+    "白": "ML1111W"
+   },
+   "name": "MLタンブラスイッチ(片切)",
+   "symKey": "●",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●",
+   "site": {
+    "ML1111W": {
+     "siteName": "MLタンブラスイッチ（片切）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1113W"
+   },
+   "name": "MLタンブラスイッチ(3路)",
+   "symKey": "●3",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●3",
+   "site": {
+    "ML1113W": {
+     "siteName": "MLタンブラスイッチ（3路）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1113W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1113W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1114W"
+   },
+   "name": "MLタンブラスイッチ(4路)",
+   "symKey": "●4",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●4",
+   "site": {
+    "ML1114W": {
+     "siteName": "MLタンブラスイッチ（4路）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1114W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1114W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1112W"
+   },
+   "name": "MLタンブラスイッチ(両切)",
+   "symKey": "●2P",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●2P",
+   "site": {
+    "ML1112W": {
+     "siteName": "MLタンブラスイッチ（両切）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1112W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1112W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1111W-N"
+   },
+   "name": "ML表示付スイッチ(片切)",
+   "symKey": "●",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●N",
+   "variant": "表示付(-N)。アプリの●の別品番候補",
+   "site": {
+    "ML1111W-N": {
+     "siteName": "ML表示付スイッチ（片切）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1113W-N"
+   },
+   "name": "ML表示付スイッチ(3路)",
+   "symKey": "●3",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●3N",
+   "variant": "表示付(-N)",
+   "site": {
+    "ML1113W-N": {
+     "siteName": "ML表示付スイッチ（3路）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1113W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1113W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1114W-N"
+   },
+   "name": "ML表示付スイッチ(4路)",
+   "symKey": "●4",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●4N",
+   "variant": "表示付(-N)",
+   "site": {
+    "ML1114W-N": {
+     "siteName": "ML表示付スイッチ（4路）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1114W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1114W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1112W-N"
+   },
+   "name": "ML表示付スイッチ(両切)",
+   "symKey": "●2P",
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●2PN",
+   "variant": "表示付(-N)",
+   "site": {
+    "ML1112W-N": {
+     "siteName": "ML表示付スイッチ（両切）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1112W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1112W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1111W-K"
+   },
+   "name": "MLキー付スイッチ(片切)",
+   "symKey": null,
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●K",
+   "proposed": {
+    "key": "●K",
+    "name": "片切 鍵付",
+    "sym": "●K"
+   },
+   "discontinued": true,
+   "site": {
+    "ML1111W-K": {
+     "siteName": "MLキー付スイッチ（片切） 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W-K.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1113W-K"
+   },
+   "name": "MLキー付スイッチ(3路)",
+   "symKey": null,
+   "koma": 1,
+   "rating": "15A 300V",
+   "page": "150",
+   "catSym": "●K(片切・3路共通の表記)",
+   "proposed": {
+    "key": "●3K",
+    "name": "3路 鍵付",
+    "sym": "●3K"
+   },
+   "discontinued": true,
+   "site": {
+    "ML1113W-K": {
+     "siteName": "MLキー付スイッチ（3路） 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1113W-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1113W-K.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/K10-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1311W"
+   },
+   "name": "MLオフライトスイッチ(片切)",
+   "symKey": "●H",
+   "koma": 1,
+   "rating": "15A 300V(表示灯は100V)",
+   "page": "150",
+   "catSym": "●H",
+   "site": {
+    "ML1311W": {
+     "siteName": "MLオフライトスイッチ（片切）100V用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1311W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1311W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/06/L1311-60A1-D.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1313W"
+   },
+   "name": "MLオフライトスイッチ(3路)",
+   "symKey": "●3H",
+   "koma": 1,
+   "rating": "15A 300V(表示灯は100V)",
+   "page": "150",
+   "catSym": "●3H",
+   "site": {
+    "ML1313W": {
+     "siteName": "MLオフライトスイッチ（3路）100V",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1313W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1313W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/06/L1311-60A1-D.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1311W-N"
+   },
+   "name": "ML表示付オフライトスイッチ(片切)",
+   "symKey": "●H",
+   "koma": 1,
+   "rating": "15A 300V(表示灯は100V)",
+   "page": "150",
+   "catSym": "●HN",
+   "variant": "表示付(-N)",
+   "site": {
+    "ML1311W-N": {
+     "siteName": "ML表示付オフライトスイッチ（片切）100V",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1311W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1311W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/06/L1311-60A1-D.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1313W-N"
+   },
+   "name": "ML表示付オフライトスイッチ(3路)",
+   "symKey": "●3H",
+   "koma": 1,
+   "rating": "15A 300V(表示灯は100V)",
+   "page": "150",
+   "catSym": "●3HN",
+   "variant": "表示付(-N)",
+   "site": {
+    "ML1313W-N": {
+     "siteName": "ML表示付オフライトスイッチ（3路）100V",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1313W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1313W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/06/L1311-60A1-D.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1314W-N"
+   },
+   "name": "ML表示付オフライトスイッチ(4路)",
+   "symKey": "●4H",
+   "koma": 1,
+   "rating": "15A 300V(表示灯は100V)",
+   "page": "150",
+   "catSym": "●4HN",
+   "variant": "4路の位置表示灯付は表示付(-N)のみ",
+   "site": {
+    "ML1314W-N": {
+     "siteName": "ML表示付オフライトスイッチ（4路）100V",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1314W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1314W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/06/L1311-60A1-D.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1351W"
+   },
+   "name": "MLオンライトスイッチ(片切)(3線式)",
+   "symKey": "●L",
+   "koma": 1,
+   "rating": "15A 100V用(3線式)",
+   "page": "150",
+   "catSym": "●L(3W)",
+   "caution": "3線式(中性線が必要)。他社の●L(2線式)と同じではない",
+   "site": {
+    "ML1351W": {
+     "siteName": "MLオンライトスイッチ（片切）100V",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1351W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1351W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1351-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1351W-N"
+   },
+   "name": "ML表示付オンライトスイッチ(片切)(3線式)",
+   "symKey": "●L",
+   "koma": 1,
+   "rating": "15A 100V用(3線式)",
+   "page": "150",
+   "catSym": "●LN",
+   "variant": "表示付(-N)",
+   "caution": "3線式",
+   "site": {
+    "ML1351W-N": {
+     "siteName": "ML表示付オンライトスイッチ（片切）100V",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1351W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1351W-N.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1351-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1115W-N"
+   },
+   "name": "ML表示付押釦スイッチ(A接点)",
+   "symKey": null,
+   "koma": 1,
+   "rating": "10A 300V",
+   "page": "151",
+   "catSym": "●aN(押釦)",
+   "proposed": {
+    "key": "●B",
+    "name": "押釦スイッチ",
+    "sym": "●B"
+   },
+   "discontinued": true,
+   "site": {
+    "ML1115W-N": {
+     "siteName": "ML表示付押釦スイッチ（A接点） 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1115W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1115W-N.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1116W-N"
+   },
+   "name": "ML表示付押釦スイッチ(B接点)",
+   "symKey": null,
+   "koma": 1,
+   "rating": "10A 300V",
+   "page": "151",
+   "catSym": "●bN(押釦)",
+   "proposed": {
+    "key": "●Bb",
+    "name": "押釦スイッチ(B接点)",
+    "sym": "●B"
+   },
+   "discontinued": true,
+   "site": {
+    "ML1116W-N": {
+     "siteName": "ML表示付押釦スイッチ（B接点） 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1116W-N.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1116W-N.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1310W"
+   },
+   "name": "MLパイロットランプ(100V用)",
+   "symKey": null,
+   "koma": 1,
+   "rating": "100V",
+   "page": "151",
+   "catSym": "○(パイロットランプ)",
+   "proposed": {
+    "key": "○PL",
+    "name": "パイロットランプ",
+    "sym": "○"
+   },
+   "site": {
+    "ML1310W": {
+     "siteName": "MLパイロットランプ100V用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1310W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1310W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1310-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1320W"
+   },
+   "name": "MLパイロットランプ(200V用)",
+   "symKey": null,
+   "koma": 1,
+   "rating": "200V",
+   "page": "151",
+   "proposed": {
+    "key": "○PL200",
+    "name": "パイロットランプ 200V",
+    "sym": "○"
+   },
+   "discontinued": true,
+   "site": {
+    "ML1320W": {
+     "siteName": "MLパイロットランプ200V用 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1320W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1320W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1310-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1117"
+   },
+   "name": "ML非常用押釦スイッチ(プレート別)",
+   "symKey": null,
+   "koma": 3,
+   "rating": "7A 300V",
+   "page": "155",
+   "catSym": "●A(非常用押釦)",
+   "proposed": {
+    "key": "◇非常押釦",
+    "name": "非常用押釦スイッチ",
+    "sym": "●"
+   },
+   "discontinued": true,
+   "note": "プレートはML用の3コ用ならどれでも使用可(カタログ)。リセットボタン方式・3M端子。両切または2回路用に使用可。消防法に定める非常警報設備には使用不可(P.155)",
+   "site": {
+    "ML1117": {
+     "siteName": "ML非常用押釦スイッチ",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1117.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1117.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1117-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1119"
+   },
+   "name": "ML非常警報用スイッチ(赤プレート付)(認定用)",
+   "symKey": null,
+   "koma": 3,
+   "rating": "7A 300V",
+   "page": "155",
+   "proposed": {
+    "key": "◇非常警報",
+    "name": "非常警報用スイッチ(赤プレート付)",
+    "sym": "●"
+   },
+   "note": "プレート付(プレート不要)。消防法の非常警報設備用は検定が必要(カタログ)",
+   "site": {
+    "ML1119": {
+     "siteName": "ML非常用押釦スイッチ（赤プレート付）.（認定用）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/ML1119.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1119.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/K10-60A1.pdf",
+     "stockCatalog": "◆"
+    }
+   },
+   "discontinued": true,
+   "stockConflict": "カタログP.155は在庫◆(製造中止・在庫品限り)、メーカーサイトの図面検索は○(準在庫品)。カタログを優先して discontinued とした"
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1211W"
+   },
+   "name": "MLコンセント",
+   "symKey": "1",
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "(なし)",
+   "site": {
+    "ML1211W": {
+     "siteName": "MLコンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1211W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1211W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1211-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1214W"
+   },
+   "name": "ML接地コンセント",
+   "symKey": "E",
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "E",
+   "note": "接地極はねじ端子",
+   "site": {
+    "ML1214W": {
+     "siteName": "ML接地コンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1214W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1214W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1214-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1244W"
+   },
+   "name": "ML接地コンセント(B形)",
+   "symKey": "E",
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "E",
+   "variant": "B形",
+   "site": {
+    "ML1244W": {
+     "siteName": "ML接地コンセント（Ｂ形）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1244W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1244W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1274W"
+   },
+   "name": "ML接地コンセント(送り付)",
+   "symKey": "E",
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "E",
+   "variant": "送り付",
+   "site": {
+    "ML1274W": {
+     "siteName": "ML接地コンセント（送り付）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1274W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1274W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1249W"
+   },
+   "name": "ML抜け止め接地コンセント(送り付)",
+   "symKey": "ELK",
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "ELK",
+   "site": {
+    "ML1249W": {
+     "siteName": "ML抜け止め接地コンセント送り付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1249W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1249W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1217W"
+   },
+   "name": "ML抜け止めコンセント",
+   "symKey": "LK",
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "LK",
+   "site": {
+    "ML1217W": {
+     "siteName": "ML抜け止めコンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1217W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1217W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1217-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1221W"
+   },
+   "name": "ML扉付コンセント",
+   "symKey": null,
+   "koma": 1,
+   "rating": "15A 125V",
+   "page": "151",
+   "catSym": "S",
+   "proposed": {
+    "key": "1 扉",
+    "name": "扉付シングル",
+    "sym": "S"
+   },
+   "site": {
+    "ML1221W": {
+     "siteName": "ML扉付コンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1221W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1221W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/10/L1221-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1240W"
+   },
+   "name": "ML15A/20A共用コンセント",
+   "symKey": null,
+   "koma": 1,
+   "rating": "20A 125V",
+   "page": "151",
+   "catSym": "15/20A",
+   "proposed": {
+    "key": "20A",
+    "name": "15A・20A兼用 125V(接地極なし)",
+    "sym": "20A"
+   },
+   "site": {
+    "ML1240W": {
+     "siteName": "ML15A/20A共用コンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1240W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1240W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1240-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1288W",
+    "赤": "ML1288R"
+   },
+   "name": "MLアースターミナル付接地コンセント(カバー付)",
+   "symKey": "EET",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "EET",
+   "note": "接地分離形。取付金具付",
+   "site": {
+    "ML1288W": {
+     "siteName": "MLアースターミナル付接地コンセント（カバー付）（白）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1288-60A1.pdf"
+    },
+    "ML1288R": {
+     "siteName": "MLアースターミナル付接地コンセント（カバー付）（赤）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1288-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1288W-C",
+    "赤": "ML1288R-C"
+   },
+   "name": "MLアースターミナル付接地コンセント(カバー付)(カセット)",
+   "symKey": "EET",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "variant": "カセット=絶縁取付枠付",
+   "site": {
+    "ML1288W-C": {
+     "siteName": "MLアースターミナル付接地コンセント（カバー付）（カセット）（白）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288W-C.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1288-60A1.pdf"
+    },
+    "ML1288R-C": {
+     "siteName": "MLアースターミナル付接地コンセント（カバー付）（カセット）（赤）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1288W-C.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1288-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1259W",
+    "赤": "ML1259R"
+   },
+   "name": "MLアースターミナル付接地ダブルコンセント(カバー付)",
+   "symKey": "2EET",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2EET",
+   "note": "接地分離形。メーカーサイトの表記は ML1259Ｗ(全角Ｗ)",
+   "site": {
+    "ML1259W": {
+     "siteName": "MLアースターミナル付接地ダブルコンセント（カバー付）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1259W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1259W.zip",
+     "manualPdf": null
+    },
+    "ML1259R": {
+     "siteName": "MLアースターミナル付接地ダブルコンセント（カバー付） 赤",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1259-60A1.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1259W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1259W-C",
+    "赤": "ML1259R-C"
+   },
+   "name": "MLアースターミナル付接地ダブルコンセント(カバー付)(カセット)",
+   "symKey": "2EET",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "variant": "カセット",
+   "site": {
+    "ML1259W-C": {
+     "siteName": "MLアースターミナル付接地ダブルコンセント（カバー付）（カセット）白",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1259W-C.pdf",
+     "dxfZip": null,
+     "manualPdf": null
+    },
+    "ML1259R-C": {
+     "siteName": "MLアースターミナル付接地ダブルコンセント（カバー付）（カセット）赤",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1259-60A1.pdf",
+     "dxfZip": null,
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1215W"
+   },
+   "name": "ML接地ダブルコンセント",
+   "symKey": "2E",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2E",
+   "note": "接地極はねじ端子",
+   "site": {
+    "ML1215W": {
+     "siteName": "ML接地ダブルコンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1215W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1215W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1215-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1287W",
+    "赤": "ML1287R",
+    "緑": "ML1287M",
+    "チョコ": "ML1287C"
+   },
+   "name": "ML接地ダブルコンセント(B形)",
+   "symKey": "2E",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2E",
+   "note": "接地分離形",
+   "site": {
+    "ML1287W": {
+     "siteName": "ML接地ダブルコンセント（Ｂ形）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    },
+    "ML1287R": {
+     "siteName": "ML接地ダブルコンセント（Ｂ形）（赤）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    },
+    "ML1287M": {
+     "siteName": "ML接地ダブルコンセント（Ｂ形）（緑）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    },
+    "ML1287C": {
+     "siteName": "ML接地ダブルコンセント（Ｂ形）（チョコ）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1287T2W",
+    "赤": "ML1287T2R",
+    "緑": "ML1287T2M",
+    "チョコ": "ML1287T2C"
+   },
+   "name": "ML接地ダブルコンセント(B形)Sタイプ",
+   "symKey": "2E",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2E",
+   "variant": "Sタイプ",
+   "note": "接地分離形",
+   "site": {
+    "ML1287T2W": {
+     "siteName": "ML接地ダブルコンセント Sタイプ（B形）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    },
+    "ML1287T2R": {
+     "siteName": "ML接地ダブルコンセント Sタイプ（B形）（赤）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    },
+    "ML1287T2M": {
+     "siteName": "ML接地ダブルコンセント Sタイプ（B形）（緑）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    },
+    "ML1287T2C": {
+     "siteName": "ML接地ダブルコンセント Sタイプ（B形）（チョコ）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287T2W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1287-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1248W-C"
+   },
+   "name": "ML接地ダブルコンセント(B形)(カセット)",
+   "symKey": "2E",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "variant": "カセット",
+   "discontinued": true,
+   "site": {
+    "ML1248W-C": {
+     "siteName": "ML接地ダブルコンセント（B形）（カセット） 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1248W-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1248W-C.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1257W"
+   },
+   "name": "MLアースターミナル付ダブルコンセント(カバー付)",
+   "symKey": "2ET",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2ET",
+   "note": "接地分離形",
+   "site": {
+    "ML1257W": {
+     "siteName": "MLアースターミナル付ダブルコンセント（カバー付）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1257W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1257W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1257-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1257W-C"
+   },
+   "name": "MLアースターミナル付ダブルコンセント(カバー付)(カセット)",
+   "symKey": "2ET",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "variant": "カセット",
+   "site": {
+    "ML1257W-C": {
+     "siteName": "MLアースターミナル付ダブルコンセント（カバー付） （カセット）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1257W-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1257W-C.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1257-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1226W"
+   },
+   "name": "MLダブルコンセント",
+   "symKey": "2",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2",
+   "site": {
+    "ML1226W": {
+     "siteName": "MLダブルコンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/06/ML1226W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/06/ML1226W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1226-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1226W-C"
+   },
+   "name": "MLダブルコンセント(カセット)",
+   "symKey": "2",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "variant": "カセット",
+   "site": {
+    "ML1226W-C": {
+     "siteName": "MLダブルコンセント（カセット）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1226W-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1226W-C.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1226-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1286W",
+    "赤": "ML1286R"
+   },
+   "name": "ML抜け止め接地ダブルコンセント",
+   "symKey": "2ELK",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2ELK",
+   "note": "接地分離形",
+   "site": {
+    "ML1286W": {
+     "siteName": "ML抜け止め 接地ダブルコンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1286W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1286W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1286-60A1.pdf"
+    },
+    "ML1286R": {
+     "siteName": "ML抜け止め接地ダブルコンセント（赤）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1286W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1286W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1286-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1286W-C"
+   },
+   "name": "ML抜け止め接地ダブルコンセント(カセット)",
+   "symKey": "2ELK",
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "variant": "カセット",
+   "site": {
+    "ML1286W-C": {
+     "siteName": "ML抜け止め接地ダブルコンセント（カセット）",
+     "stock": "△",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1286-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1286WC.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1286-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1250W"
+   },
+   "name": "ML接地2P15A引掛ダブルコンセント",
+   "symKey": null,
+   "koma": 3,
+   "rating": "15A 125V",
+   "page": "152",
+   "catSym": "2TE",
+   "proposed": {
+    "key": "2E 引掛",
+    "name": "引掛形接地ダブル 15A 125V",
+    "sym": "2TE"
+   },
+   "note": "接地分離形",
+   "site": {
+    "ML1250W": {
+     "siteName": "ML接地2P 15A引掛ダブルコンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1250W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1250W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/K9-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1255W"
+   },
+   "name": "MLアースターミナル付15A/20A 125V接地コンセント",
+   "symKey": "20A EET",
+   "koma": 3,
+   "rating": "20A 125V",
+   "page": "153",
+   "catSym": "15/20AEET",
+   "note": "接地分離形",
+   "site": {
+    "ML1255W": {
+     "siteName": "MLアースターミナル付15A/20A 125V 接地コンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1255W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1255W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1255-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1256W"
+   },
+   "name": "MLアースターミナル付15A/20A 250V接地コンセント",
+   "symKey": "20A250V EET",
+   "koma": 3,
+   "rating": "20A 250V",
+   "page": "153",
+   "catSym": "15/20AEET(250V)",
+   "note": "接地分離形",
+   "site": {
+    "ML1256W": {
+     "siteName": "MLアースターミナル付15A/20A 250V 接地コンセント",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1256W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1256W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/K9-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1255W-C"
+   },
+   "name": "MLアースターミナル付15A/20A 125V接地コンセント(カセット)",
+   "symKey": "20A EET",
+   "koma": 3,
+   "rating": "20A 125V",
+   "page": "153",
+   "variant": "カセット",
+   "site": {
+    "ML1255W-C": {
+     "siteName": "MLアースターミナル付15A/20A 125V 接地コンセント（カセット）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1255W-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1255W-C.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1255-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1256W-C"
+   },
+   "name": "MLアースターミナル付15A/20A 250V接地コンセント(カセット)",
+   "symKey": "20A250V EET",
+   "koma": 3,
+   "rating": "20A 250V",
+   "page": "153",
+   "variant": "カセット",
+   "site": {
+    "ML1256W-C": {
+     "siteName": "MLアースターミナル付15A/20A 250V 接地コンセント（カセット）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1256W-C.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1256W-C.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/K9-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1219W"
+   },
+   "name": "ML20A 125V接地コンセント",
+   "symKey": "20A E",
+   "koma": 3,
+   "rating": "20A 125V",
+   "page": "153",
+   "catSym": "20AE",
+   "discontinued": true,
+   "plate": "角形コンセント用(MLE1671-L)",
+   "site": {
+    "ML1219W": {
+     "siteName": "ML20A 125V接地コンセント 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1219W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1219W.zip",
+     "manualPdf": null
+    }
+   },
+   "note": "接地分離形(カタログP.153)"
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1224W"
+   },
+   "name": "ML15A 250V接地コンセント",
+   "symKey": "15A250V E",
+   "koma": 3,
+   "rating": "15A 250V",
+   "page": "153",
+   "catSym": "E(250V)",
+   "discontinued": true,
+   "plate": "角形コンセント用(MLE1671-L)",
+   "site": {
+    "ML1224W": {
+     "siteName": "ML15A 250V接地コンセント 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1224W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1224W.zip",
+     "manualPdf": null
+    }
+   },
+   "note": "接地分離形(カタログP.153)"
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1223W"
+   },
+   "name": "ML2P 20A 250Vコンセント",
+   "symKey": null,
+   "koma": 3,
+   "rating": "20A 250V",
+   "page": "153",
+   "catSym": "20A(250V)",
+   "proposed": {
+    "key": "20A250V",
+    "name": "20A 250V(接地極なし)",
+    "sym": "20A 250V"
+   },
+   "discontinued": true,
+   "plate": "角形コンセント用(MLE1671-L)",
+   "site": {
+    "ML1223W": {
+     "siteName": "ML2P 20A 250Vコンセント 製造中止品在庫品限り",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1223W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1223W.zip",
+     "manualPdf": null
+    }
+   },
+   "note": "接地分離形(カタログP.153)"
+  },
+  {
+   "code_by_colour": {
+    "白": "MJ2442W"
+   },
+   "name": "MLコンセント付埋込引掛シーリング(ミルキーホワイト)",
+   "symKey": null,
+   "koma": null,
+   "rating": "6A 125V",
+   "page": "153",
+   "catSym": "H(コンセント付)",
+   "proposed": {
+    "key": "◇引掛シーリング C",
+    "name": "コンセント付埋込引掛シーリング",
+    "sym": "(H)"
+   },
+   "note": "天井用。プレート・取付枠なし",
+   "site": {
+    "MJ2442W": {
+     "siteName": "MLコンセント付埋込引掛シーリング（ミルキーホワイト）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/MJ2442W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MJ2442W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "MJ2443W"
+   },
+   "name": "ML埋込引掛シーリング(ミルキーホワイト)",
+   "symKey": null,
+   "koma": null,
+   "rating": "6A 125V",
+   "page": "153",
+   "catSym": "H",
+   "proposed": {
+    "key": "◇引掛シーリング",
+    "name": "埋込引掛シーリング",
+    "sym": "(H)"
+   },
+   "note": "天井用",
+   "site": {
+    "MJ2443W": {
+     "siteName": "ML埋込引掛シーリング",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2026/04/MJ2443W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MJ2443W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1411W"
+   },
+   "name": "MLアースターミナル",
+   "symKey": "ET単",
+   "koma": 1,
+   "rating": "-",
+   "page": "154",
+   "catSym": "⏚",
+   "site": {
+    "ML1411W": {
+     "siteName": "MLアースターミナル",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1411W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1411W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/10/L1411-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1418W"
+   },
+   "name": "MLアースターミナル(カバー付)",
+   "symKey": "ET単",
+   "koma": 1,
+   "rating": "-",
+   "page": "154",
+   "variant": "カバー付",
+   "site": {
+    "ML1418W": {
+     "siteName": "MLアースターミナル（カバー付）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1418W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1418W.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/10/L1418-60A1.pdf"
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1551W"
+   },
+   "name": "ML電話線用ノズルチップ",
+   "symKey": null,
+   "koma": 1,
+   "rating": "-",
+   "page": "154",
+   "proposed": {
+    "key": "ノズル",
+    "name": "電話線用ノズルチップ"
+   },
+   "note": "ML絶縁取付枠には使用できません",
+   "site": {
+    "ML1551W": {
+     "siteName": "ML電話線用ノズルチップ",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1551W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1551W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1553W"
+   },
+   "name": "ML電話線用ノズルチップ L形",
+   "symKey": null,
+   "koma": 1,
+   "rating": "-",
+   "page": "154",
+   "site": {
+    "ML1553W": {
+     "siteName": "ML電話線用ノズルチップL形",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1553W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1553W.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1565W"
+   },
+   "name": "ML電話線用ノズルチップ L形大",
+   "symKey": null,
+   "koma": 1,
+   "rating": "-",
+   "page": "154",
+   "site": {
+    "ML1565W": {
+     "siteName": "ML電話線用ノズルチップL形（大）",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1565W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1565.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code_by_colour": {
+    "白": "ML1552W"
+   },
+   "name": "MLブランクチップ",
+   "symKey": null,
+   "koma": 1,
+   "rating": "-",
+   "page": "154",
+   "proposed": {
+    "key": "ブランク",
+    "name": "ブランクチップ"
+   },
+   "site": {
+    "ML1552W": {
+     "siteName": "MLブランクチップ",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1552W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1552W.zip",
+     "manualPdf": null
+    }
+   }
+  }
+ ],
+ "plates": [
+  {
+   "type": "エレガント",
+   "material": "樹脂(色の表記なし。写真はアイボリー系)",
+   "page": "156-157",
+   "byPK": {
+    "1": "MLE1011",
+    "2": "MLE1012",
+    "3": "MLE1013",
+    "1+1": "MLE1022-11",
+    "2+1": "MLE1023-21",
+    "2+2": "MLE1024",
+    "3+1": "MLE1024-31",
+    "3+2": "MLE1025",
+    "3+3": "MLE1026",
+    "3+2+1": "MLE1036-321",
+    "3+1+2": "MLE1036-312",
+    "3+3+1": "MLE1037",
+    "3+2+2": "MLE1037-322",
+    "3+3+2": "MLE1038",
+    "3+3+3": "MLE1039"
+   },
+   "blank": {
+    "1連": "MLE1010",
+    "2連": "MLE1020",
+    "3連": "MLE1030"
+   },
+   "round": {
+    "φ35.5": "MLE1014",
+    "φ41.5": "MLE1015",
+    "φ58.5": "MLE1027"
+   },
+   "other": {
+    "角穴<2連>": "MLE1021-K"
+   },
+   "site": {
+    "MLE1011": {
+     "siteName": "MLエレガントプレート1コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1011.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1011.zip",
+     "manualPdf": null
+    },
+    "MLE1012": {
+     "siteName": "MLエレガントプレート2コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1012.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1012.zip",
+     "manualPdf": null
+    },
+    "MLE1013": {
+     "siteName": "MLエレガントプレート3コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1013.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1013.zip",
+     "manualPdf": null
+    },
+    "MLE1022-11": {
+     "siteName": "MLエレガントプレート2コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1022-11.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1022-11.zip",
+     "manualPdf": null
+    },
+    "MLE1023-21": {
+     "siteName": "MLエレガントプレート3コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1023-21.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1023-21.zip",
+     "manualPdf": null
+    },
+    "MLE1024": {
+     "siteName": "MLエレガントプレート4コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1024.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1024.zip",
+     "manualPdf": null
+    },
+    "MLE1024-31": {
+     "siteName": "MLエレガントプレート4コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1024-31.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1024-31.zip",
+     "manualPdf": null
+    },
+    "MLE1025": {
+     "siteName": "MLエレガントプレート5コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1025.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1025.zip",
+     "manualPdf": null
+    },
+    "MLE1026": {
+     "siteName": "MLエレガントプレート6コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1026.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1026.zip",
+     "manualPdf": null
+    },
+    "MLE1036-321": {
+     "siteName": "MLエレガントプレート6コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1036-321.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1036-321.zip",
+     "manualPdf": null
+    },
+    "MLE1036-312": {
+     "siteName": "MLエレガントプレート6コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1036-312.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1036-312.zip",
+     "manualPdf": null
+    },
+    "MLE1037": {
+     "siteName": "MLエレガントプレート7コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1037.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1037.zip",
+     "manualPdf": null
+    },
+    "MLE1037-322": {
+     "siteName": "MLエレガントプレート7コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1037-322.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1037-322.zip",
+     "manualPdf": null
+    },
+    "MLE1038": {
+     "siteName": "MLエレガントプレート8コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1038.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1038.zip",
+     "manualPdf": null
+    },
+    "MLE1039": {
+     "siteName": "MLエレガントプレート9コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1039.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1039.zip",
+     "manualPdf": null
+    },
+    "MLE1010": {
+     "siteName": "MLエレガントプレートブランク金具付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1010.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1010.zip",
+     "manualPdf": null
+    },
+    "MLE1020": {
+     "siteName": "MLエレガントプレートブランク金具付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1020.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1020.zip",
+     "manualPdf": null
+    },
+    "MLE1030": {
+     "siteName": "MLエレガントプレートブランク金具付",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1030.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1030.zip",
+     "manualPdf": null
+    },
+    "MLE1014": {
+     "siteName": "MLエレガントプレート1コ用コンセント（φ35.5）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1014.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1014.zip",
+     "manualPdf": null
+    },
+    "MLE1015": {
+     "siteName": "MLエレガントプレート1コ用コンセント（φ41.5）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1015.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1015.zip",
+     "manualPdf": null
+    },
+    "MLE1027": {
+     "siteName": "MLエレガントプレート1コ用コンセント（φ58.5）",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1027.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1027.zip",
+     "manualPdf": null
+    },
+    "MLE1021-K": {
+     "siteName": "MLエレガントプレート角穴",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1021-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1021-K.zip",
+     "manualPdf": null
+    }
+   },
+   "pkNote": "アプリの PK に無い並び: '3+1+2'(MLE1036-312)・'3+3+3+3+3'(MLE16615)。'3+1+1' は ML に無い(P.156-157 の表に無し)"
+  },
+  {
+   "type": "新金属",
+   "page": "156-157",
+   "byPK": {
+    "1": "MLE1661",
+    "2": "MLE1662",
+    "3": "MLE1663",
+    "2+1": "MLE1663-21",
+    "2+2": "MLE1664",
+    "3+1": "MLE1664-31",
+    "3+2": "MLE1665",
+    "3+3": "MLE1666",
+    "3+3+1": "MLE1667",
+    "3+3+2": "MLE1668",
+    "3+3+3": "MLE1669",
+    "3+3+3+3": "MLE16612",
+    "3+3+3+3+3": "MLE16615"
+   },
+   "blank": {
+    "1連": "MLE1660-B",
+    "2連": "MLE1660-2B"
+   },
+   "round": {
+    "φ35.5": "MLE1760",
+    "φ41.5": "MLE1761"
+   },
+   "other": {
+    "ダブルコンセント用(ME2817・MH2864AT01・ME2830・ME2851用)": "MFE6785",
+    "テレホン枠付": "MLE1661-T"
+   },
+   "none": [
+    "1+1",
+    "3+2+1",
+    "3+1+2",
+    "3+2+2"
+   ],
+   "site": {
+    "MLE1661": {
+     "siteName": "ML新金属プレート1コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1661.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1661.zip",
+     "manualPdf": null
+    },
+    "MLE1662": {
+     "siteName": "ML新金属プレート2コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1662.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1662.zip",
+     "manualPdf": null
+    },
+    "MLE1663": {
+     "siteName": "ML新金属プレート3コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1663.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1663.zip",
+     "manualPdf": null
+    },
+    "MLE1663-21": {
+     "siteName": "ML新金属プレート3コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1663-21.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1663-21.zip",
+     "manualPdf": null
+    },
+    "MLE1664": {
+     "siteName": "ML新金属プレート4コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1664.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1664.zip",
+     "manualPdf": null
+    },
+    "MLE1664-31": {
+     "siteName": "ML新金属プレート4コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1664-31.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1664-31.zip",
+     "manualPdf": null
+    },
+    "MLE1665": {
+     "siteName": "ML新金属プレート5コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1665.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1665.zip",
+     "manualPdf": null
+    },
+    "MLE1666": {
+     "siteName": "ML新金属プレート6コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1666.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1666.zip",
+     "manualPdf": null
+    },
+    "MLE1667": {
+     "siteName": "ML新金属プレート7コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1667.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1667.zip",
+     "manualPdf": null
+    },
+    "MLE1668": {
+     "siteName": "ML新金属プレート8コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1668.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1668.zip",
+     "manualPdf": null
+    },
+    "MLE1669": {
+     "siteName": "ML新金属プレート9コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1669.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1669.zip",
+     "manualPdf": null
+    },
+    "MLE16612": {
+     "siteName": "ML新金属プレート 12コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE16612.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE16612.zip",
+     "manualPdf": null
+    },
+    "MLE16615": {
+     "siteName": "ML新金属プレート 15コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE16615.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE16615.zip",
+     "manualPdf": null
+    },
+    "MLE1660-B": {
+     "siteName": "ML新金属プレートブランク枠付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1660-B.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1660-B.zip",
+     "manualPdf": null
+    },
+    "MLE1660-2B": {
+     "siteName": "ML新金属プレートブランク枠付",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1660-2B.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1660-2B.zip",
+     "manualPdf": null
+    },
+    "MLE1760": {
+     "siteName": "ML新金属コンセント用プレート P:101 φ35.5",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1760.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1760.zip",
+     "manualPdf": null
+    },
+    "MLE1761": {
+     "siteName": "ML新金属コンセント用プレート P:101 φ41.5",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1761.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1761.zip",
+     "manualPdf": null
+    },
+    "MFE6785": {
+     "siteName": "連用新金属プレート埋込ダブルコンセント用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MFE6785.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MFE6785.zip",
+     "manualPdf": null
+    },
+    "MLE1661-T": {
+     "siteName": "ML新金属プレート テレホン(金具付)",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1661-T.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1661-T.zip",
+     "manualPdf": null
+    }
+   },
+   "pkNote": "アプリの PK に無い並び: '3+1+2'(MLE1036-312)・'3+3+3+3+3'(MLE16615)。'3+1+1' は ML に無い(P.156-157 の表に無し)"
+  },
+  {
+   "type": "ステンレス",
+   "page": "156-157",
+   "byPK": {
+    "1": "MLE1671",
+    "2": "MLE1672",
+    "3": "MLE1673",
+    "2+1": "MLE1673-21",
+    "2+2": "MLE1674",
+    "3+1": "MLE1674-31",
+    "3+2": "MLE1675",
+    "3+3": "MLE1676"
+   },
+   "blank": {
+    "1連": "MLE1670-B",
+    "2連": "MLE1670-2B"
+   },
+   "round": {
+    "φ35.5": "MLE1770",
+    "φ41.5": "MLE1771"
+   },
+   "other": {
+    "コンセント用角形(ML1219W・ML1223W・ML1224W用)": "MLE1671-L",
+    "テレホン枠付": "MLE1671-T",
+    "丸ブランク(大)φ120(P.158寸法図)": "MF6756"
+   },
+   "none": [
+    "1+1",
+    "3+2+1",
+    "3+1+2",
+    "3+3+1",
+    "3+2+2",
+    "3+3+2",
+    "3+3+3 以上"
+   ],
+   "site": {
+    "MLE1671": {
+     "siteName": "MLステンレスプレート1コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1671.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1671.zip",
+     "manualPdf": null
+    },
+    "MLE1672": {
+     "siteName": "MLステンレスプレート2コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1672.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1672.zip",
+     "manualPdf": null
+    },
+    "MLE1673": {
+     "siteName": "MLステンレスプレート3コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1673.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1673.zip",
+     "manualPdf": null
+    },
+    "MLE1673-21": {
+     "siteName": "MLステンレスプレート3コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1673-21.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1673-21.zip",
+     "manualPdf": null
+    },
+    "MLE1674": {
+     "siteName": "MLステンレスプレート4コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1674.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1674.zip",
+     "manualPdf": null
+    },
+    "MLE1674-31": {
+     "siteName": "MLステンレスプレート4コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1674-31.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1674-31.zip",
+     "manualPdf": null
+    },
+    "MLE1675": {
+     "siteName": "MLステンレスプレート5コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1675.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1675.zip",
+     "manualPdf": null
+    },
+    "MLE1676": {
+     "siteName": "MLステンレスプレート6コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1676.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1676.zip",
+     "manualPdf": null
+    },
+    "MLE1670-B": {
+     "siteName": "MLステンレスプレートブランク枠付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1670-B.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1670-B.zip",
+     "manualPdf": null
+    },
+    "MLE1670-2B": {
+     "siteName": "MLステンレスプレートブランク枠付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1670-2B.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1670-2B.zip",
+     "manualPdf": null
+    },
+    "MLE1770": {
+     "siteName": "MLステンレスコンセント用プレート P:101 φ35.5",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1770.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1770.zip",
+     "manualPdf": null
+    },
+    "MLE1771": {
+     "siteName": "MLステンレスコンセント用プレート P:101 φ41.5",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1771.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1771.zip",
+     "manualPdf": null
+    },
+    "MLE1671-L": {
+     "siteName": "MLステンレスプレート角形コンセント用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1671-L.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1671-L.zip",
+     "manualPdf": null
+    },
+    "MLE1671-T": {
+     "siteName": "MLステンレスプレートテレホン枠付",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1671-T.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MLE1671-T.zip",
+     "manualPdf": null
+    },
+    "MF6756": {
+     "siteName": "ステンレスプレート丸ブランク（大）φ120 P:89",
+     "stock": "◆",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/MF6756.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/10/MF6756.zip",
+     "manualPdf": null
+    }
+   },
+   "discontinued": [
+    "MF6756"
+   ],
+   "pkNote": "アプリの PK に無い並び: '3+1+2'(MLE1036-312)・'3+3+3+3+3'(MLE16615)。'3+1+1' は ML に無い(P.156-157 の表に無し)"
+  },
+  {
+   "type": "家具・機器用(参考)",
+   "page": "155",
+   "items": {
+    "プレート梨地 1コ用": "ML1801W",
+    "プレート梨地 2コ用": "ML1802W",
+    "プレートB型光沢 1コ用": "ML1808W",
+    "プレートB型光沢 2コ用": "ML1807W",
+    "プレートB型光沢 3コ用": "ML1804W",
+    "取付金具 1コ用": "ML1521",
+    "取付金具 2コ用": "ML1522",
+    "取付金具 3コ用": "ML1523"
+   },
+   "note": "家具・機器に横向き取付(取付穴 50/95/140×24)。壁の連用ボックス用ではない",
+   "site": {
+    "ML1801W": {
+     "siteName": "ML家具・機器用器具プレート（1コ用）梨地仕上",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1801W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1801W.zip",
+     "manualPdf": null
+    },
+    "ML1802W": {
+     "siteName": "ML家具・機器用器具プレート（2コ用）梨地仕上",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1802W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1802W.zip",
+     "manualPdf": null
+    },
+    "ML1808W": {
+     "siteName": "ML家具・機器用器具プレートB形（1コ用）光沢仕上",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1808W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1808W.zip",
+     "manualPdf": null
+    },
+    "ML1807W": {
+     "siteName": "ML家具・機器用器具プレートB形（2コ用）光沢仕上",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1807W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1807W.zip",
+     "manualPdf": null
+    },
+    "ML1804W": {
+     "siteName": "ML家具・機器用器具プレートB形（3コ用）光沢仕上",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1804W.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1804W.zip",
+     "manualPdf": null
+    },
+    "ML1521": {
+     "siteName": "ML家具・機器用取付金具1コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1521.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1521.zip",
+     "manualPdf": null
+    },
+    "ML1522": {
+     "siteName": "ML家具・機器用取付金具2コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1522.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1522.zip",
+     "manualPdf": null
+    },
+    "ML1523": {
+     "siteName": "ML家具・機器用取付金具3コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1523.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1523.zip",
+     "manualPdf": null
+    }
+   }
+  }
+ ],
+ "frames": [
+  {
+   "code": "ML1511",
+   "name": "ML取付金具",
+   "kind": "標準(金属)",
+   "page": "154",
+   "note": "スイッチ・1コ用器具を3個まで。ダブルコンセント等(取付金具付)は不要",
+   "site": {
+    "siteName": "ML取付金具",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1511.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1511.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1516",
+   "name": "ML絶縁取付枠",
+   "kind": "絶縁",
+   "page": "154",
+   "site": {
+    "siteName": "ML絶縁取付枠",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1516.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1516.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1545W",
+   "name": "ML絶縁マット(ホワイト)",
+   "kind": "絶縁マット",
+   "page": "154",
+   "note": "メタルラス・金属板張りの造営物用(内線規程)。防水性能なし",
+   "site": {
+    "siteName": "ML絶縁マット（白）",
+    "stock": "○",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1545W.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1545W.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1515",
+   "name": "MLボード金具",
+   "kind": "ボックスなし工事",
+   "page": "154",
+   "note": "壁厚24mm以下。ボックスなしでボードに固着。器具が3連以上の場合は はさみ金具(ML1519・ML1520)を使用(P.154 参考)",
+   "site": {
+    "siteName": "MLボード金具",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1515.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1515.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1520",
+   "name": "MLはさみ金具(小)",
+   "kind": "ボックスなし工事",
+   "page": "154",
+   "note": "壁厚5〜10mm。はさみ金具またはMLボード金具でボックスなし工事が可能(P.154)",
+   "site": {
+    "siteName": "MLはさみ金具（小）",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1520.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1520.zip",
+    "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1520-60A1.pdf"
+   }
+  },
+  {
+   "code": "ML1519",
+   "name": "MLはさみ金具(大)",
+   "kind": "ボックスなし工事",
+   "page": "154",
+   "note": "壁厚12〜18mm。はさみ金具またはMLボード金具でボックスなし工事が可能(P.154)",
+   "site": {
+    "siteName": "MLはさみ金具（大）",
+    "stock": "○",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1519.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1519.zip",
+    "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1519-60A1.pdf"
+   }
+  },
+  {
+   "code": "MX0017-76",
+   "name": "ボード押さえ金具(NDG4361)",
+   "kind": "ボックスなし工事",
+   "page": "154",
+   "note": "壁厚7〜24mm。▲特注/購買品",
+   "site": {
+    "siteName": "MLボード押さえ金具NDG4361",
+    "stock": "▲",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "MX0017-77",
+   "name": "ボード押さえ金具(2連用)(NDG4363)",
+   "kind": "ボックスなし工事",
+   "page": "154",
+   "note": "壁厚7〜24mm。▲",
+   "site": {
+    "siteName": "MLボード押さえ金具（2連用）NDG4363",
+    "stock": "▲",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1562R",
+   "name": "ML用リード線(小)(50入)",
+   "kind": "付属品(渡り線)",
+   "page": "154",
+   "note": "カタログの組合せ例(P.149)ではスイッチ2個・3個にリード線を使用",
+   "site": {
+    "siteName": "ML用リード線（小）",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1562.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1562.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1563R",
+   "name": "ML用リード線(大)(50入)",
+   "kind": "付属品(渡り線)",
+   "page": "154",
+   "site": {
+    "siteName": "ML用リード線（大）",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1563.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1563.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1564",
+   "name": "ML棒端子 A-1.25LB(100入)",
+   "kind": "棒状形圧着端子",
+   "page": "154",
+   "site": {
+    "siteName": "ML棒端子（裸）A-1.25LB",
+    "stock": "△",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1561",
+   "name": "ML棒端子 A-2LB(100入)",
+   "kind": "棒状形圧着端子",
+   "page": "154",
+   "site": {
+    "siteName": "ML棒端子（裸） A-2LB",
+    "stock": "△",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1564-T",
+   "name": "ML絶縁付棒端子 塩ビ TA-1.25LB",
+   "kind": "棒状形圧着端子",
+   "page": "154",
+   "site": {
+    "siteName": "ML棒端子（塩ビ絶縁付） TA-1.25LB 耐熱75℃",
+    "stock": "△",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1561-T",
+   "name": "ML絶縁付棒端子 塩ビ TA-2LB",
+   "kind": "棒状形圧着端子",
+   "page": "154",
+   "site": {
+    "siteName": "ML棒端子（塩ビ絶縁付）TA-2LB耐熱75℃",
+    "stock": "△",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1564-N",
+   "name": "ML絶縁付棒端子 ナイロン NA-1.25LB",
+   "kind": "棒状形圧着端子",
+   "page": "154",
+   "site": {
+    "siteName": "ML棒端子（ナイロン絶縁付）NA-1.25LB耐熱105℃",
+    "stock": "△",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "ML1561-N",
+   "name": "ML絶縁付棒端子 ナイロン NA-2LB",
+   "kind": "棒状形圧着端子",
+   "page": "154",
+   "site": {
+    "siteName": "ML棒端子（ナイロン絶縁付）NA-2LB耐熱105℃",
+    "stock": "△",
+    "dimPdf": null,
+    "dxfZip": null,
+    "manualPdf": null
+   }
+  }
+ ],
+ "waterproof": [
+  {
+   "code": "ML1284",
+   "name": "ML抜け止め接地防雨ダブルコンセント アースターミナル付(露出・埋込用)",
+   "symKey": "2ELK",
+   "rating": "15A 125V",
+   "page": "159",
+   "note": "IPX3相当。シャッター付・刃受は抜け止め式・絶縁取付台付・アースターミナル付(P.159)。露出・埋込用。RX(露出防雨)にも該当",
+   "site": {
+    "ML1284": {
+     "siteName": "ML抜け止め接地防雨ダブルコンセント アースターミナル付",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1284.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1284.zip",
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code": "MX0017-74",
+   "name": "防水形埋込スイッチ(片切)NDG1931",
+   "symKey": "●",
+   "catSym": "●WP",
+   "rating": "15A 300V",
+   "page": "159",
+   "note": "IPX3相当(防雨)。東芝 NDG1931 の扱い(▲)。写真ではプレート(カバー)一体に見える",
+   "site": {
+    "MX0017-74": {
+     "siteName": "防水形埋込スイッチ（片切）NDG1931",
+     "stock": "▲",
+     "dimPdf": null,
+     "dxfZip": null,
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "code": "MX0017-75",
+   "name": "防水形埋込スイッチ(3路)NDG1933",
+   "symKey": "●3",
+   "catSym": "●3WP",
+   "rating": "15A 300V",
+   "page": "159",
+   "note": "東芝 NDG1933 の扱い(▲)",
+   "site": {
+    "MX0017-75": {
+     "siteName": "防水形埋込スイッチ（3路）NDG1933",
+     "stock": "▲",
+     "dimPdf": null,
+     "dxfZip": null,
+     "manualPdf": null
+    }
+   }
+  },
+  {
+   "kind": "防滴プレート(IPX2、取付金具付)",
+   "page": "160",
+   "byPK": {
+    "1": "ML1681",
+    "2": "ML1682",
+    "3": "ML1683"
+   },
+   "key": {
+    "1": "ML1681-K",
+    "2": "ML1682-K",
+    "3": "ML1683-K"
+   },
+   "other": {
+    "角形コンセント用": "ML1681-L",
+    "丸形φ35.5": "ML1690",
+    "丸形φ41.5": "ML1691",
+    "ダブルコンセント用(R17.3の丸形2口)": "ML1692"
+   },
+   "otherKey": {
+    "丸形φ35.5": "ML1690-K",
+    "丸形φ41.5": "ML1691-K",
+    "ダブルコンセント用": "ML1692-K"
+   },
+   "note": "1連のみ。取付金具付(取付枠は不要)。ML の2口コンセント(3コ用の穴)は 3コ用 ML1683。角形キー付はなし",
+   "site": {
+    "ML1681": {
+     "siteName": "ML防滴プレート1コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1681.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1681.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1681-60A1.pdf"
+    },
+    "ML1682": {
+     "siteName": "ML防滴プレート2コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1682.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1682.zip",
+     "manualPdf": null
+    },
+    "ML1683": {
+     "siteName": "ML防滴プレート3コ用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1683.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1683.zip",
+     "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/L1681-60A1.pdf"
+    },
+    "ML1681-K": {
+     "siteName": "MLキー付防滴プレート1コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1681-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1681-K.zip",
+     "manualPdf": null
+    },
+    "ML1682-K": {
+     "siteName": "MLキー付防滴プレート2コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1682-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1682-K.zip",
+     "manualPdf": null
+    },
+    "ML1683-K": {
+     "siteName": "MLキー付防滴プレート3コ用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1683-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1683-K.zip",
+     "manualPdf": null
+    },
+    "ML1681-L": {
+     "siteName": "ML防滴プレート角形コンセント用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1681-L.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1681L.zip",
+     "manualPdf": null
+    },
+    "ML1690": {
+     "siteName": "ML防滴プレート1コ用コンセント φ35.5",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1690.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1690.zip",
+     "manualPdf": null
+    },
+    "ML1691": {
+     "siteName": "ML防滴プレート1コ用コンセント φ41.5",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1691.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1691.zip",
+     "manualPdf": null
+    },
+    "ML1692": {
+     "siteName": "ML防滴プレートダブルコンセント用",
+     "stock": "◎",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1692.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1692.zip",
+     "manualPdf": null
+    },
+    "ML1690-K": {
+     "siteName": "MLキー付防滴プレート1コ用コンセント φ35.5",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1690-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1690-K.zip",
+     "manualPdf": null
+    },
+    "ML1691-K": {
+     "siteName": "MLキー付防滴プレート 1コ用コンセントφ41.5",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1691-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1691-K.zip",
+     "manualPdf": null
+    },
+    "ML1692-K": {
+     "siteName": "MLキー付防滴プレートダブルコンセント用",
+     "stock": "○",
+     "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/12/ML1692-K.pdf",
+     "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1692-K.zip",
+     "manualPdf": null
+    }
+   }
+  }
+ ],
+ "otherP162": [
+  {
+   "code": "MZ6192",
+   "name": "2P用ブランクチップ(刃受穴用)",
+   "page": "162",
+   "note": "名前はメーカーサイトの品名。カタログP.162は「ブランクチップ」とだけ記載(刃受穴に異物が入るのを防ぐ)。プレート・枠に付けるブランクではない",
+   "site": {
+    "siteName": "2P用ブランクチップ",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MZ6192.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MZ6192.zip",
+    "manualPdf": null
+   }
+  },
+  {
+   "code": "MZ6570",
+   "name": "OAタップ用ブランクチップ",
+   "page": "162",
+   "site": {
+    "siteName": "OAタップ用ブランクチップ",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MZ6570.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MZ6570.zip",
+    "manualPdf": null
+   },
+   "note": "名前はメーカーサイトの品名。カタログP.162の取付例はOAタップ"
+  },
+  {
+   "code": "MR3423",
+   "name": "7A 中間スイッチ(スライド)",
+   "rating": "7A 250V",
+   "page": "162",
+   "note": "コード中間用(埋込でない)",
+   "site": {
+    "siteName": "7A 中間スイッチ（スライド）",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3423.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3423.zip",
+    "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/R3423-60A1.pdf"
+   }
+  },
+  {
+   "code": "MR3435",
+   "name": "15A 中間スイッチ",
+   "rating": "15A 250V",
+   "page": "162",
+   "site": {
+    "siteName": "15A 中間スイッチ（スライド）",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3435.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3435.zip",
+    "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/R3435-60A1.pdf"
+   },
+   "note": "サイトの品名は「15A 中間スイッチ(スライド)」、カタログ表は「15A 中間スイッチ」。コード中間用(埋込でない)"
+  },
+  {
+   "code": "MR3436",
+   "name": "15A リモート用スイッチ",
+   "rating": "15A 300V",
+   "page": "162",
+   "site": {
+    "siteName": "15A リモート用スイッチ",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3436.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MR3436.zip",
+    "manualPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/R3436-60A1.pdf"
+   }
+  },
+  {
+   "code": "MK5422",
+   "name": "リモートスイッチ(コード2.5m付)",
+   "rating": "10A 125V",
+   "page": "162",
+   "site": {
+    "siteName": "リモートスイッチ（コード2.5m付）",
+    "stock": "◎",
+    "dimPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MK5422.pdf",
+    "dxfZip": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/MK5422.zip",
+    "manualPdf": null
+   }
+  }
+ ],
+ "productUrlPattern": "https://www.meiko-g.co.jp/data/drowing/?s={品番}&post_type=drowing  (公式「図面データ・取扱説明書」検索。品番・品名・RoHS・在庫・寸法図PDF・DXF・取扱説明書の行が出る。前方一致のため ML1111W では -K・-N も出る。品番ごとの製品HTMLページは無い)",
+ "dimPdfPattern": "https://www.meiko-g.co.jp/cms/wp-content/uploads/{年}/{月}/{ファイル名}.pdf  (年月・ファイル名が品番ごとに違う(例: ML1287W/R/M/C は共通の ML1287.pdf)ため、作れない。各品番の dimPdf を表で持つ)",
+ "photoUrlPattern": null,
+ "photoNote": "公式サイトに品番ごとの製品写真のURLは無い(検索結果・図面ページとも写真なし)。写真はカタログPDFから切り出すか販売店(PHW)。デジタルカタログ(電カタ) https://www.dencata.jp/iportal/cv.do?c=2374440000&pg={ページ}&v=DENCATA がサイトからリンクされている(pg とカタログ印刷ページの対応は未確認)",
+ "catalogPdf": "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/01/2026-2027-meiko-catalog_s.pdf",
+ "examples": [
+  "https://www.meiko-g.co.jp/data/drowing/?s=ML1287&post_type=drowing (ML1287C/M/R/W・T2 等の行。確認済)",
+  "https://www.meiko-g.co.jp/data/drowing/?s=MLE1011&post_type=drowing (MLE1011 の1行のみ。確認済)",
+  "https://www.meiko-g.co.jp/data/drowing/?s=ML1259W&post_type=drowing (ML1259Ｗ と ML1259W-C。確認済)",
+  "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1111W.pdf (寸法図PDF、HTTP 206/application/pdf 確認)",
+  "https://www.meiko-g.co.jp/cms/wp-content/uploads/2024/06/ML1287.pdf (ML1287 の寸法図PDF、確認)",
+  "https://www.meiko-g.co.jp/cms/wp-content/uploads/2025/07/L1111-60A1.pdf (ML1111W の取扱説明書)"
+ ],
+ "notes": [
+  "ML は JIS 大角形連用(1コ=1/3連、器具 28×22.7mm)。スイッチ・1口器具は ML取付金具 ML1511 に3個まで。2口コンセント・EET(カバー付)・高容量などは取付金具付で1連(3コ)を占め、3コ用プレートを使う(P.149 の組合せ例: 2コ口コンセント+プレート、取付金具なし)。",
+  "カセット(-C)= 絶縁取付枠付(P.152・153 ご注意)。接地分離形 = 取付金具と接地極が電気的に分離(同)。",
+  "スイッチ1個以上の組合せ例(P.149)は スイッチ+取付金具+リード線+プレート。スイッチ1個は スイッチ+取付金具+プレート。",
+  "ML1351W(オンライト)は 3線式(100V)。アプリの ●L(確認表示灯付)に入れるなら注意書きが必要。3路の確認表示灯付(●3L)は ML に無い。",
+  "4路の位置表示灯付は表示付(-N)の ML1314W-N のみ(ML1314W は無い)。",
+  "在庫記号(サイト): ◎在庫品 ○準在庫品 △受注品 ▲特注品/購買品 ◆製造中止品・在庫品限り。◆: ML1111W-K・ML1113W-K・ML1115W-N・ML1116W-N・ML1117・ML1119(カタログ◆、サイトは○)・ML1320W・ML1248W-C・ML1219W・ML1224W・ML1223W・MF6756。",
+  "新金属・ステンレスのプレートの2連 1+1・3連の一部は無い(表の—)。ステンレスは2連(6コ用)まで、新金属は15コ用(5連)まで、エレガントは9コ用(3連)まで。12コ用・15コ用は新金属のみ。",
+  "エレガントの角穴<2連>(MLE1021-K)、丸穴 φ35.5/41.5/58.5 のプレートは適合コンセントが ME/MH/MU(他シリーズ)で、ML 器具用ではない(P.157 適合コンセント品番)。",
+  "メーカーサイトには カタログのP.148-162 に無い色違い(-1 接地リード線付: ML1214WW-1/R-1/M-1/C-1、ML1215WW-1…、ML1249WW-1…、ML1411WW-1…、ML1219/1224の-1(◆)、ML1283*-1 設備用抜け止めダブル、医用 ML1415/1272/1282)がある。これらは P.134-142(医用・設備用)の品で、今回は見ていないため data に入れていない。",
+  "ML1259W はサイトでは「ML1259Ｗ」(全角Ｗ)で登録。検索 s=ML1259W でヒットする。",
+  "MX0017-74/75/76/77 は品名に東芝品番(NDG1931/1933/4361/4363)が付く購買品。サイトに図面PDFなし。",
+  "カタログの価格(標準価格・税抜)は data に入れていない(必要なら各ページに記載)。"
+ ],
+ "uncertain": [
+  "ML1119 の在庫: カタログP.155は◆、サイトは○。どちらが新しいか未確認",
+  "ML1284 をプレートなしで使うこと・ボックスへの取付方法はカタログに明記なし(露出・埋込用とのみ)。プレート要否は寸法図PDF等で要確認",
+  "防滴プレートとMLの2口コンセント(ML1287W等)の組合せ: カタログP.160に対応表なし。3コ用(ML1683)を使う想定はP.149の組合せ例(2コ口コンセント+3コ用プレート相当)からの推定。ML1692(ダブルコンセント用 R17.3)は丸形2口用で、ML の角形2口用ではないと思われるが明記なし",
+  "MX0017-74/75 のプレート一体は写真からの判断(本文に記載なし)"
+ ],
+ "verify": {
+  "date": "2026-12-19",
+  "by": "検証エージェント",
+  "how": "印刷P.148-162を自分で画像化して全品番・色・定格・在庫・コマ数・プレート対応を照合。ML1119はサイト検索も再取得"
+ }
+}

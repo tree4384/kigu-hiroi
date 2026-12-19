@@ -14,7 +14,7 @@ const put=(ps,r,src)=>{if(!ps)return;for(const x of ps){if(!x.code||x.st==='misc
 const run=(r,src)=>{calls++;try{put(partsR(r),r,src)}catch(e){errs++;errS.add(String(e).slice(0,80))}};
 const SW=['●','●3','●4','●2P','●H','●3H','●4H','●L','●3L'];
 for(const k of allSer()){const s=ser(k);const X=RX[s.rx||s.m];
- const singles=s.f==='set'?Object.keys(NEMA):s.f==='floor'?['床2E']:Object.keys(SYM).filter(y=>!isSp(y)&&SYM[y][1]!=='f'&&!['ET単'].includes(y)||y==='ET単');
+ const singles=s.f==='set'?Object.keys(s.ne||NEMA):s.f==='floor'?['床2E']:Object.keys(SYM).filter(y=>!isSp(y)&&SYM[y][1]!=='f'&&!['ET単'].includes(y)||y==='ET単');
  const plV=['','none',...plcOf(k)],frV=['',...frsOf(k).map(f=>f.n)];
  for(const t of s.types)for(const c of s.cols){
   const R=(syms,extra={})=>({id:'z',k,t,c,s:syms,n:1,m:'',...extra});
