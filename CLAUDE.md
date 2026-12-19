@@ -68,6 +68,7 @@
 - 確かめ方(年1回): `node tools/list_codes.js /tmp/codes.json`(Playwright でアプリを開き、全品番とリンクを書き出す)→ `python3 -I tools/check_links.py /tmp/codes.json [--maker 神保電器]`(同じサイトへは0.6秒あけて1件ずつ開き、その品番のページかを確かめる。失敗は NG と出て終了コード1)。
 
 ## 開発者への要望(2026-12-18)
+- 2026-12-20 持ち主の希望で、ボタンとダイアログの見出しの文字を「開発者への要望」から「要望・改善依頼」に変えた(5つのアプリで同じ。中のしくみ・名前 yb- はそのまま)。
 - 5つのアプリ(配線器具拾い・電圧降下・配管選定・区画貫通選定・施工写真台帳)で同じしくみ。画面のいちばん下(ページの最後)に小さい「開発者への要望」ボタン。押すとダイアログ(要望 必須・3000文字まで / お名前 任意・60文字まで / 人には見えないいたずら対策の欄 hp)で「送信」。
 - 部品は `<style id="ds-yb-css">`(</head> の直前)と `<script id="ds-yb">`(</body> の直前)。5つのアプリで中身を同じにする(直すときは全部に同じ直しを入れる)。違うのはその前の1行 `window.YB_APP='配線器具拾い'` だけ。見た目はアプリの CSS 変数(--acc・--card・--ink・--sub・--line・--in など)を使う。下に張り付くバー(position:fixed)があれば、ページの最後でバーに隠れないように下を空ける(fit)。開いただけではキーボードを出さない(見出しにフォーカス)。
 - 送り先は ds-yb の中の YB_URL(受け取りは kigu-hiroi/tools/youbou.gs の Google Apps Script。スプレッドシートに1行ずつ書き、持ち主のGmailにお知らせ)。YB_URL は https://script.google.com/macros/s/AKfycbyjUUeEqg67-src2SV29OAnBWvYBcniuSfPk22I6tIYyFaJ7CEHr0HonRCyoDRNhVg/exec(2026-12-18 持ち主がデプロイ。届いた要望はドライブ「00.アプリ」のスプレッドシート「アプリへの要望」とGmail)。空('')にするとボタンを出さない。
