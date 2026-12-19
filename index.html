@@ -549,7 +549,7 @@ pick(){
   $('pcopy').hidden=$('pdel').hidden=!p;$('pdel').className='mini ng';$('pdel').textContent='削除';
   $('serTx').textContent=serName(S.sel);$('colRow').innerHTML=colChips(s.cols,S.sel.c);const fl=!RXok(S.sel.k);$('mtSeg').hidden=false;$('mtSeg').innerHTML=[['','埋込型'],['x','露出型']].map(([a,b])=>`<button data-mt="${a}" aria-pressed="${(S.sel.m||'')===a}">${b}</button>`).join('');
   const pc=ptOK()?plcOf(S.sel.k):[],fs=frsOf(S.sel.k),op=S.opt||(S.opt={pl:'',fr:''}),opl=pc.includes(op.pl)&&op.pl!==pl0c(S.sel.k,S.sel.c)?op.pl:'',ofr=fs.some(f=>f.n===op.fr)?op.fr:'',sg=(t,k,L,v)=>`<div class="ptrow"><small>${t}</small><div class="seg">${L.map(([a,b])=>`<button data-${k}="${esc(a)}" aria-pressed="${v===a}">${esc(b)}</button>`).join('')}</div></div>`;
-  /* 拾い出し画面ではプレート・取付枠を選ばない(タイチ 2026-12-18: 集計表の行で変更する)。拾うときは標準・器具と同色・標準の取付枠 */
+  /* 拾い出し画面ではプレート・取付枠を選ばない(持ち主 2026-12-18: 集計表の行で変更する)。拾うときは標準・器具と同色・標準の取付枠 */
   $('bxRow').innerHTML='';if(0)$('bxRow').innerHTML=(pc.length>1||pc.length&&pc[0]!==S.sel.c?sg('プレート色','opl',[['',pc.includes(S.sel.c)?'器具と同色':'標準('+colName(pc[0])+')'],...pc.filter(c=>c!==pl0c(S.sel.k,S.sel.c)).map(c=>[c,colName(c)])],opl):'')+(fs.length?sg('取付枠','ofr',[['','標準'],...fs.map(f=>[f.n,f.n])],ofr):'');
   const [cH,cA]=convN();$('convBar').innerHTML=cA?`<div class="conv">拾い出し済みの器具も「${esc(serName(S.sel))}」に変更しますか？<div class="row">${cH&&cH<cA?`<button data-cv="here">この使用場所のみ(${cH}件)</button>`:''}<button class="pri" data-cv="all">${cH<cA?'全使用場所':'変更'}(${cA}件)</button><button data-cv="no">変更しない</button></div></div>`:'';
   const list=s.f==='set'?Object.keys(NEMA):s.f==='floor'?['床2E']:stdOf(S.sel.k),two=s.f!=='set'&&s.f!=='floor';
@@ -805,7 +805,7 @@ $('undoB').onclick=()=>{const u=undo,p=u&&S.places.find(q=>q.id===u.pid);$('toas
 const ptOf=(r,o)=>r.s.some(isSp)||isX(r.k)||r.m&&RXok(r.k)||['set','floor'].includes(ser(r.k).f)||!o.pl&&!r.o?[]:['k','r','d'].filter(t=>t===r.o||(()=>{try{return partsR({...r,o:t,pl:''}).some(x=>x.slot[0]==='p'&&x.code)}catch(e){return false}})());
 /* 鍵付・防水・防滴のプレートで、色を変えても品番が変わらないときは色を出さない */
 const pcd=(r,c)=>{try{return partsR({...r,pl:c}).filter(x=>x.slot[0]==='p').map(x=>x.code).join()}catch(e){return ''}};
-/* 行の「プレート・取付枠」のホイール(タイチ 2026-12-18): 列 = プレートの種類(標準/鍵付 K/防水 WP/防滴/なし) / プレート色 / プレートの形 / 取付枠。
+/* 行の「プレート・取付枠」のホイール(持ち主 2026-12-18): 列 = プレートの種類(標準/鍵付 K/防水 WP/防滴/なし) / プレート色 / プレートの形 / 取付枠。
    選べるものが1つしかない列は出さない。左の列を変えると右の列を作り直す(プレートなしなら色・形は「－」)。決定で行の o・pl・ps(g)・fr を書きかえる。
    ホイールの上に、決定前の予定の品番(とプレートの形の絵)を出す */
 const psKey=(r,o)=>(o.g||[r.s.length]).join('+')+'|'+(o.ps||'');
@@ -874,7 +874,7 @@ function wheel(title,names,vals,list,done,opt={}){const V=[...vals],n=names.leng
    /* ほかの項目をタップするとそこまで回す。まん中の項目をもう一度タップすると決定 */
    l.addEventListener('click',e=>{const it=e.target.closest('.whi');if(!it)return;const j=[...l.children].indexOf(it),c=Math.round(l.scrollTop/WIH);if(j===c&&Math.abs(l.scrollTop-c*WIH)<2){settle(l);ok();return}l.scrollTo({top:j*WIH,behavior:rmo()?'auto':'smooth'})})});
   cur(vis[0]);prev();$('whO').onclick=ok;L[vis[0]]?.focus({preventScroll:true})}
-/* ---- 工事(現場)ごとのデータ(タイチ 2026-12-18): 工事ごとに 工事名(S.job)・使用場所(S.places)・選んでいるシリーズ(S.sel)・S.opt・選んでいる使用場所(cur)を持つ。品番の手入力(S.cat)は全工事で共通。
+/* ---- 工事(現場)ごとのデータ(持ち主 2026-12-18): 工事ごとに 工事名(S.job)・使用場所(S.places)・選んでいるシリーズ(S.sel)・S.opt・選んでいる使用場所(cur)を持つ。品番の手入力(S.cat)は全工事で共通。
    保存(端末): 今の工事は今までどおり haisen-v1(と haisen-v1-cur)に書く(前の版に戻しても今の工事を読める)。工事の一覧は haisen-v1-pj = {cur:今の工事の id, list:[{id,ord,job,places,sel,opt,pc}]}
    (今の工事は {id,ord} だけ。中身は haisen-v1)。haisen-v1-pj が無い(前の版のデータ)ときは haisen-v1 の中身を最初の工事として引き継ぐ。
    アーティファクト(Claude の db)では工事の切り替えはせず、工事名の変更だけ(PJ=null) */
