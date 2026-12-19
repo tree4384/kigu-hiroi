@@ -4,6 +4,7 @@
 if(/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){for(const[r,h]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}for(const[n,c]of[['theme-color','#0c7380'],['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title','器具拾い']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
+<script src="fb-cloud.js" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの型番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の下の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーカタログから切り抜いた器具の写真と品番を表示(パナソニック・神保電器・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -91,6 +92,8 @@ header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{w
 #job{margin-left:auto;max-width:46%;min-width:0;display:flex;align-items:center;justify-content:flex-end;text-align:right;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;font-size:16px;border-radius:0;min-height:44px;color:var(--ink)}#job span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#job.un{color:var(--sub)}header h1{flex:none}@media (max-width:360px){header h1{font-size:21px}}#job::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:-5px 3px 0 9px;color:var(--sub)}
 /* 工事の切り替え(ホイールの下のボタン) */
 .pjb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.pjb .btn{min-height:44px;padding:0 4px;font-size:14px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}.btn.arm{background:var(--ng);border-color:var(--ng);color:light-dark(#fff,#2a0b06)}.box:has(#hrRep){max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+/* クラウド保存(工事の切り替えの下) */
+.pjc{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.pjs{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.4;color:var(--sub);overflow-wrap:anywhere}.pjs span{display:block}.pjs span.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cSt.ng{color:var(--ng)}.pjc .btn{flex:none;min-height:44px;padding:0 16px;font-size:14px}
 #state{padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 </style>
 <header>
@@ -483,11 +486,13 @@ const lnk=k=>{const s=ser(k);return [[CATURL[k],s.n+(/pdf(\.html)?$/.test(CATURL
 
 /* ---- 状態と保存 ---- */
 let selE=null,editY=null,S={places:[],job:'',sel:{k:'pf',t:'モダン',c:'ホワイト',m:''},cat:{},opt:{pl:'',fr:''}},cur=null,view='pick',catSel='c',multi=null,pend={},pendK='',sumBy='all',catK='pf',db=null,ready=false,dl=null;
-const BUSY={},LS='haisen-v1',later={};
+const BUSY={},LSB='haisen-v1',later={};
+/* 端末の保存場所: ログインしていないとき=haisen-v1、ログイン中=haisen-v1:<uid>(人ごと。下の「クラウド保存」) */
+let LS=LSB;try{const u=localStorage.getItem(LSB+'-last');if(u)LS=LSB+':'+u}catch{}
 const ser=k=>SER[k]||S.cat[k]?.ser||SER.pf;
 const allSer=()=>[...Object.keys(SER).filter(k=>!SER[k].hide),...Object.keys(S.cat).filter(k=>S.cat[k].ser)];
 function save(path,get){ // 同じ文書は1つずつ、まとめて書く
-  if(!db){if(!later.ls){later.ls=1;queueMicrotask(()=>{later.ls=0;try{localStorage.setItem(LS,JSON.stringify(S))}catch{}})}return} // 端末保存: 同じ処理の中の保存は1回にまとめる(CSV読み込みで使用場所が多いとき)
+  if(!db){if(!later.ls){later.ls=1;queueMicrotask(()=>{later.ls=0;try{localStorage.setItem(LS,JSON.stringify(S))}catch{}})}cTouch(path);return} // 端末保存: 同じ処理の中の保存は1回にまとめる(CSV読み込みで使用場所が多いとき)
   clearTimeout(later[path]);BUSY[path]=(BUSY[path]||0)||1;
   later[path]=setTimeout(async function go(){const d=get();try{d?await db.doc(path).set(JSON.parse(JSON.stringify(d))):await db.doc(path).delete();BUSY[path]=0;note('')}catch(e){note(e?.code==='quota_exceeded'?'保存容量の上限に達したため保存できませんでした':'保存できませんでした。通信状態の良い場所で再度操作してください')}},450)}
 const savePl=p=>save('places/'+p.id,()=>S.places.includes(p)?{name:p.name,ord:p.ord,rows:p.rows}:null);
@@ -753,7 +758,7 @@ function phView(y){const sel=S.sel,s=ser(sel.k),f=phFind(sel,y),ps=partsR({...se
 const KP={on:false,y:null,q:null,v:'',fresh:true,t:''};
 function kpShow(){$('kpT').innerHTML=KP.h||esc(KP.t);$('kpV').textContent=KP.v||'–';$('kp').hidden=!KP.on;document.body.classList.toggle('kpo',KP.on);$('nav').style.visibility=KP.on?'hidden':''}
 function kpOpen(o){Object.assign(KP,{on:true,y:o.y||null,q:o.q||null,b:o.b||0,v:o.v||'',fresh:true,t:o.t,h:o.h});editY=o.y||null;render();kpShow();requestAnimationFrame(()=>{const el=o.y?$('tiles').querySelector('.ed'):document.querySelector(`[data-q="${o.q}"]`);if(!el)return;const r=el.getBoundingClientRect(),lim=innerHeight-$('kp').offsetHeight-12;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:'smooth'});else if(r.top<8)scrollBy({top:r.top-80,behavior:'smooth'})})}
-function kpClose(){KP.on=false;KP.y=KP.q=null;KP.b=0;editY=null;kpShow();render()}
+function kpClose(){KP.on=false;KP.y=KP.q=null;KP.b=0;editY=null;kpShow();render();if(cHold)setTimeout(cLater)}
 function kpDone(){if(!KP.on)return;const n=KP.v?Math.min(9999,+KP.v):0,y=KP.y,q=KP.q;KP.on=false;
   if(y){if(n>0)pend[y]=n;else delete pend[y]}
   else if(KP.b){if(multi)multi.q=n>0?String(n):''}
@@ -836,7 +841,7 @@ function rowOptView(id){const r=rowById(id);if(!r)return close();const o=optAv(r
    V=>{const x=rowTry(r,V),p=S.places.find(q=>q.rows.includes(r));['o','pl','fr','g','ps'].forEach(k=>x[k]!==undefined?r[k]=x[k]:delete r[k]);savePl(p);render()},
    {show,sub:`<p class="sub" style="margin:-4px 2px 8px">${labH(r.s,r.g)}　${esc(serName(r))}　${r.n}個</p>`,prev:V=>rowPrev(rowTry(r,V),show[2])})}
 /* まん中に出る画面 */
-let back,dlgNo=null;const open=h=>{dlgNo=null;if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=h;$('dlg').hidden=false;phxFill()},close=()=>{$('dlg').hidden=true;$('box').innerHTML='';back?.focus?.({preventScroll:true})};
+let back,dlgNo=null;const open=h=>{dlgNo=null;if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=h;$('dlg').hidden=false;phxFill()},close=()=>{$('dlg').hidden=true;$('box').innerHTML='';back?.focus?.({preventScroll:true});if(cHold)setTimeout(cLater)};
 /* dlgNo: キャンセル(外側のタップ・Escape)で前の画面に戻すとき(工事名の入力 → 工事のホイール) */
 const dlgX=()=>{const f=dlgNo;close();f?.()};$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('[data-no]'))dlgX()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)dlgX()});
 function edit(d){const i=d.ed.indexOf('|'),k=d.ed.slice(0,i),slot=d.ed.slice(i+1),own=S.cat[k]?.codes?.[slot];
@@ -886,11 +891,11 @@ function wheel(title,names,vals,list,done,opt={}){const V=[...vals],n=names.leng
    保存(端末): 今の工事は今までどおり haisen-v1(と haisen-v1-cur)に書く(前の版に戻しても今の工事を読める)。工事の一覧は haisen-v1-pj = {cur:今の工事の id, list:[{id,ord,job,places,sel,opt,pc}]}
    (今の工事は {id,ord} だけ。中身は haisen-v1)。haisen-v1-pj が無い(前の版のデータ)ときは haisen-v1 の中身を最初の工事として引き継ぐ。
    アーティファクト(Claude の db)では工事の切り替えはせず、工事名の変更だけ(PJ=null) */
-const PJK=LS+'-pj',PJD=['job','places','sel','opt','pc'];let PJ=null;
+let PJK=LS+'-pj';const PJD=['job','places','sel','opt','pc'];let PJ=null;
 const jc=o=>JSON.parse(JSON.stringify(o)),pjNm=j=>j||'工事名未設定';
-function pjW(){try{localStorage.setItem(PJK,JSON.stringify({cur:PJ.cur,list:PJ.list.map(x=>x.id===PJ.cur?{id:x.id,ord:x.ord}:x)}));return true}catch{note('保存容量の上限に達したため保存できませんでした');return false}}
+function pjW(){try{localStorage.setItem(PJK,JSON.stringify({cur:PJ.cur,list:PJ.list.map(x=>x.id===PJ.cur?{id:x.id,ord:x.ord,...(x.u?{u:x.u}:{}),...(x.c?{c:x.c}:{}),...(x.fresh?{fresh:1}:{})}:x)}));return true}catch{note('保存容量の上限に達したため保存できませんでした');return false}}
 function pjLoad(){let l=[],c=null;try{const o=JSON.parse(localStorage.getItem(PJK));if(o&&Array.isArray(o.list)){l=o.list.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&x.id).map(x=>({...x,ord:+x.ord||0}));c=o.cur}}catch{}
-  if(!l.some(x=>x.id===c)){c=uid();l.push({id:c,ord:Math.max(0,...l.map(x=>x.ord))+1})}PJ={cur:c,list:l};pjW()}
+  if(!l.some(x=>x.id===c)){c=uid();l.push({id:c,ord:Math.max(0,...l.map(x=>x.ord))+1,...(!S.job&&!S.places.length?{fresh:1}:{})})}PJ={cur:c,list:l};pjW()}
 const pjOut=()=>jc({job:S.job,places:S.places,sel:S.sel,opt:S.opt,pc:cur});
 function pjIn(x){S.job=typeof x.job==='string'?x.job:'';S.places=(Array.isArray(x.places)?x.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));
   S.sel=x.sel&&typeof x.sel==='object'&&allSer().includes(x.sel.k)?x.sel:{k:'pf',t:'モダン',c:'ホワイト',m:''};S.opt=x.opt&&typeof x.opt==='object'?x.opt:{pl:'',fr:''};
@@ -908,7 +913,7 @@ function pjGo(id,keep){const b=PJ.list.find(x=>x.id===id);if(!b)return false;if(
 /* 切り替えの書き込み: 一覧 → 今の工事の順。今の工事が書けなければ一覧を元に戻す */
 function pjSw(){let o=null;try{o=localStorage.getItem(PJK)}catch{}if(!pjW())return false;
   try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LS+'-cur',cur||'');note('');return true}catch{try{o==null?localStorage.removeItem(PJK):localStorage.setItem(PJK,o)}catch{}return false}}
-function pjNew(name){const sel=jc(S.sel),id=uid();PJ.list.push({id,ord:Math.max(0,...PJ.list.map(x=>x.ord))+1,job:name,places:[],sel,opt:{pl:'',fr:''},pc:null});if(pjGo(id))return id;PJ.list=PJ.list.filter(x=>x.id!==id);return null}
+function pjNew(name){const sel=jc(S.sel),id=uid();PJ.list.push({id,ord:Math.max(0,...PJ.list.map(x=>x.ord))+1,job:name,places:[],sel,opt:{pl:'',fr:''},pc:null});if(pjGo(id)){cMark(id);return id}PJ.list=PJ.list.filter(x=>x.id!==id);return null}
 /* ホイールのまん中の工事 */
 const pjMid=()=>{const l=$('box').querySelector('.whl');return l?._it?.[Math.max(0,Math.min(l._it.length-1,Math.round(l.scrollTop/WIH)))]?.[0]}
 function pjName(title,val,okT,f,no){open(`<h2>${title}</h2><label class="fld"><small>工事名</small><input id="pjN" autocomplete="off" maxlength="80" value="${esc(val)}"></label><p class="msg" id="pjM" hidden>工事名を入力してください</p><div class="row"><button class="btn" data-no>キャンセル</button><button class="btn pri" id="pjO">${okT}</button></div>`);
@@ -916,22 +921,118 @@ function pjName(title,val,okT,f,no){open(`<h2>${title}</h2><label class="fld"><s
 function pjOpen(at){if(KP.on)kpDone();if(!PJ){pjName('工事名の変更',S.job,'決定',v=>{S.job=v;saveMeta();render()});return}
   const L=pjAll(),q=x=>x.places.reduce((a,p)=>a+(p.rows||[]).reduce((b,r)=>b+(+r.n||0),0),0);
   wheel('工事の切り替え',['工事'],[at&&L.some(x=>x.id===at)?at:PJ.cur],()=>L.map(x=>[x.id,pjNm(x.job),(x.id===PJ.cur?'選択中・':'')+'使用場所'+x.places.length+'件・数量'+q(x)]),V=>pjGo(V[0]),
-   {prev:V=>`<p class="pjf">${esc(pjNm(L.find(x=>x.id===V[0])?.job))}</p>`,foot:'<div class="pjb"><button class="btn" id="pjNew">新規作成</button><button class="btn" id="pjRen">名前変更</button><button class="btn" id="pjDup">複製</button><button class="btn" id="pjDel">削除</button></div>'});
+   {prev:V=>`<p class="pjf">${esc(pjNm(L.find(x=>x.id===V[0])?.job))}</p>`,foot:'<div class="pjb"><button class="btn" id="pjNew">新規作成</button><button class="btn" id="pjRen">名前変更</button><button class="btn" id="pjDup">複製</button><button class="btn" id="pjDel">削除</button></div>'+cFoot()});cWire();
   const nm=id=>pjNm(pjAll().find(x=>x.id===id)?.job);
   $('pjNew').onclick=()=>{const m=pjMid();pjName('工事の新規作成','工事'+(PJ.list.length+1),'作成',v=>{if(pjNew(v))toast('工事「'+v+'」を作成しました')},()=>pjOpen(m))};
-  $('pjRen').onclick=()=>{const id=pjMid(),x=pjAll().find(x=>x.id===id);if(!x)return;pjName('工事名の変更',x.job,'決定',v=>{if(id===PJ.cur){S.job=v;pjSave();render()}else{PJ.list.find(y=>y.id===id).job=v;pjW()}pjOpen(id)},()=>pjOpen(id))};
+  $('pjRen').onclick=()=>{const id=pjMid(),x=pjAll().find(x=>x.id===id);if(!x)return;pjName('工事名の変更',x.job,'決定',v=>{if(id===PJ.cur){S.job=v;pjSave();render()}else{PJ.list.find(y=>y.id===id).job=v;pjW()}cMark(id);pjOpen(id)},()=>pjOpen(id))};
   $('pjDup').onclick=()=>{const id=pjMid(),L=pjAll(),i=L.findIndex(x=>x.id===id);if(i<0)return;const src=id===PJ.cur?pjOut():jc(PJD.reduce((o,k)=>(o[k]=L[i][k],o),{})),m={};
     src.places=(src.places||[]).map(p=>{const n=uid()+Object.keys(m).length;m[p.id]=n;return{...p,id:n}});src.pc=m[src.pc]||null;src.job=pjNm(src.job)+'(複製)';
-    const nid=uid();PJ.list.push({id:nid,ord:L[i+1]?(L[i].ord+L[i+1].ord)/2:L[i].ord+1,...src});if(!pjW()){PJ.list=PJ.list.filter(x=>x.id!==nid);pjOpen(id);return}pjOpen(nid)};
+    const nid=uid();PJ.list.push({id:nid,ord:L[i+1]?(L[i].ord+L[i+1].ord)/2:L[i].ord+1,...src});if(!pjW()){PJ.list=PJ.list.filter(x=>x.id!==nid);pjOpen(id);return}cMark(nid);pjOpen(nid)};
   $('pjDel').onclick=e=>{const b=e.currentTarget,id=pjMid();if(!id)return;if(b._id!==id&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='削除'}b._id=id;twice(b,()=>pjDel(id))};
   $('box').querySelector('.whl').addEventListener('scroll',()=>{const b=$('pjDel');if(b?.classList.contains('arm')&&b._id!==pjMid()){b.classList.remove('arm');b.textContent='削除'}},{passive:true})}
 /* 削除(元に戻すトースト)。今の工事を消したときは隣の工事へ。最後の1件を消したときは空の工事を作る */
 function pjDel(id){const L=pjAll(),i=L.findIndex(x=>x.id===id);if(i<0)return;const was=id===PJ.cur,e={...(was?{id,ord:L[i].ord,...pjOut()}:jc(PJ.list.find(x=>x.id===id)))};close();
-  PJ.list=PJ.list.filter(x=>x.id!==id);let ph=null;
-  if(was){const n=L[i+1]||L[i-1];if(n)pjGo(n.id,1);else{ph=uid();PJ.list.push({id:ph,ord:e.ord,job:'',places:[],sel:jc(S.sel),opt:{pl:'',fr:''},pc:null});pjGo(ph,1)}}else pjW();
+  PJ.list=PJ.list.filter(x=>x.id!==id);cDel(id);let ph=null;
+  if(was){const n=L[i+1]||L[i-1];if(n)pjGo(n.id,1);else{ph=uid();PJ.list.push({id:ph,ord:e.ord,fresh:1,job:'',places:[],sel:jc(S.sel),opt:{pl:'',fr:''},pc:null});pjGo(ph,1)}}else pjW();
   undo={pj:{e,was,ph}};$('toastT').textContent='工事「'+pjNm(e.job)+'」を削除しました';$('undoB').hidden=false;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>{$('toast').hidden=true;undo=null},6000)}
-function pjUndo(u){if(PJ.list.some(x=>x.id===u.e.id))return;PJ.list.push(u.e);if(!u.was){pjW();render();return}
-  const ph=u.ph&&PJ.cur===u.ph&&!S.job&&!S.places.length;if(ph)PJ.list=PJ.list.filter(x=>x.id!==u.ph);pjGo(u.e.id,ph)}
+function pjUndo(u){if(PJ.list.some(x=>x.id===u.e.id))return;PJ.list.push(u.e);cMark(u.e.id);if(!u.was){pjW();render();return}
+  const ph=u.ph&&PJ.cur===u.ph&&!S.job&&!S.places.length;if(ph){PJ.list=PJ.list.filter(x=>x.id!==u.ph);cDel(u.ph)}pjGo(u.e.id,ph)}
+/* ---- クラウド保存(2026-12-19。電圧降下・配管選定・区画貫通選定・施工写真台帳と同じ Firebase。fb-cloud.js data-col="kigu")
+   Googleでログインすると、工事を1件ずつ Firestore users/<uid>/kigu/<工事の id> = {name:工事名, updated:更新時刻(ms), json:工事のデータ} に保存する。
+   工事のデータ = {ord,job,places,sel,opt,pc}(端末の一覧 haisen-v1-pj の1件と同じ形)。品番の手入力(S.cat)は全工事共通なので別の文書 _cat({cat})。
+   新しいほう(updated が大きいほう)が勝つ。端末の変更は1.5秒まとめてから送り、画面を閉じる・隠すときはすぐ送る。クラウドで消された工事は端末からも消す。
+   端末の保存場所は人ごと(LS = haisen-v1:<uid>)。このスマホで最初にログインした人(haisen-v1-owner)だけが、それまで端末にあった工事を引き継ぐ。
+   ログインしていない・部品(fb/)を読めないときは今までどおり端末だけに保存する。Claude のアーティファクトでは使わない */
+const C_CAT='_cat';let COL=null,cUNSUB=null,cFirst=false,cUser=null,cState='local',cWq=0,cGen=0,cHold=null;const cT={},cDirty={},cFly={};
+const catU=()=>{try{return +localStorage.getItem(LS+'-catu')||0}catch{return 0}},catUSet=u=>{try{localStorage.setItem(LS+'-catu',String(u))}catch{}};
+const cOk=()=>!!window.FBC&&!window.claude?.use;
+/* 工事のデータの形を整える(クラウドから来たもの) */
+const cPick=d=>{const o={};PJD.forEach(k=>{if(d[k]!==undefined)o[k]=d[k]});if(o.places!==undefined)o.places=(Array.isArray(o.places)?o.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:Array.isArray(p.rows)?p.rows:[]}));if(typeof o.job!=='string')o.job='';return o};
+const cCat=c=>c&&typeof c==='object'&&!Array.isArray(c)?Object.fromEntries(Object.entries(c).filter(([,v])=>v&&typeof v==='object').map(([k,v])=>[k,{...v,codes:v.codes&&typeof v.codes==='object'?v.codes:{}}])):{};
+/* 変更の印: 更新時刻を進めて送る予定に入れる(一覧の書き込みは1回にまとめる) */
+function cMark(id){const x=PJ?.list.find(x=>x.id===id);if(!x)return;x.u=Math.max(Date.now(),(x.u||0)+1);delete x.fresh;cQ(id);if(!cWq){cWq=1;queueMicrotask(()=>{cWq=0;if(PJ)pjW()})}}
+function cTouch(path){if(!PJ)return;if(path.startsWith('catalog/')){catUSet(Math.max(Date.now(),catU()+1));cQ(C_CAT)}else cMark(PJ.cur)}
+function cDel(id){clearTimeout(cT[id]);delete cDirty[id];if(COL)COL.doc(id).delete().catch(()=>{})}
+function cBody(id){if(id===C_CAT)return Object.keys(S.cat||{}).length||catU()?{name:'手入力の品番',updated:catU()||1,data:{cat:S.cat||{}}}:null;
+  const x=PJ?.list.find(x=>x.id===id);if(!x)return null;const d=id===PJ.cur?pjOut():jc(cPick(x));d.ord=x.ord;return{name:d.job||'',updated:x.u||1,data:d}}
+function cQ(id){if(!COL)return;cDirty[id]=1;clearTimeout(cT[id]);cT[id]=setTimeout(()=>cPush(id),1500)}
+function cPush(id){if(!COL)return null;if(cFly[id]){clearTimeout(cT[id]);cT[id]=setTimeout(()=>cPush(id),800);return cFly[id]}
+  const b=cBody(id);if(!b){delete cDirty[id];return null}cSync('saving');const g=cGen;
+  return cFly[id]=COL.doc(id).set(b).then(()=>{if(g!==cGen)return;cFly[id]=0;const x=PJ?.list.find(x=>x.id===id);if(x&&(x.c||0)<b.updated){x.c=b.updated;pjW()}
+    const n=cBody(id);if(!n||n.updated===b.updated)delete cDirty[id];if(!Object.keys(cDirty).length)cSync('ok')},
+   e=>{if(g!==cGen)return;cFly[id]=0;const c=e?.code||'';cSync(c==='quota_exceeded'||c==='resource-exhausted'?'full':c==='invalid-argument'?'big':'err')})}
+/* 画面を閉じる・隠すとき: 待たずに送る */
+function cFlush(){if(PJ&&ready&&LS)try{localStorage.setItem(LS,JSON.stringify(S))}catch{}return Promise.all(Object.keys(cDirty).map(id=>{if(cFly[id])return cFly[id];clearTimeout(cT[id]);return cPush(id)}))}
+addEventListener('pagehide',()=>{if(COL)cFlush()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&COL)cFlush()});
+/* クラウドの変更を受け取る */
+function cRemote(qs){if(!PJ)return;let cur0=null,lst=false,catCh=false,gone=false,cw=false;
+  /* 数量の入力中・ダイアログを開いているときは、今の工事への変更を閉じたあとに入れる(入力途中の数字・名前を消さない) */
+  const busy=()=>KP.on||(!$('dlg').hidden&&!$('pjNew'));
+  qs.docChanges().forEach(ch=>{const id=ch.doc.id,b=ch.doc.data()||{},u=+b.updated||0,x=PJ.list.find(x=>x.id===id);
+    if(id===C_CAT){if(ch.type!=='removed'&&u>catU()&&!cDirty[id]){S.cat=cCat(b.data?.cat);catUSet(u);catCh=true}return}
+    if(ch.type==='removed'){if(x&&!cDirty[id]){PJ.list=PJ.list.filter(y=>y!==x);lst=true;if(id===PJ.cur)gone=true}return}
+    const d=b.data&&typeof b.data==='object'?b.data:{};
+    if(!x){PJ.list.push({id,ord:+d.ord||0,u,c:u,...cPick(d)});lst=true;return}
+    if(u>(x.u||0)&&!cDirty[id]){if(id===PJ.cur&&busy()){cHold={id,u,d};return}x.u=x.c=u;delete x.fresh;if(d.ord!=null)x.ord=+d.ord||0;lst=true;if(id===PJ.cur)cur0=d;else{PJD.forEach(k=>delete x[k]);Object.assign(x,cPick(d))}}
+    else{if(x.c!==u){x.c=u;cw=true}if(u<(x.u||0)&&!cDirty[id]&&cFirst&&!x.fresh)cQ(id)}});
+  /* はじめての同期: クラウドに無い工事・端末のほうが新しい工事を送る。クラウドに工事があれば、手を付けていない空の工事(fresh)は消す */
+  if(!cFirst&&!qs.metadata.fromCache){cFirst=true;const have={};qs.docs.forEach(d=>{have[d.id]=(+(d.data()||{}).updated||0)+1});
+    /* 前にクラウドにあった(c)のに今は無く、そのあと端末で変えていない工事 = ほかの端末で削除された。送り返さずに端末からも消す */
+    const del=x=>!have[x.id]&&!cDirty[x.id]&&x.c&&(x.u||0)<=x.c;
+    if(qs.docs.some(d=>d.id!==C_CAT))PJ.list=PJ.list.filter(x=>{if(del(x)||x.fresh&&!have[x.id]&&!(x.id===PJ.cur&&(S.job||S.places.length))){if(x.id===PJ.cur)gone=true;lst=true;return false}return true});
+    else PJ.list=PJ.list.filter(x=>{if(del(x)){if(x.id===PJ.cur)gone=true;lst=true;return false}return true});
+    PJ.list.forEach(x=>{if(!x.fresh&&(!have[x.id]||(x.u||1)>have[x.id]-1))cQ(x.id)});
+    if(cBody(C_CAT)&&(!have[C_CAT]||catU()>have[C_CAT]-1))cQ(C_CAT);
+    if(!Object.keys(cDirty).length)cSync('ok')}
+  if(!lst&&!catCh&&!cur0&&!gone){if(cw)pjW();return}
+  const wo=!$('dlg').hidden&&!!$('pjNew'),wm=wo?pjMid():null;
+  if(gone||cur0){if(KP.on)kpClose();if(!$('dlg').hidden&&!wo)close();multi=null;pend={};pendK='';conv=null;if(undo&&!undo.pj){undo=null;$('toast').hidden=true}}
+  if(catCh&&!allSer().includes(S.sel.k))S.sel={k:'pf',t:'モダン',c:'ホワイト',m:''};
+  if(gone){const n=[...PJ.list].sort((a,b)=>(b.u||0)-(a.u||0))[0];PJ.cur=null;
+    if(n)pjGo(n.id,1);else{const ph=uid();PJ.list.push({id:ph,ord:1,fresh:1,job:'',places:[],sel:jc(S.sel),opt:{pl:'',fr:''},pc:null});pjGo(ph,1)}}
+  else if(cur0){const c0=cur;pjIn(cur0);if(c0&&S.places.some(p=>p.id===c0))cur=c0;pjSave();render()}
+  else{pjSave();render()}
+  if(wo)pjOpen(PJ.list.some(x=>x.id===wm)?wm:PJ.cur)}
+/* 入力中に届いていた今の工事の変更を、数量の入力・ダイアログを閉じたあとに入れる(その間に端末で変えていれば端末の方が新しいので入れない) */
+function cLater(){const h=cHold;if(!h||KP.on||!$('dlg').hidden)return;cHold=null;const x=PJ?.list.find(x=>x.id===h.id);if(!x||cDirty[h.id]||h.u<=(x.u||0))return;
+  x.u=x.c=h.u;delete x.fresh;if(h.d.ord!=null)x.ord=+h.d.ord||0;
+  if(h.id===PJ.cur){multi=null;pend={};pendK='';conv=null;if(undo&&!undo.pj){undo=null;$('toast').hidden=true}const c0=cur;pjIn(h.d);if(c0&&S.places.some(p=>p.id===c0))cur=c0;pjSave();render()}
+  else{PJD.forEach(k=>delete x[k]);Object.assign(x,cPick(h.d));pjW()}}
+/* 端末の保存場所を人ごとに切り替える(uid='' = ログインしていないときの場所) */
+function cStore(id){const ls=id?LSB+':'+id:LSB;try{id?localStorage.setItem(LSB+'-last',id):localStorage.removeItem(LSB+'-last')}catch{}
+  if(ls===LS)return;if(ready)pjSave();for(const k in cT)clearTimeout(cT[k]);for(const o of [cT,cDirty,cFly])for(const k in o)delete o[k];cHold=null;
+  const wo=!$('dlg').hidden&&!!$('pjNew');if(KP.on)kpClose();if(!$('dlg').hidden)close();multi=null;pend={};pendK='';conv=null;if(undo){undo=null;$('toast').hidden=true}
+  LS=ls;PJK=LS+'-pj';S={...S,places:[],job:'',sel:{k:'pf',t:'モダン',c:'ホワイト',m:''},cat:{},opt:{pl:'',fr:''}};cur=null;selE=null;
+  try{const o=JSON.parse(localStorage.getItem(LS));if(o&&typeof o==='object')S={...S,...o};cur=localStorage.getItem(LS+'-cur')||null}catch{}
+  S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));if(!S.opt)S.opt={pl:'',fr:''};if(!S.cat||typeof S.cat!=='object')S.cat={};
+  pjLoad();start();if(wo)pjOpen()}
+/* このスマホで初めてログインした人には、それまで端末にあった工事を引き継ぐ(2人目からは引き継がない) */
+function cClaim(id){let own='';try{own=localStorage.getItem(LSB+'-owner')||''}catch{}if(own||LS!==LSB)return true;
+  const n=LSB+':'+id,K=['','-cur','-pj','-catu'],done=[];if(ready)pjSave();
+  /* 1つずつ移す(古い方を消してから新しい方へ書くので、容量が2倍要らない)。書けなければ全部元に戻して false */
+  try{for(const s of K){const v=localStorage.getItem(LSB+s);if(v==null)continue;localStorage.removeItem(LSB+s);done.push([s,v]);localStorage.setItem(n+s,v)}localStorage.setItem(LSB+'-owner',id)}
+  catch{for(const [s,v] of done){try{localStorage.removeItem(n+s)}catch{}try{localStorage.setItem(LSB+s,v)}catch{}}try{localStorage.removeItem(LSB+'-owner')}catch{}return false}
+  LS=n;PJK=LS+'-pj';return true}
+/* 狭い画面(iPhone SE)でも工事の切り替えの「決定」が画面に収まるよう、文は短く(詳しい文は title) */
+const CSM={local:'この端末に保存しています',ok:'クラウドに保存済みです',saving:'クラウドに保存しています',err:'クラウドに保存できません',full:'クラウドの保存容量が上限です',big:'大きすぎて保存できません',prep:'クラウドの準備中です。少し待って再度押してください',lerr:'ログインできませんでした',lfull:'容量不足で同期できません'};
+const CSL={ok:'ほかの端末でも同じ工事を開けます',err:'この端末には保存されています。通信状態の良い場所で再度操作してください',full:'クラウドの保存容量の上限に達しました。不要な工事を削除してください',big:'工事が大きすぎてクラウドに保存できません。この端末には保存されています。使用場所を分けて別の工事にしてください',lfull:'端末の保存容量が足りないため、ログイン前の工事を引き継げませんでした。不要な工事を削除してから、再度ログインしてください'};
+function cSync(k){cState=k;cUI()}
+/* 工事の切り替え(ホイール)の下: ログインの欄 */
+const cFoot=()=>cOk()?'<div class="pjc" id="cAcc"><p class="pjs"><span id="cWho"></span><span id="cSt" role="status"></span></p><button type="button" class="btn" id="cIn">ログイン</button><button type="button" class="btn" id="cOut" hidden>ログアウト</button></div>':'';
+function cUI(){const w=$('cWho');if(!w)return;const ng=/err|full|prep|big/.test(cState);
+  const who=cUser?'ログイン中: '+(cUser.email||cUser.displayName||''):'ログインすると、ほかの端末でも同じ工事を開けます';w.textContent=who;w.title=cUser?who:'';w.classList.toggle('one',!!cUser);
+  const s=$('cSt');s.textContent=cUser||/prep|lerr/.test(cState)?CSM[cState]||'':'';s.title=CSL[cState]||'';s.hidden=!s.textContent;s.classList.toggle('ng',ng);$('cIn').hidden=!!cUser;$('cOut').hidden=!cUser}
+function cWire(){if(!$('cAcc'))return;cUI();
+  $('cIn').onclick=()=>{if(!FBC.ready()){cSync('prep');cInit();return}const b=$('cIn');b.disabled=true;
+    FBC.signIn().catch(e=>{if(!/popup-closed|cancelled-popup/.test(e?.code||''))cSync('lerr')}).then(()=>{if($('cIn'))$('cIn').disabled=false})};
+  $('cOut').onclick=async()=>{if(!FBC.ready()||!confirm('ログアウトしますか。(工事はクラウドに保存されており、再度ログインすると表示されます)'))return;
+    await Promise.race([cFlush(),new Promise(r=>setTimeout(r,4000))]);FBC.signOut()}}
+let cIniting=null;
+function cInit(){if(!cOk()||!PJ)return;if(cIniting)return cIniting;
+  return cIniting=FBC.init(u=>{if(cUNSUB){try{cUNSUB()}catch{}cUNSUB=null}COL=null;cGen++;cFirst=false;cUser=u||null;
+    if(!u){cStore('');cSync('local');return}
+    if(!cClaim(u.uid)){cStore('');cSync('lfull');return}cStore(u.uid);COL=FBC.col(u.uid);cSync('saving');
+    const g=cGen;cUNSUB=COL.onSnapshot(qs=>{if(g===cGen)cRemote(qs)},()=>{if(g!==cGen)return;COL=null;cUNSUB=null;cSync('err')})}).catch(()=>{COL=null;if(cState!=='prep')cSync('local')}).finally(()=>{cIniting=null})}
 /* お知らせ(元に戻すボタンなし) */
 function toast(t){undo=null;$('toastT').textContent=t;$('undoB').hidden=true;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>{$('toast').hidden=true;$('undoB').hidden=false},4000)}
 const blank=k=>!ser(k).st&&!Object.keys(S.cat[k]?.codes||{}).length,mkList=f=>makers(allSer().filter(f||(()=>1)).map(k=>({k}))).map(m=>[m,m]),seList=(m,f)=>allSer().filter(k=>ser(k).m===m&&(!f||f(k))).map(k=>[k,ser(k).n+(blank(k)?'(未)':'')]);
@@ -1016,7 +1117,7 @@ let stT=0;function stRe(e){if(e.storageArea!==localStorage||e.key!==null&&![LS,L
   try{const o=JSON.parse(localStorage.getItem(LS));if(o&&typeof o==='object')S={...S,...o}}catch{}S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));if(!S.opt)S.opt={pl:'',fr:''};
   try{cur=localStorage.getItem(LS+'-cur')||null}catch{}pjLoad();start()},60)}
 async function boot(){if(!window.claude?.use){ // アーティファクト以外(GitHub Pages など): CSV は saveFile(名前を付けて保存/スマホは共有メニュー/ダウンロード)
-  dl={save:({filename,data})=>saveFile(filename,data)};$('csv').hidden=false;return local()}
+  dl={save:({filename,data})=>saveFile(filename,data)};$('csv').hidden=false;local();cInit();return}
   claude.use('downloads').then(d=>{dl=d;$('csv').hidden=$('hrOut').hidden=!d}).catch(()=>{});
   const slow=setTimeout(()=>{if(!ready)note('保存データに接続できていません。通信状態を確認し、しばらくお待ちください')},10000);
   try{db=await claude.use('db')}catch{db=null}
