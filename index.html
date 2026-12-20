@@ -800,6 +800,17 @@ $('symF').onsubmit=e=>{e.preventDefault();const v=$('symIn').value;if(!v.trim())
 $('symIn').oninput=()=>{$('symMsg').hidden=true};
 $('tiles').addEventListener('input',e=>{if(e.target.id==='xfq'){XF.q=e.target.value;xfApply()}});$('tiles').addEventListener('keydown',e=>{if(e.target.id==='xfq'&&e.key==='Enter')e.target.blur()});
 $('job').onclick=()=>pjOpen();
+/* ホーム画面のアプリ(standalone)では、メーカーのページ・カタログなど外のリンクを同じ窓で開く(持ち主の希望 2026-12-20。お金の流れアプリと同じ)。
+   iPhone はアプリの上に重なる画面(左上の「完了」で戻る)で開く。戻ったときに読み直されても、見ていた画面(拾い出し・集計・品番)・集計の分け方・位置に戻す(sessionStorage kigu-ret、30分まで) */
+{const SA=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,
+  SS={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}},del:k=>{try{sessionStorage.removeItem(k)}catch{}}};
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[target="_blank"]');if(!a||!SA()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  let u;try{u=new URL(a.href,location.href)}catch{return}if(u.protocol!=='https:'||u.origin===location.origin)return;
+  e.preventDefault();SS.set('kigu-ret',JSON.stringify({v:view,s:sumBy,y:scrollY,t:Date.now()}));location.href=u.href},true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>SS.del('kigu-ret'),1500)});
+ let o=null;try{o=JSON.parse(SS.get('kigu-ret')||'null')}catch{}SS.del('kigu-ret');
+ if(o&&Date.now()-(+o.t||0)<1800e3&&['pick','sum','cat'].includes(o.v)){view=o.v;if(o.s==='all'||o.s==='pl')sumBy=o.s;if(view==='cat')catK=S.sel.k,catC=S.sel.c;
+  let n=0;const go=()=>{if(ready){render();requestAnimationFrame(()=>scrollTo(0,+o.y||0))}else if(n++<50)setTimeout(go,100)};go()}}
 /* 使用場所の階数(持ち主の希望 2026-12-20): 名前の先頭の「3F 」「B1F 」を階数として、ホイールで選ぶ(なし・B2F〜40F・RF・PH)。名前に入れるので集計・CSV・クラウドはそのまま */
 const FLRE=/^(B[1-9]F|[1-9]\d?F|RF|PH)(?:\s+|$)/i, FLS=['','B2F','B1F',...Array.from({length:40},(_,i)=>i+1+'F'),'RF','PH'];
 function flOf(n){const m=FLRE.exec(n||'');return m?m[1].toUpperCase():''}
