@@ -21,7 +21,7 @@ main{max-width:1080px;margin:auto;padding:0 16px 110px}
 .fld{display:block;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:5px 12px 6px;text-align:left;width:100%}
 .fld small{display:block;font-size:13px;line-height:1.3;color:var(--sub)}.fld input{width:100%;border:0;background:none;padding:0;outline:0;font-size:17px;line-height:1.5}.fld:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
 .fld b{font-weight:600}input::placeholder{color:var(--sub);opacity:.75}
-.mini{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;background:var(--fill);color:var(--sub);font-size:14px;font-weight:600;white-space:nowrap}.mini.ng{color:var(--ng)}.mini.arm{background:var(--ng);color:light-dark(#fff,#2a0b06)}
+.mini{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:9px;background:var(--fill);color:var(--sub);font-size:14px;font-weight:600;white-space:nowrap}.mini.ng{color:var(--ng)}#pfl{min-width:52px;padding:0 10px;color:var(--acc)}#pfl.on{background:var(--acc);color:#fff}.mini.arm{background:var(--ng);color:light-dark(#fff,#2a0b06)}
 .btn{min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn:disabled{opacity:.45}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin:10px 0 0;font-size:13px}.links a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--sub);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.links svg{width:12px;height:12px;flex:none}
 .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.cols:not(:empty){margin-top:8px}
@@ -112,7 +112,7 @@ header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{w
 </style>
 <div class="card">
 <div class="chips" id="chips"></div>
-<div class="pad row"><label class="fld g"><small>使用場所</small><input id="pname" placeholder="例: 1F 事務室" autocomplete="off"></label><button class="mini" id="pcopy">複製</button><button class="mini ng" id="pdel">削除</button></div>
+<div class="pad row"><button class="mini" id="pfl" aria-label="階数を選ぶ">階</button><label class="fld g"><small>使用場所</small><input id="pname" placeholder="例: 1F 事務室" autocomplete="off"></label><button class="mini" id="pcopy">複製</button><button class="mini ng" id="pdel">削除</button></div>
 </div>
 <div id="pick">
 <div class="card pad">
@@ -581,7 +581,7 @@ const draw={
 pick(){
   const p=P(),s=ser(S.sel.k),chips=S.places.map((q,i)=>`<button class="chip" data-pl="${q.id}" aria-pressed="${q.id===cur}"><span>${esc(q.name||'使用場所'+(i+1))}</span><i>${q.rows.reduce((a,r)=>a+r.n,0)}</i></button>`).join('');
   $('chips').innerHTML=(chips||'<button class="chip" aria-pressed="true"><span>使用場所1</span><i>0</i></button>')+'<button class="chip add" data-pl="+">＋ 追加</button>';{const m=chipCur===undefined?1:chipCur!==cur?2:0;chipCur=cur;requestAnimationFrame(()=>chipC(m))}
-  if(document.activeElement!==$('pname'))$('pname').value=p?.name??'';
+  if(document.activeElement!==$('pname'))$('pname').value=p?.name??'';flBtn(p?.name);
   $('pcopy').hidden=$('pdel').hidden=!p;$('pdel').className='mini ng';$('pdel').textContent='削除';
   $('serTx').textContent=serName(S.sel);$('colRow').innerHTML=colChips(s.cols,S.sel.c);const fl=!RXok(S.sel.k);$('mtSeg').hidden=false;$('mtSeg').innerHTML=[['','埋込型'],['x','露出型']].map(([a,b])=>`<button data-mt="${a}" aria-pressed="${(S.sel.m||'')===a}">${b}</button>`).join('');
   const pc=ptOK()?plcOf(S.sel.k):[],fs=frsOf(S.sel.k),op=S.opt||(S.opt={pl:'',fr:''}),opl=pc.includes(op.pl)&&op.pl!==pl0c(S.sel.k,S.sel.c)?op.pl:'',ofr=fs.some(f=>f.n===op.fr)?op.fr:'',sg=(t,k,L,v)=>`<div class="ptrow"><small>${t}</small><div class="seg">${L.map(([a,b])=>`<button data-${k}="${esc(a)}" aria-pressed="${v===a}">${esc(b)}</button>`).join('')}</div></div>`;
@@ -800,7 +800,13 @@ $('symF').onsubmit=e=>{e.preventDefault();const v=$('symIn').value;if(!v.trim())
 $('symIn').oninput=()=>{$('symMsg').hidden=true};
 $('tiles').addEventListener('input',e=>{if(e.target.id==='xfq'){XF.q=e.target.value;xfApply()}});$('tiles').addEventListener('keydown',e=>{if(e.target.id==='xfq'&&e.key==='Enter')e.target.blur()});
 $('job').onclick=()=>pjOpen();
-$('pname').oninput=e=>{const p=needPlace();p.name=e.target.value;savePl(p);const b=$('chips').querySelector('[aria-pressed=true] span');if(b)b.textContent=p.name||'使用場所'+(S.places.indexOf(p)+1);chipC(0)};
+/* 使用場所の階数(持ち主の希望 2026-12-20): 名前の先頭の「3F 」「B1F 」を階数として、ホイールで選ぶ(なし・B2F〜40F)。名前に入れるので集計・CSV・クラウドはそのまま */
+const FLRE=/^(B[1-9]F|[1-9]\d?F)(?:\s+|$)/i, FLS=['','B2F','B1F',...Array.from({length:40},(_,i)=>i+1+'F')];
+function flOf(n){const m=FLRE.exec(n||'');return m?m[1].toUpperCase():''}
+function flBtn(n){const f=flOf(n),b=$('pfl');b.textContent=f||'階';b.classList.toggle('on',!!f);b.setAttribute('aria-label',f?'階数 '+f+'(変える)':'階数を選ぶ')}
+$('pfl').onclick=()=>{const n=$('pname').value,f=flOf(n);
+  wheel('階数',['階数'],[FLS.includes(f)?f:''],()=>FLS.map(v=>[v,v||'なし']),V=>{const rest=n.replace(FLRE,''),nv=V[0]?V[0]+(rest?' '+rest:''):rest;$('pname').value=nv;$('pname').dispatchEvent(new Event('input'))})};
+$('pname').oninput=e=>{const p=needPlace();p.name=e.target.value;savePl(p);flBtn(p.name);const b=$('chips').querySelector('[aria-pressed=true] span');if(b)b.textContent=p.name||'使用場所'+(S.places.indexOf(p)+1);chipC(0)};
 function twice(b,f){if(b.classList.contains('arm'))return f();b.classList.add('arm');b.textContent='削除確定';clearTimeout(b._tt);b._tt=setTimeout(()=>{if(b.classList.contains('arm')){b.classList.remove('arm');b.textContent='削除'}},3000)}
 $('pcopy').onclick=()=>{const p=P(),q={id:uid(),name:plName(p)+'(複製)',ord:Date.now(),rows:p.rows.map(r=>({...r,id:uid()}))};S.places.push(q);cur=q.id;savePl(q);render()};
 $('pdel').onclick=e=>twice(e.target,()=>{const p=P(),i=S.places.indexOf(p);S.places.splice(i,1);cur=S.places[Math.max(0,i-1)]?.id||null;savePl(p);render()});
