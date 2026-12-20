@@ -817,6 +817,8 @@ function flOf(n){const m=FLRE.exec(n||'');return m?m[1].toUpperCase():''}
 function flBtn(n){const f=flOf(n),b=$('pfl');b.textContent=f||'階';b.classList.toggle('on',!!f);b.setAttribute('aria-label',f?'階数 '+f+'(変える)':'階数を選ぶ')}
 $('pfl').onclick=()=>{const n=$('pname').value,f=flOf(n);
   wheel('階数',['階数'],[FLS.includes(f)?f:''],()=>FLS.map(v=>[v,v||'なし']),V=>{const rest=n.replace(FLRE,''),nv=V[0]?V[0]+(rest?' '+rest:''):rest;$('pname').value=nv;$('pname').dispatchEvent(new Event('input'))})};
+/* 追加で階だけ入っている欄(「3F 」)は、さわったら文字の最後から書けるように */
+$('pname').addEventListener('focus',e=>{const t=e.target,v=t.value;if(flOf(v)&&!v.replace(FLRE,''))setTimeout(()=>{try{t.setSelectionRange(v.length,v.length)}catch(_){}},0)});
 $('pname').oninput=e=>{const p=needPlace();p.name=e.target.value;savePl(p);flBtn(p.name);const b=$('chips').querySelector('[aria-pressed=true] span');if(b)b.textContent=p.name||'使用場所'+(S.places.indexOf(p)+1);chipC(0)};
 function twice(b,f){if(b.classList.contains('arm'))return f();b.classList.add('arm');b.textContent='削除確定';clearTimeout(b._tt);b._tt=setTimeout(()=>{if(b.classList.contains('arm')){b.classList.remove('arm');b.textContent='削除'}},3000)}
 $('pcopy').onclick=()=>{const p=P(),q={id:uid(),name:plName(p)+'(複製)',ord:Date.now(),rows:p.rows.map(r=>({...r,id:uid()}))};S.places.push(q);cur=q.id;savePl(q);render()};
@@ -830,7 +832,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
     if(d.col){if(b.closest('#catCols'))catC=d.col;else if(d.col!==S.sel.c){const o=S.sel;S.sel={...o,c:d.col};conv=o;saveMeta()}render();return}
   if(d.cv){d.cv==='no'?(conv=null,render()):doConv(d.cv==='all'?S.places:[P()].filter(Boolean));return}
   if(d.v){if(KP.on)kpClose();view=d.v;if(view==='cat')catK=S.sel.k,catC=S.sel.c;scrollTo(0,0);render()}
-  else if(d.pl){if(d.pl==='+'){if(!S.places.length)needPlace(),savePl(P());const p={id:uid(),name:'',ord:Date.now()+1,rows:[]};S.places.push(p);cur=p.id;savePl(p)}else cur=d.pl;document.activeElement?.blur?.();render()}
+  else if(d.pl){if(d.pl==='+'){if(!S.places.length)needPlace(),savePl(P());const f0=flOf(P()?.name),p={id:uid(),name:f0?f0+' ':'',ord:Date.now()+1,rows:[]};S.places.push(p);cur=p.id;savePl(p)}else cur=d.pl;document.activeElement?.blur?.();render()}
   else if('gn' in d){multi={g:[[]],cur:0,q:'',msg:''};render();$('tray').scrollIntoView({block:'start'})}
   else if('gs' in d){multi.cur=+d.gs;multi.msg='';render()}
   else if(d.y){if(multi)bAdd(d.y);else tileQty(d.y)}
