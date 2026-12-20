@@ -800,8 +800,8 @@ $('symF').onsubmit=e=>{e.preventDefault();const v=$('symIn').value;if(!v.trim())
 $('symIn').oninput=()=>{$('symMsg').hidden=true};
 $('tiles').addEventListener('input',e=>{if(e.target.id==='xfq'){XF.q=e.target.value;xfApply()}});$('tiles').addEventListener('keydown',e=>{if(e.target.id==='xfq'&&e.key==='Enter')e.target.blur()});
 $('job').onclick=()=>pjOpen();
-/* 使用場所の階数(持ち主の希望 2026-12-20): 名前の先頭の「3F 」「B1F 」を階数として、ホイールで選ぶ(なし・B2F〜40F)。名前に入れるので集計・CSV・クラウドはそのまま */
-const FLRE=/^(B[1-9]F|[1-9]\d?F)(?:\s+|$)/i, FLS=['','B2F','B1F',...Array.from({length:40},(_,i)=>i+1+'F')];
+/* 使用場所の階数(持ち主の希望 2026-12-20): 名前の先頭の「3F 」「B1F 」を階数として、ホイールで選ぶ(なし・B2F〜40F・RF・PH)。名前に入れるので集計・CSV・クラウドはそのまま */
+const FLRE=/^(B[1-9]F|[1-9]\d?F|RF|PH)(?:\s+|$)/i, FLS=['','B2F','B1F',...Array.from({length:40},(_,i)=>i+1+'F'),'RF','PH'];
 function flOf(n){const m=FLRE.exec(n||'');return m?m[1].toUpperCase():''}
 function flBtn(n){const f=flOf(n),b=$('pfl');b.textContent=f||'階';b.classList.toggle('on',!!f);b.setAttribute('aria-label',f?'階数 '+f+'(変える)':'階数を選ぶ')}
 $('pfl').onclick=()=>{const n=$('pname').value,f=flOf(n);
