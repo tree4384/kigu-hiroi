@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-42";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=42" data-col="kigu"></script>
+<script>window.APP_V="kigu-43";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=43" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -150,7 +150,8 @@ header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{w
 .phh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.phh h2{margin:0}.phh h2 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}.phh .sub{margin:2px 0 0}
 .phv{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;border:1px solid var(--line);height:min(36vh,290px);margin:10px 0 6px;overflow:hidden}
 .phv img{max-width:94%;max-height:94%;object-fit:contain}
-.phn{text-align:center;color:#6b6b6b;font-size:13px}.phn svg{width:54px;height:80px;color:#555}.phn svg.pl{height:96px;width:calc(96px*var(--a))}
+.phn{text-align:center;color:#6b6b6b;font-size:13px}.phn svg{width:54px;height:80px;color:#555}.phn svg.pl{height:96px;width:calc(96px*var(--a))}.phn .btn{min-height:44px;padding:0 18px;font-size:15px;margin-top:2px}.phn .btn:disabled{opacity:1;color:#6b6b6b;background:#f1f2f3;border-color:#d5d8da}.phn .prw p{margin:4px 0 0}.phv:has(.prw){height:auto;min-height:min(36vh,290px);padding:12px 8px}.phn .btn:not(:disabled){background:#fff;color:light-dark(var(--acc),#0b6470);border-color:currentColor}
+.prl{list-style:none;margin:10px 0 0;padding:8px 12px;border-radius:6px;background:var(--bg);max-height:34vh;overflow-y:auto}.prl li{padding:4px 0;overflow-wrap:anywhere}.box:has(.prl){max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}.prl b{display:block;font-size:17px;overflow-wrap:anywhere}.prl .wd{font-size:13px;color:var(--sub)}.prh{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .phc{font-size:12px;color:var(--sub);margin:0 2px 6px}
 .phl{margin:4px 0 2px}.prt .pi,.phl .pi{position:static;display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-1px}.phc2{overflow-wrap:anywhere}.phl button{width:100%;text-align:left;min-height:40px}.phl div,.phl button{display:flex;gap:10px;align-items:baseline;padding:5px 2px;border-top:1px solid var(--line)}.phl b{font-size:15px;font-weight:650;white-space:nowrap;flex:none}.phl b.no{color:var(--sub);font-weight:500}.phl span{font-size:12px;color:var(--sub);min-width:0}
 .phs{font-size:11.5px;color:var(--sub);margin:8px 2px 0}.phk{margin:0 0 4px;justify-content:flex-start;gap:0 14px;font-size:12px}.phk a{min-height:32px}
@@ -391,10 +392,10 @@ input::placeholder{opacity:.88}
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="undoB">元に戻す</button></div>
 <div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true" id="box"></div></div>
 
-<script src="spx.js?v=42"></script>
-<script src="floor.js?v=42"></script>
-<script src="amx.js?v=42"></script>
-<script src="mkx.js?v=42"></script>
+<script src="spx.js?v=43"></script>
+<script src="floor.js?v=43"></script>
+<script src="amx.js?v=43"></script>
+<script src="mkx.js?v=43"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1114,13 +1115,14 @@ function phPart(x,r){const s=r?ser(r.k):null;for(const st of [1,0]){const k=phKe
   /* 鍵付などのプレート・保護カバー: その色の写真が無いときは、同じ品種のほかの色の写真 */
   if(r&&x.slot[0]==='p'&&x.st!=='u'){const p=spPick(r);if(p)for(const [c,cd] of spCol(r,p)){const k=phKey(cd,1);if(k)return{k,c}}}return null}
 const rowById=id=>{for(const p of S.places){const r=p.rows.find(r=>r.id===id);if(r)return r}return null};
-function partView(d){const i=d.ed.indexOf('|'),k=d.ed.slice(0,i),key=d.ed.slice(i+1),slot=key.split('>')[0],s=ser(k),x={k,slot,code:d.cd,name:d.nm,st:S.cat[k]?.codes?.[key]||S.cat[k]?.codes?.[slot]?'u':''},r=d.bk?{...S.sel,s:[d.bk]}:rowById(d.pr),f=phPart(x,r),no=t=>`<div class="phn"><p>${t}</p></div>`;
+function partView(d){const i=d.ed.indexOf('|'),k=d.ed.slice(0,i),key=d.ed.slice(i+1),slot=key.split('>')[0],s=ser(k),x={k,slot,code:d.cd,name:d.nm,st:S.cat[k]?.codes?.[key]||S.cat[k]?.codes?.[slot]?'u':''},r=d.bk?{...S.sel,s:[d.bk]}:rowById(d.pr),f=phPart(x,r),no=(t,b='')=>`<div class="phn"><p>${t}</p>${b}</div>`;
   open(`<div class="phh"><div><h2 class="phc2">${esc(d.cd)}</h2><p class="sub wd">${wb(d.nm)}</p><p class="sub">${esc(s.m+' '+s.n)}${d.n?'　'+esc(d.n)+'個':''}</p></div></div>
-  <div class="phv">${f?phImg(f.k,esc(d.cd)+'の写真'):no('この部品の写真は未登録')}</div>
+  <div class="phv">${f?phImg(f.k,esc(d.cd)+'の写真'):no('この部品の写真は未登録',phRqB([d.cd]))}</div>
   ${f&&PHF.has(f.k)?`<p class="phc">メーカーの図面です。この部品の実物写真はメーカー未公開です</p>`:''}
   ${f?.c?`<p class="phc">この色の${PHF.has(f.k)?'図':'写真'}がないため、${esc(colName(f.c))}の${PHF.has(f.k)?'図':'写真'}を表示しています</p>`:''}${FLD.nt[d.cd]?`<p class="phc">${FLD.nt[d.cd]}</p>`:''}
   ${f?`<p class="phs">${PHF.has(f.k)?'図':'写真'}: ${PHW.has(f.k)?'販売店の商品ページより(品番確認済み)':esc(s.m)+'のカタログ・商品ページより'}</p>`:''}<div class="links phk">${dtlA(s.m,d.cd)}${lnk(k)}</div>
   <div class="row">${d.bk?`<button class="btn" data-pv="${esc(d.bk)}">戻る</button>`:'<button class="btn" data-no>閉じる</button>'}<button class="btn" data-ed="${esc(d.ed)}" data-nm="${esc(d.nm)}" data-cd="${esc(d.cd)}">品番修正</button></div>`);
+  phRqOn({k,m:s.m,n:s.n,items:[[d.cd,d.nm]]},()=>partView(d));
   const im=$('box').querySelector('.phv img');if(im)im.addEventListener('error',()=>{im.parentNode.innerHTML=no('写真を読み込めませんでした')})}
 /* 写真が無い色で、ほかの色の写真を使うときの順(近い色を先に。神保のグレー GY はブラック BK を先) */
 const PHNEAR={GY:['BK']};
@@ -1128,15 +1130,48 @@ function phFind(sel,y){const s=ser(sel.k),nr=(PHNEAR[sel.c]||[]).filter(c=>s.col
 /* nph のシリーズ(明工社 引掛形・平刃形)は、選んだ色の写真が無いとき一覧に別の色の写真を出さない */
 const phL=(sel,y)=>{const f=phFind(sel,y);return f?.c&&ser(sel.k).nph?null:f},phN=(sel,y)=>ser(sel.k).nph&&phFind(sel,y)?.c?'　'+colName(sel.c)+'の写真は未公開(形は'+colName(phFind(sel,y).c)+'と同じ)':'';
 const colName=c=>({PW:'ホワイト',SG:'グレー',SB:'ブラック'}[c]||CN[c]||c);
-function phView(y){const sel=S.sel,s=ser(sel.k),ps=partsR({...sel,o:PT(),s:[y],ps:amPs(sel.k,[y])||undefined}).filter(x=>x.st!=='misc'),f=phFind(sel,y);
+function phView(y){const sel=S.sel,s=ser(sel.k),ps=partsR({...sel,o:PT(),s:[y],ps:amPs(sel.k,[y])||undefined}).filter(x=>x.st!=='misc'),f=phFind(sel,y),np=f?[]:[...new Map(ps.filter(x=>x.code&&/^(b:|x:|sw:|q:)/.test(x.slot)).map(x=>[x.code,x.name]))];
   open(`<div class="phh"><div><h2>${nm(y)}<small class="wd">${wb(SYM[y][0])}</small></h2><p class="sub">${serH(sel)}</p></div></div>
-  <div class="phv">${f?phImg(f.k,esc(f.k)+'の写真'):`<div class="phn">${ico(y,sel.m&&RXok(sel.k),sel.k)}<p>この器具の写真は未登録</p></div>`}</div>
+  <div class="phv">${f?phImg(f.k,esc(f.k)+'の写真'):`<div class="phn">${ico(y,sel.m&&RXok(sel.k),sel.k)}<p>この器具の写真は未登録</p>${phRqB(np.map(x=>x[0]))}</div>`}</div>
   ${f?.c?`<p class="phc">${s.nph?esc(colName(sel.c))+(ps.some(x=>x.slot[0]==='b'&&!x.code||x.slot[0]==='q'&&!x.code)?'には該当品なし。':'の写真は未公開のため、'):'この色の写真がないため、'}${esc(colName(f.c))}の写真を表示しています</p>`:''}${isSp(y)&&FLD.nt[y.slice(1)]?`<p class="phc">${FLD.nt[y.slice(1)]}</p>`:''}${f&&!f.c&&PHF.has(f.k)?'<p class="phc">メーカーの図です。実物写真はメーカー未公開です</p>':''}
   <div class="phl">${ps.map(x=>x.code?`<button data-ed="${edK(x)}" data-nm="${esc(x.name)}" data-cd="${esc(x.code)}" data-pp="1" data-bk="${esc(y)}"><b>${esc(x.code)}${phPart(x,{...sel,s:[y]})?PIC:''}</b><span class="wd">${wb(x.name)}</span></button>`:`<div><b class="no">品番なし</b><span>${esc(x.name)}</span></div>`).join('')}</div>
   ${isSp(y)?spInfo(sel.k,y):''}
   ${f?`<p class="phs">${f&&PHF.has(f.k)?'図':'写真'}: ${PHW.has(f.k)?'販売店の商品ページより(品番確認済み)':esc(s.m)+'のカタログ・商品ページより'}</p>`:''}<div class="links phk">${dtlA(s.m,ps.find(x=>/^(b|sw|q|x):/.test(x.slot))?.code)}${lnk(sel.k)}</div>
   <div class="row"><button class="btn" data-no>閉じる</button><button class="btn pri" id="phQ" data-pq="${esc(y)}">数量入力</button></div>`);
+  phRqOn({k:sel.k,m:s.m,n:noSer({...sel,s:[y]})?'シリーズなし':s.n+(!isSp(y)&&serT(sel)?' '+serT(sel):''),items:np},()=>phView(y));
   const im=$('box').querySelector('.phv img');if(im)im.addEventListener('error',()=>{im.parentNode.innerHTML=`<div class="phn">${ico(y,sel.m&&RXok(sel.k),sel.k)}<p>写真を読み込めませんでした</p></div>`});}
+/* 写真の申請(持ち主 2026-12-25「ここに写真を申請するで問い合わせみたいな感じで飛ぶようにできる？」): 写真が未登録の拡大画面の「写真を申請」→ 申請の画面 →「送信」。
+   送り先は要望・改善依頼と同じ受け取り口(ds-yb の YB_URL を読むだけ。ds-yb は6つのアプリで同じ中身なので変えない)。要望の書きかけ(yb-draft)は使わない(要望の欄に文が残らないように)。
+   送るのは メーカー・シリーズ・品番・品名・お名前(任意)・アプリ名・版・端末の種類だけ。電波がないとき・混み合っているときは要望と同じ送信待ち(yb-q)に入れ、ds-yb があとで送る。
+   申請した品番は端末の kigu-phreq({品番:時刻})に60日覚えて「申請済み」(送信待ちに残っている間は「送信待ち」)にする(同じ申請が何度も届かないように) */
+const PRQ='kigu-phreq',prqG=()=>{try{const o=JSON.parse(localStorage.getItem(PRQ)||'{}'),t=Date.now()-60*864e5;return Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(x=>x[1]>t))}catch{return {}}},prqS=L=>{try{const o=prqG();L.forEach(c=>{o[c]=Date.now()});localStorage.setItem(PRQ,JSON.stringify(o))}catch{}};
+let prqN='',prqC=null;const prqB=new Set(); // お名前・今の拡大画面の申請の中身・送っている途中の品番
+/* 送信待ち(yb-q)にまだ残っている品番か */
+const prqW=c=>{try{return (JSON.parse(localStorage.getItem('yb-q')||'[]')||[]).some(x=>String(x?.msg||'').startsWith('【写真の申請】')&&x.msg.split('\n').includes('品番: '+c))}catch{return false}};
+const prqI=L=>{const g=prqG(),off=(t,p='')=>`<button class="btn" disabled>${t}</button>${p?`<p>${p}</p>`:''}`;return L.some(c=>prqB.has(c))?off('送信中…'):!L.every(c=>g[c])?'<button class="btn" id="prq">写真を申請</button>':L.some(prqW)?off('送信待ち','あとで自動で送信します'):off('申請済み')};
+const phRqB=L=>L.length?`<div class="prw" role="status">${prqI(L)}</div>`:'',phRqOn=(o,re)=>{prqC={o,re}},prqUp=()=>{const w=$('box').querySelector('.prw');if(w&&prqC)w.innerHTML=prqI(prqC.o.items.map(x=>x[0]))};
+$('box').addEventListener('click',e=>{if(e.target.id==='prq'&&prqC)phRq(prqC.o,prqC.re)});
+function phRq(o,re){const g=prqG(),L=o.items.filter(x=>!g[x[0]]),C=L.map(x=>x[0]);
+  open(`<h2>写真の申請</h2><p class="sub" style="margin:0 2px">写真の追加を開発者に申請します。</p><ul class="prl"><li class="sub">${wb(o.m)} ${wb(o.n)}</li>${L.map(x=>`<li><b>${esc(x[0])}</b><span class="wd">${wb(x[1])}</span></li>`).join('')}</ul><label class="fld"><small>お名前(任意)</small><input id="prN" maxlength="60" autocomplete="name" enterkeyhint="done" value="${esc(prqN)}"></label><input class="prh" id="prH" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="msg" id="prM" role="alert" hidden></p><div class="row"><button class="btn" data-no>戻る</button><button class="btn pri" id="prO">送信</button></div>`);
+  dlgNo=re;$('prN').oninput=e=>{prqN=e.target.value};$('prN').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+  $('prO').onclick=async()=>{const b=$('prO'),u=/YB_URL='(https:[^']+)'/.exec($('ds-yb')?.textContent||'')?.[1];if(b.disabled)return;
+    /* 送れなかったとき: 申請の画面が開いていれば赤い文、閉じていれば下の知らせ */
+    const ng=t=>{if(!b.isConnected){prqT('写真の申請を送信できませんでした');return}b.disabled=false;b.textContent='送信';$('prM').hidden=false;$('prM').textContent=t};
+    b.disabled=true;b.textContent='送信中…';$('prM').hidden=true;
+    const msg=('【写真の申請】\nメーカー: '+o.m+'\nシリーズ: '+o.n+'\n'+L.map(x=>'品番: '+x[0]+'\n品名: '+x[1]).join('\n')).slice(0,3000),
+      it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),app:String(window.YB_APP||''),msg,um:msg,name:prqN.trim().slice(0,60),ver:String(window.APP_V||''),ua:navigator.userAgent.slice(0,200),hp:$('prH').value.slice(0,200)};
+    window.YB_BUSY=(window.YB_BUSY||0)+1;C.forEach(c=>prqB.add(c)); // 送っている途中は新しい版に入れかえない(ds-up)・同じ品番をもう一度送らない
+    let r='bad';try{if(u)r=await prqPost(u,it)}catch{r='fail'}finally{window.YB_BUSY--;C.forEach(c=>prqB.delete(c))}
+    if(r!=='ok'&&(r==='bad'||!prqQ(it))){prqUp();return ng('送信できませんでした。時間をおいて、もう一度送信してください。')}
+    prqS(C);if(b.isConnected)re();else{prqUp();prqT(r==='ok'?'写真の追加を申請しました':'写真の申請は、あとで自動で送信します')}}}
+/* 閉じたあとの知らせ: 「元に戻す」などの知らせ・数量入力・ほかの画面が出ている間は待ってから出す(元に戻すを消さない・裏に隠れたまま消えない) */
+const prqT=t=>{if(undo||KP.on||!$('toast').hidden||!$('dlg').hidden)setTimeout(()=>prqT(t),800);else toast(t)};
+/* 返事: ok / limit(混み合っている) / bad(断られた) / fail(届かない)。ds-yb の post と同じ見分け方 */
+async function prqPost(u,it){if(navigator.onLine===false)return 'fail';const body=JSON.stringify({app:it.app,msg:it.msg,name:it.name,ver:it.ver,ua:it.ua,hp:it.hp}),h={'Content-Type':'text/plain;charset=utf-8'};
+  let r;try{r=await fetch(u,{method:'POST',headers:h,body,redirect:'follow'})}catch{if(navigator.onLine===false)return 'fail';try{await fetch(u,{method:'POST',mode:'no-cors',headers:h,body});return 'ok'}catch{return 'fail'}}
+  if(r.type==='opaque'||r.type==='opaqueredirect')return 'ok';if(!r.ok)return 'fail';let j=null;try{j=JSON.parse(await r.text())}catch{}return !j||typeof j!=='object'||j.ok===true?'ok':j.why==='limit'?'limit':'bad'}
+/* 要望の送信待ち(yb-q)に入れる。20件でいっぱいのときは、先に待っている要望を押し出さないように入れない */
+const prqQ=it=>{try{let q=JSON.parse(localStorage.getItem('yb-q')||'[]');if(!Array.isArray(q))q=[];if(q.length>=20)return false;q.push(it);localStorage.setItem('yb-q',JSON.stringify(q));return true}catch{return false}};
 const KP={on:false,y:null,q:null,v:'',fresh:true,t:''};
 function kpShow(){$('kpT').innerHTML=KP.h||esc(KP.t);$('kpV').textContent=KP.v||'–';$('kp').hidden=!KP.on;document.body.classList.toggle('kpo',KP.on);$('nav').style.visibility=KP.on?'hidden':''}
 function kpOpen(o){Object.assign(KP,{on:true,y:o.y||null,q:o.q||null,b:o.b||0,v:o.v||'',fresh:true,t:o.t,h:o.h});editY=o.y||null;render();kpShow();requestAnimationFrame(()=>{const el=o.y?$('tiles').querySelector('.ed'):document.querySelector(`[data-q="${o.q}"]`);if(!el)return;const r=el.getBoundingClientRect(),lim=innerHeight-$('kp').offsetHeight-12;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:'smooth'});else if(r.top<8)scrollBy({top:r.top-80,behavior:'smooth'})})}
