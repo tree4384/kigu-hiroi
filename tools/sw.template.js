@@ -1,6 +1,6 @@
 /* 配線器具拾い: オフライン対応(tools/mksw.py が作る。直接書きかえない)
    - ページ本体: まずネットから最新を取りに行き、電波が悪ければ(4秒)保存済みのものを表示
-   - データ・写真: 最初に全部保存し、そのあとは保存したものを使う(電波なしでも写真が出る)
+   - データ・写真: 最初に全部保存し、そのあとは保存したものを使う。版が上がったら中身の変わったものだけ取り直す(電波なしでも写真が出る)
    アプリを更新したら tools/mksw.py を実行して CACHE の番号を1つ上げる */
 const CACHE = "__CACHE__";
 const FILES = __FILES__;
@@ -8,16 +8,30 @@ const FILES = __FILES__;
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    /* 版を上げたら全部取り直す(同じ名前でも中身が変わっていることがあるため) */
-    const todo = FILES.slice();
-    const BATCH = 24;
+    /* 中身(ハッシュ)が前の版と同じファイルは、端末に残っているものを写す。変わったものだけ取り直す */
+    let old = null, oh = {};
+    for (const k of (await caches.keys()).filter((k) => k.startsWith("kigu-") && k !== CACHE)) {
+      const o = await caches.open(k), m = await o.match("./__hash");
+      if (m) { try { oh = await m.json(); old = o; } catch (err) {} }
+    }
+    const todo = Object.keys(FILES);
+    const BATCH = 24, miss = new Set();
     for (let i = 0; i < todo.length; i += BATCH) {
       await Promise.all(todo.slice(i, i + BATCH).map(async (u) => {
-        const res = await fetch(new Request(u, { cache: "reload" }));
-        if (!res.ok) throw new Error(u + " " + res.status);
-        await c.put(u, res);
+        const had = old && oh[u] === FILES[u] && u.startsWith("./ph/") && await old.match(u);
+        if (had) { await c.put(u, had); return; }
+        try {
+          const res = await fetch(new Request(u, { cache: "reload" }));
+          if (!res.ok) throw new Error(u + " " + res.status);
+          await c.put(u, res);
+        } catch (err) {
+          /* 写真は取れなくても更新を止めない(表示のときに取り、次の版でも取り直す)。ページ本体とデータは必須 */
+          if (!u.startsWith("./ph/")) throw err;
+          miss.add(u);
+        }
       }));
     }
+    await c.put("./__hash", new Response(JSON.stringify(Object.fromEntries(todo.filter((u) => !miss.has(u)).map((u) => [u, FILES[u]])))));
     await self.skipWaiting();
   })());
 });
