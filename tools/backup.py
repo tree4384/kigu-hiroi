@@ -1,4 +1,4 @@
-# python3 tools/backup.py : Googleドライブ「00.アプリ」に上げるバックアップ zip を作る(1つ 6MB 以下に分ける)。
+# python3 tools/backup.py : Googleドライブ「00.アプリ › 配線器具拾い」に上げるバックアップ zip を作る(1つ 6MB 以下に分ける)。
 # 出力: 作業用フォルダに 配線器具拾い_<日時>_<更新番号7桁>_<n>of<N>.zip と、各ファイルの sha256。
 import os,sys,subprocess,zipfile,hashlib,tempfile,io
 R=os.path.dirname(os.path.abspath(__file__))+'/..'

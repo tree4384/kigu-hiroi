@@ -2,10 +2,10 @@
 <html lang="ja"><head><meta charset="utf-8">
 <script>/* GitHub Pages で開いたときだけ: ホーム画面アプリの設定とオフライン保存(sw.js)。Claude のアーティファクトでは使わない */
 if(/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){for(const[r,h]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}for(const[n,c]of[['theme-color','#0b6470'],['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title','器具拾い']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)}if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
-<script>/* 画面の色。描く前に決める(ちらつかないように)。前からの決まりで、はじめはライト */
+<script>/* 画面の色。描く前に決める(ちらつかないように)。前からの決まりで、はじめはライト。題名の右のマーク(#thm)を押すたびにライト ⇄ ダーク(持ち主 2026-12-24。ほかのアプリと同じ) */
 var KT=(()=>{const K='kigu-theme',Q=matchMedia('(prefers-color-scheme:dark)');let t='light';try{const v=localStorage.getItem(K);if(v==='dark'||v==='auto')t=v}catch{}
-const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.dataset.kt=d?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#08424a':'#0b6470';document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)))};
-put();Q.addEventListener?.('change',put);return{put,set:v=>{t=v;try{localStorage.setItem(K,v)}catch{}put()}}})()</script>
+const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.dataset.kt=d?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#08424a':'#0b6470';const b=document.getElementById('thm');if(b)b.title=b.ariaLabel=d?'ライトに切り替え':'ダークに切り替え'};
+put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
 <script src="fb-cloud.js" data-col="kigu"></script>
@@ -112,7 +112,7 @@ header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{w
 #state{padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 </style>
 <header>
-<h1><svg class="mei" viewBox="20 12 5972 976" aria-hidden="true"><path d="M73 868V336Q73 308 93 288Q113 268 141 268H201V149H81Q66 149 56 138Q45 128 45 113Q45 98 56 88Q66 77 81 77H515Q530 77 540 88Q551 98 551 113Q551 128 540 138Q530 149 515 149H395V268H455Q483 268 503 288Q523 308 523 336V868Q523 896 503 916Q483 936 455 936H141Q113 936 93 916Q73 896 73 868ZM451 864V768H145V864ZM201 491V340H145V551Q168 550 184 532Q201 515 201 491ZM451 696V623Q397 622 360 584Q323 545 323 491V340H273V491Q273 545 236 584Q198 622 145 623V696ZM451 340H395V491Q395 515 411 532Q427 550 451 551ZM323 268V149H273V268ZM593 820V462Q593 434 613 414Q633 394 661 394H871V149H642Q627 149 616 138Q606 128 606 113Q606 98 616 88Q627 77 642 77H875Q903 77 923 97Q943 117 943 145V398Q943 426 923 446Q903 466 875 466H665V820Q665 838 678 851Q691 864 709 864H850Q867 864 875 849Q893 813 900 764Q902 751 912 742Q922 732 936 732Q951 732 962 743Q972 754 972 768L971 774Q963 835 939 882Q926 906 902 921Q878 936 850 936H709Q661 936 627 902Q593 868 593 820ZM1659 936V482H1530Q1505 482 1488 464Q1470 447 1470 422V162Q1470 137 1488 120Q1505 102 1530 102H1628Q1656 78 1680 43Q1691 27 1710 27Q1725 27 1736 38Q1746 48 1746 63Q1746 74 1740 83L1726 102H1860Q1885 102 1902 120Q1920 137 1920 162V422Q1920 447 1902 464Q1885 482 1860 482H1731V936Q1731 951 1720 962Q1710 972 1695 972Q1680 972 1670 962Q1659 951 1659 936ZM1419 868Q1419 851 1431 841Q1485 795 1518 734Q1550 674 1552 618H1478Q1463 618 1452 608Q1442 597 1442 582Q1442 567 1452 556Q1463 546 1478 546H1556Q1584 546 1604 566Q1624 586 1624 614Q1624 686 1584 762Q1545 839 1479 895Q1469 904 1455 904Q1440 904 1430 894Q1419 883 1419 868ZM1915 898Q1852 850 1810 774Q1768 698 1768 633Q1768 609 1781 590Q1794 570 1816 561Q1847 549 1881 524Q1891 517 1902 517Q1917 517 1928 528Q1938 538 1938 553Q1938 571 1923 582Q1886 610 1845 627Q1840 629 1840 633Q1840 681 1874 742Q1909 803 1959 841Q1973 852 1973 870Q1973 885 1962 896Q1952 906 1937 906Q1925 906 1915 898ZM1848 410V325H1542V410ZM1848 253V174H1542V253ZM1208 936V536H1103Q1081 536 1066 520Q1051 505 1051 484Q1051 463 1066 448L1175 333L1094 260Q1074 242 1074 215Q1074 190 1091 173L1218 41Q1229 30 1244 30Q1259 30 1270 40Q1280 51 1280 66Q1280 81 1270 91L1151 214L1225 281L1315 186Q1326 175 1341 175Q1356 175 1366 186Q1377 196 1377 211Q1377 224 1367 236L1150 464H1333L1308 431Q1301 421 1301 409Q1301 394 1312 384Q1322 373 1337 373Q1354 373 1366 388L1415 453Q1425 466 1425 484Q1425 505 1410 520Q1395 536 1373 536H1280V936Q1280 951 1270 962Q1259 972 1244 972Q1229 972 1218 962Q1208 951 1208 936ZM1030 799Q1030 788 1037 778Q1060 744 1072 712Q1085 679 1089 641Q1091 627 1101 618Q1111 608 1125 608Q1141 608 1152 620Q1163 632 1161 647Q1151 741 1096 819Q1085 835 1066 835Q1051 835 1040 824Q1030 814 1030 799ZM1383 797Q1358 761 1345 726Q1332 690 1327 647Q1325 632 1336 620Q1347 608 1363 608Q1377 608 1387 618Q1397 627 1399 641Q1402 674 1412 701Q1422 728 1442 756Q1449 766 1449 777Q1449 792 1438 802Q1428 813 1413 813Q1394 813 1383 797ZM2032 640Q2032 626 2042 616Q2051 606 2065 604Q2154 594 2242 560Q2331 526 2406 472H2080Q2065 472 2054 462Q2044 451 2044 436Q2044 421 2054 410Q2065 400 2080 400H2462V328Q2462 313 2472 302Q2483 292 2498 292Q2513 292 2524 302Q2534 313 2534 328V400H2920Q2935 400 2946 410Q2956 421 2956 436Q2956 451 2946 462Q2935 472 2920 472H2594Q2669 526 2758 560Q2846 594 2935 604Q2949 606 2958 616Q2968 626 2968 640Q2968 655 2958 666Q2947 676 2932 676L2921 675Q2808 661 2697 612Q2586 564 2500 490Q2414 564 2303 612Q2192 661 2079 675L2068 676Q2053 676 2042 666Q2032 655 2032 640ZM2100 868V724Q2100 699 2118 682Q2135 664 2160 664H2396Q2421 664 2438 682Q2456 699 2456 724V868Q2456 893 2438 910Q2421 928 2396 928H2160Q2135 928 2118 910Q2100 893 2100 868ZM2384 856V736H2172V856ZM2544 868V724Q2544 699 2562 682Q2579 664 2604 664H2840Q2865 664 2882 682Q2900 699 2900 724V868Q2900 893 2882 910Q2865 928 2840 928H2604Q2579 928 2562 910Q2544 893 2544 868ZM2828 856V736H2616V856ZM2100 270V134Q2100 109 2118 92Q2135 74 2160 74H2384Q2409 74 2426 92Q2444 109 2444 134V270Q2444 295 2426 312Q2409 330 2384 330H2160Q2135 330 2118 312Q2100 295 2100 270ZM2372 258V146H2172V258ZM2552 270V134Q2552 109 2570 92Q2587 74 2612 74H2840Q2865 74 2882 92Q2900 109 2900 134V270Q2900 295 2882 312Q2865 330 2840 330H2612Q2587 330 2570 312Q2552 295 2552 270ZM2828 258V146H2624V258ZM3171 568V124Q3171 99 3188 82Q3206 64 3231 64H3769Q3794 64 3812 82Q3829 99 3829 124V568Q3829 593 3812 610Q3794 628 3769 628H3231Q3206 628 3188 610Q3171 593 3171 568ZM3136 928Q3136 917 3142 908Q3148 900 3158 895Q3195 878 3226 845Q3258 812 3278 770H3064Q3049 770 3038 760Q3028 749 3028 734Q3028 719 3038 708Q3049 698 3064 698H3936Q3951 698 3962 708Q3972 719 3972 734Q3972 749 3962 760Q3951 770 3936 770H3722Q3742 812 3774 845Q3805 878 3842 895Q3852 900 3858 908Q3864 917 3864 928Q3864 943 3854 954Q3843 964 3828 964Q3821 964 3813 961Q3757 936 3712 884Q3667 833 3644 770H3356Q3333 833 3288 884Q3243 936 3187 961Q3180 964 3172 964Q3157 964 3146 954Q3136 943 3136 928ZM3757 556V460H3243V556ZM3757 388V298H3243V388ZM3757 226V136H3243V226ZM4448 875V637Q4448 612 4466 594Q4483 577 4508 577H4812Q4837 577 4854 594Q4872 612 4872 637V875Q4872 900 4854 918Q4837 935 4812 935H4508Q4483 935 4466 918Q4448 900 4448 875ZM4800 863V649H4520V863ZM4462 405Q4462 390 4472 380Q4483 369 4498 369H4818Q4833 369 4844 380Q4854 390 4854 405Q4854 420 4844 430Q4833 441 4818 441H4498Q4483 441 4472 430Q4462 420 4462 405ZM4346 563Q4355 558 4364 558Q4379 558 4390 568Q4400 579 4400 594Q4400 616 4379 627Q4319 658 4259 681V933Q4259 948 4248 958Q4238 969 4223 969Q4208 969 4198 958Q4187 948 4187 933V706Q4127 723 4075 732L4067 733Q4052 733 4042 722Q4031 712 4031 697Q4031 684 4040 674Q4048 663 4062 661Q4131 649 4187 630V301H4070Q4055 301 4044 290Q4034 280 4034 265Q4034 250 4044 240Q4055 229 4070 229H4187V67Q4187 52 4198 42Q4208 31 4223 31Q4238 31 4248 42Q4259 52 4259 67V229H4356Q4371 229 4382 240Q4392 250 4392 265Q4392 276 4386 285Q4449 245 4502 194Q4554 142 4603 71Q4613 57 4628 50Q4642 42 4659 42Q4675 42 4690 49Q4704 56 4714 70Q4769 147 4827 201Q4885 255 4954 294Q4973 305 4973 326Q4973 341 4962 352Q4952 362 4937 362Q4927 362 4919 357Q4844 314 4781 256Q4718 197 4659 117Q4602 196 4541 254Q4480 313 4408 356Q4399 362 4388 362Q4373 362 4362 352Q4352 341 4352 326Q4352 311 4363 300Q4360 300 4356 301H4259V604Q4298 588 4346 563ZM5152 616V190Q5152 175 5162 164Q5173 154 5188 154Q5203 154 5214 164Q5224 175 5224 190V616Q5224 663 5235 701Q5246 739 5264 760Q5282 782 5303 782Q5327 782 5350 760Q5372 739 5386 700Q5390 689 5399 682Q5408 675 5420 675Q5435 675 5446 686Q5456 696 5456 711Q5456 718 5454 724Q5432 784 5392 819Q5352 854 5303 854Q5259 854 5224 824Q5190 793 5171 738Q5152 684 5152 616ZM5804 639Q5804 535 5788 428Q5773 322 5747 247Q5745 241 5745 235Q5745 220 5756 210Q5766 199 5781 199Q5793 199 5802 206Q5812 213 5815 223Q5843 304 5860 417Q5876 530 5876 639Q5876 654 5866 664Q5855 675 5840 675Q5825 675 5814 664Q5804 654 5804 639Z"/></svg><span class="vht">配線器具拾い</span></h1><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div><script>KT.put();document.getElementById("thm").onclick=e=>{const b=e.target.closest("button");if(b)KT.set(b.dataset.th)}</script><button id="job" type="button" aria-haspopup="dialog" aria-label="工事の切り替え"><span id="jobT">工事名未設定</span></button>
+<h1><svg class="mei" viewBox="20 12 5972 976" aria-hidden="true"><path d="M73 868V336Q73 308 93 288Q113 268 141 268H201V149H81Q66 149 56 138Q45 128 45 113Q45 98 56 88Q66 77 81 77H515Q530 77 540 88Q551 98 551 113Q551 128 540 138Q530 149 515 149H395V268H455Q483 268 503 288Q523 308 523 336V868Q523 896 503 916Q483 936 455 936H141Q113 936 93 916Q73 896 73 868ZM451 864V768H145V864ZM201 491V340H145V551Q168 550 184 532Q201 515 201 491ZM451 696V623Q397 622 360 584Q323 545 323 491V340H273V491Q273 545 236 584Q198 622 145 623V696ZM451 340H395V491Q395 515 411 532Q427 550 451 551ZM323 268V149H273V268ZM593 820V462Q593 434 613 414Q633 394 661 394H871V149H642Q627 149 616 138Q606 128 606 113Q606 98 616 88Q627 77 642 77H875Q903 77 923 97Q943 117 943 145V398Q943 426 923 446Q903 466 875 466H665V820Q665 838 678 851Q691 864 709 864H850Q867 864 875 849Q893 813 900 764Q902 751 912 742Q922 732 936 732Q951 732 962 743Q972 754 972 768L971 774Q963 835 939 882Q926 906 902 921Q878 936 850 936H709Q661 936 627 902Q593 868 593 820ZM1659 936V482H1530Q1505 482 1488 464Q1470 447 1470 422V162Q1470 137 1488 120Q1505 102 1530 102H1628Q1656 78 1680 43Q1691 27 1710 27Q1725 27 1736 38Q1746 48 1746 63Q1746 74 1740 83L1726 102H1860Q1885 102 1902 120Q1920 137 1920 162V422Q1920 447 1902 464Q1885 482 1860 482H1731V936Q1731 951 1720 962Q1710 972 1695 972Q1680 972 1670 962Q1659 951 1659 936ZM1419 868Q1419 851 1431 841Q1485 795 1518 734Q1550 674 1552 618H1478Q1463 618 1452 608Q1442 597 1442 582Q1442 567 1452 556Q1463 546 1478 546H1556Q1584 546 1604 566Q1624 586 1624 614Q1624 686 1584 762Q1545 839 1479 895Q1469 904 1455 904Q1440 904 1430 894Q1419 883 1419 868ZM1915 898Q1852 850 1810 774Q1768 698 1768 633Q1768 609 1781 590Q1794 570 1816 561Q1847 549 1881 524Q1891 517 1902 517Q1917 517 1928 528Q1938 538 1938 553Q1938 571 1923 582Q1886 610 1845 627Q1840 629 1840 633Q1840 681 1874 742Q1909 803 1959 841Q1973 852 1973 870Q1973 885 1962 896Q1952 906 1937 906Q1925 906 1915 898ZM1848 410V325H1542V410ZM1848 253V174H1542V253ZM1208 936V536H1103Q1081 536 1066 520Q1051 505 1051 484Q1051 463 1066 448L1175 333L1094 260Q1074 242 1074 215Q1074 190 1091 173L1218 41Q1229 30 1244 30Q1259 30 1270 40Q1280 51 1280 66Q1280 81 1270 91L1151 214L1225 281L1315 186Q1326 175 1341 175Q1356 175 1366 186Q1377 196 1377 211Q1377 224 1367 236L1150 464H1333L1308 431Q1301 421 1301 409Q1301 394 1312 384Q1322 373 1337 373Q1354 373 1366 388L1415 453Q1425 466 1425 484Q1425 505 1410 520Q1395 536 1373 536H1280V936Q1280 951 1270 962Q1259 972 1244 972Q1229 972 1218 962Q1208 951 1208 936ZM1030 799Q1030 788 1037 778Q1060 744 1072 712Q1085 679 1089 641Q1091 627 1101 618Q1111 608 1125 608Q1141 608 1152 620Q1163 632 1161 647Q1151 741 1096 819Q1085 835 1066 835Q1051 835 1040 824Q1030 814 1030 799ZM1383 797Q1358 761 1345 726Q1332 690 1327 647Q1325 632 1336 620Q1347 608 1363 608Q1377 608 1387 618Q1397 627 1399 641Q1402 674 1412 701Q1422 728 1442 756Q1449 766 1449 777Q1449 792 1438 802Q1428 813 1413 813Q1394 813 1383 797ZM2032 640Q2032 626 2042 616Q2051 606 2065 604Q2154 594 2242 560Q2331 526 2406 472H2080Q2065 472 2054 462Q2044 451 2044 436Q2044 421 2054 410Q2065 400 2080 400H2462V328Q2462 313 2472 302Q2483 292 2498 292Q2513 292 2524 302Q2534 313 2534 328V400H2920Q2935 400 2946 410Q2956 421 2956 436Q2956 451 2946 462Q2935 472 2920 472H2594Q2669 526 2758 560Q2846 594 2935 604Q2949 606 2958 616Q2968 626 2968 640Q2968 655 2958 666Q2947 676 2932 676L2921 675Q2808 661 2697 612Q2586 564 2500 490Q2414 564 2303 612Q2192 661 2079 675L2068 676Q2053 676 2042 666Q2032 655 2032 640ZM2100 868V724Q2100 699 2118 682Q2135 664 2160 664H2396Q2421 664 2438 682Q2456 699 2456 724V868Q2456 893 2438 910Q2421 928 2396 928H2160Q2135 928 2118 910Q2100 893 2100 868ZM2384 856V736H2172V856ZM2544 868V724Q2544 699 2562 682Q2579 664 2604 664H2840Q2865 664 2882 682Q2900 699 2900 724V868Q2900 893 2882 910Q2865 928 2840 928H2604Q2579 928 2562 910Q2544 893 2544 868ZM2828 856V736H2616V856ZM2100 270V134Q2100 109 2118 92Q2135 74 2160 74H2384Q2409 74 2426 92Q2444 109 2444 134V270Q2444 295 2426 312Q2409 330 2384 330H2160Q2135 330 2118 312Q2100 295 2100 270ZM2372 258V146H2172V258ZM2552 270V134Q2552 109 2570 92Q2587 74 2612 74H2840Q2865 74 2882 92Q2900 109 2900 134V270Q2900 295 2882 312Q2865 330 2840 330H2612Q2587 330 2570 312Q2552 295 2552 270ZM2828 258V146H2624V258ZM3171 568V124Q3171 99 3188 82Q3206 64 3231 64H3769Q3794 64 3812 82Q3829 99 3829 124V568Q3829 593 3812 610Q3794 628 3769 628H3231Q3206 628 3188 610Q3171 593 3171 568ZM3136 928Q3136 917 3142 908Q3148 900 3158 895Q3195 878 3226 845Q3258 812 3278 770H3064Q3049 770 3038 760Q3028 749 3028 734Q3028 719 3038 708Q3049 698 3064 698H3936Q3951 698 3962 708Q3972 719 3972 734Q3972 749 3962 760Q3951 770 3936 770H3722Q3742 812 3774 845Q3805 878 3842 895Q3852 900 3858 908Q3864 917 3864 928Q3864 943 3854 954Q3843 964 3828 964Q3821 964 3813 961Q3757 936 3712 884Q3667 833 3644 770H3356Q3333 833 3288 884Q3243 936 3187 961Q3180 964 3172 964Q3157 964 3146 954Q3136 943 3136 928ZM3757 556V460H3243V556ZM3757 388V298H3243V388ZM3757 226V136H3243V226ZM4448 875V637Q4448 612 4466 594Q4483 577 4508 577H4812Q4837 577 4854 594Q4872 612 4872 637V875Q4872 900 4854 918Q4837 935 4812 935H4508Q4483 935 4466 918Q4448 900 4448 875ZM4800 863V649H4520V863ZM4462 405Q4462 390 4472 380Q4483 369 4498 369H4818Q4833 369 4844 380Q4854 390 4854 405Q4854 420 4844 430Q4833 441 4818 441H4498Q4483 441 4472 430Q4462 420 4462 405ZM4346 563Q4355 558 4364 558Q4379 558 4390 568Q4400 579 4400 594Q4400 616 4379 627Q4319 658 4259 681V933Q4259 948 4248 958Q4238 969 4223 969Q4208 969 4198 958Q4187 948 4187 933V706Q4127 723 4075 732L4067 733Q4052 733 4042 722Q4031 712 4031 697Q4031 684 4040 674Q4048 663 4062 661Q4131 649 4187 630V301H4070Q4055 301 4044 290Q4034 280 4034 265Q4034 250 4044 240Q4055 229 4070 229H4187V67Q4187 52 4198 42Q4208 31 4223 31Q4238 31 4248 42Q4259 52 4259 67V229H4356Q4371 229 4382 240Q4392 250 4392 265Q4392 276 4386 285Q4449 245 4502 194Q4554 142 4603 71Q4613 57 4628 50Q4642 42 4659 42Q4675 42 4690 49Q4704 56 4714 70Q4769 147 4827 201Q4885 255 4954 294Q4973 305 4973 326Q4973 341 4962 352Q4952 362 4937 362Q4927 362 4919 357Q4844 314 4781 256Q4718 197 4659 117Q4602 196 4541 254Q4480 313 4408 356Q4399 362 4388 362Q4373 362 4362 352Q4352 341 4352 326Q4352 311 4363 300Q4360 300 4356 301H4259V604Q4298 588 4346 563ZM5152 616V190Q5152 175 5162 164Q5173 154 5188 154Q5203 154 5214 164Q5224 175 5224 190V616Q5224 663 5235 701Q5246 739 5264 760Q5282 782 5303 782Q5327 782 5350 760Q5372 739 5386 700Q5390 689 5399 682Q5408 675 5420 675Q5435 675 5446 686Q5456 696 5456 711Q5456 718 5454 724Q5432 784 5392 819Q5352 854 5303 854Q5259 854 5224 824Q5190 793 5171 738Q5152 684 5152 616ZM5804 639Q5804 535 5788 428Q5773 322 5747 247Q5745 241 5745 235Q5745 220 5756 210Q5766 199 5781 199Q5793 199 5802 206Q5812 213 5815 223Q5843 304 5860 417Q5876 530 5876 639Q5876 654 5866 664Q5855 675 5840 675Q5825 675 5814 664Q5804 654 5804 639Z"/></svg><span class="vht">配線器具拾い</span></h1><button id="job" type="button" aria-haspopup="dialog" aria-label="工事の切り替え"><span id="jobT">工事名未設定</span></button><div class="thm"><button type="button" id="thm" aria-label="ライトとダークの切り替え" title="ライトとダークの切り替え"></button></div><script>KT.put();document.getElementById("thm").onclick=()=>KT.flip()</script>
 </header>
 <div id="state" class="card sub" role="status">保存データを読み込んでいます</div>
 
@@ -237,23 +237,23 @@ nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background
 @media (max-width:759px){.dlg:has(.whs){align-items:flex-end;padding:0}.dlg:has(.whs) .box{max-width:none;border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom));max-height:calc(100dvh - 8px)}}
 </style>
 <style id="ds-mei">
-/* ===== 「銘板と計器」(2026-12-24。ほかの4つの現場アプリと同じ考え方の見た目。このアプリははじめはライト。題名の右の ◐☀☾ で変えられる) =====
+/* ===== 「銘板と計器」(2026-12-24。ほかの4つの現場アプリと同じ考え方の見た目。このアプリははじめはライト。帯の右端のマークを押すたびにライト ⇄ ダーク) =====
    銘板: 上の帯はアプリの色のべた塗り、題名は盤の銘板と同じ彫刻文字(輪郭の絵 .mei)。
-   計器: 数量・個数だけを太い数字(--num)で大きく。面は画面の端まで、面の中は細い線で分ける(箱で囲まない)。
+   計器: 数量・個数は太字で大きく(字体は画面全体で1つ)。面は画面の端まで、面の中は細い線で分ける(箱で囲まない)。
    このファイルの前のほうのスタイルの色・形を上書きしている。直すときはここを直す */
-@font-face{font-family:"Keiki";src:url(fonts/num.woff2) format("woff2");font-weight:600;font-display:swap}
-:root,:root[data-theme]{--plate:#0b6470;--num:"Keiki",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;--serif:var(--num);
+:root,:root[data-theme]{--plate:#0b6470;--serif:inherit;
 --bg:#e7ebee;--card:#fff;--ink:#0f171d;--sub:#4b5862;--line:#cdd5da;--grid:#dce2e6;--fill:#eaeef1;--inl:#8795a0;--soft:#e2f0f2;--ng:#c4281c;--wa:#955300;--refl:#33414b;--in:#fff;--press:#cfe5e8;--yb-in:var(--fill)}
 /* ダーク(html の data-kt。Claude の画面が付ける data-theme とぶつからないように、名前を分けてある) */
 :root[data-kt=dark]{color-scheme:dark;--plate:#08424a;--acc:#4fc3d0;--on:#04252a;--soft:#15333a;--bg:#0a0e11;--card:#141a1f;--ink:#eef3f6;--sub:#a3b0ba;--line:#2f3b44;--grid:#27323a;--fill:#202a31;--inl:#64747f;--ng:#ff8273;--wa:#f0b25c;--refl:#d3dde4;--in:#0d1215;--press:#1d444d}
 main{padding:0 16px 116px}:root[data-kt] main{visibility:visible}
 /* 銘板 */
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 -16px;padding:12px 16px;background:var(--plate);color:#fff}
-header h1{margin:0;font-size:0;line-height:0}
-.mei{display:block;width:auto!important;height:clamp(28.4px,9.53vw,38.6px)!important;max-width:100%;fill:#fff;stroke:#fff;stroke-width:16;stroke-linejoin:round}
+/* 1段だけ: 左に題名(小さく)、まん中に工事名、右に画面の色。ほかの4つのアプリと同じ形 */
+header{display:flex;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:var(--plate);color:#fff}
+header h1{flex:none;margin:0;font-size:0;line-height:0}
+.mei{display:block;width:auto!important;height:clamp(17px,5.5vw,23px)!important;fill:#fff;stroke:#fff;stroke-width:26;stroke-linejoin:round}
 .vht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#job,#job.un{max-width:none;margin:0;justify-content:flex-start;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:700}
-#job{grid-column:1/-1}#job span{flex:1}#job::after{border-color:#fff!important;opacity:.9}
+#job,#job.un{max-width:none;margin:0;justify-content:flex-start;text-align:left;min-height:40px;padding:0 10px;border:0;border-radius:6px;background:rgba(255,255,255,.16);color:#fff;font-size:14.7px;font-weight:700}
+#job{order:2;flex:1 1 0;min-width:0}#job span{flex:1}header .thm{order:3;flex:none;margin:0 -6px 0 -4px}#job::after{border-color:#fff!important;opacity:.9}
 header :focus-visible{outline-color:#fff}
 #state{border-radius:0}
 /* 面 */
@@ -271,7 +271,7 @@ header :focus-visible{outline-color:#fff}
 /* 使用場所: 帯のすぐ下の1段。今の場所はアプリの色で塗る */
 .chips{gap:6px;padding:8px 14px;border-bottom:1px solid var(--grid)}
 .chip{padding:0 12px;border-radius:5px;border:0;background:var(--fill);font-weight:700}
-.chip i{font-family:var(--num);font-size:15px;font-weight:600;background:rgba(15,23,29,.1);color:inherit;border-radius:4px}
+.chip i{font-size:13px;font-weight:700;background:rgba(15,23,29,.1);color:inherit;border-radius:4px}
 .chip.add{border:1.5px solid var(--inl);font-weight:800;box-shadow:-6px 0 0 var(--card),16px 0 0 var(--card)}
 /* 切り替え */
 .seg{border-radius:6px;background:var(--fill)}
@@ -291,8 +291,8 @@ header :focus-visible{outline-color:#fff}
 .tiles.dl .xn b,.xx b{font-size:17px;font-weight:800}
 .xx>span{font-size:14px;color:var(--ink)}
 .xx small{font-size:12.5px;color:var(--sub);letter-spacing:.01em}
-.xr .tq{height:52px;background:var(--in);border:1.5px solid var(--inl);border-radius:5px;font-family:var(--num);font-size:24px;font-weight:600}
-.xr .tq .ph{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-size:13px;font-weight:600;color:var(--sub);opacity:1}
+.xr .tq{height:52px;background:var(--in);border:1.5px solid var(--inl);border-radius:5px;font-size:20px;font-weight:800}
+.xr .tq .ph{font-size:13px;font-weight:600;color:var(--sub);opacity:1}
 .xr .tq.has{border-color:var(--acc);background:var(--acc);color:var(--on)}
 .xr.ed .tq{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:var(--in);color:var(--ink)}
 .xr.na{background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--sub) 14%,transparent) 7px 8px)}
@@ -314,49 +314,53 @@ nav button[data-v=cat]{--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 nav button[aria-current=page]{background:none;color:var(--acc)}
 nav button[aria-current=page]::after{content:"";position:absolute;top:-1px;left:50%;width:52px;height:3px;margin-left:-26px;background:var(--acc)}
 .kp{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 -4px 18px rgba(10,20,28,.14)}
-.kph b{font-family:var(--num);font-size:34px;font-weight:600}
-.kpg button{border-radius:5px;border:1.5px solid var(--inl);font-family:var(--num);font-size:25px}
-.kpg .kps{font-family:inherit}.kpr button{border-radius:5px;border:1.5px solid var(--inl);font-weight:800}
+.kph b{font-size:28px;font-weight:800}
+.kpg button{border-radius:5px;border:1.5px solid var(--inl);font-size:22px;font-weight:600}
+.kpr button{border-radius:5px;border:1.5px solid var(--inl);font-weight:800}
 .toast{bottom:calc(80px + env(safe-area-inset-bottom));border-radius:6px}
 /* 拾った行 */
 .li{padding:12px 14px;border-top:1px solid var(--grid)}
 .li h3{font-weight:800}
 .step button{border-radius:5px;font-weight:700;color:var(--ink)}
-.step input{font-family:var(--num);font-size:24px;font-weight:600}
+.step input{font-size:18px;font-weight:800}
 .prt{border-top:1px solid var(--grid)}.prt b{font-weight:700}
 .card>.prt,.card .prt{padding-inline:14px}.li .prt{padding-inline:0}
-.prt em{font-family:var(--num);font-size:19px;font-weight:600}
+.prt em{font-size:16px;font-weight:700}
 .rob{border-radius:5px;background:var(--soft)}
 .psb{border-radius:5px}
-/* 集計: 数字を計器のように大きく。表は罫線だけ */
+/* 集計: 名前は上・値は下(ほかのアプリの計算結果と同じ書式)。表は罫線だけ */
 .nums{margin-bottom:8px}
-.nums div{padding:10px 14px}
-.nums b{font-family:var(--num);font-size:38px;line-height:1.1;font-weight:600}
-.nums small{font-weight:600}
+.nums div{padding:8px 14px}
+.nums b{font-size:22.4px;line-height:1.3;font-weight:800}
+.nums small{display:block;font-size:12px;font-weight:600}
 .sch b{font-size:17px;font-weight:800}
 .st .cg th,.st .cg td{background:none;border-top:2px solid var(--refl);color:var(--ink);font-weight:800;padding-top:8px}
 .st tr.it+tr.it td{border-top:1px solid var(--grid)}
 .st .cd button{font-size:16px;font-weight:700}
-.st .q{font-family:var(--num);font-size:24px;font-weight:600}
-.st .cg .q,.st thead .q{font-family:inherit;font-size:12.5px}
-.st .q small{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-size:11.5px}
+.st .q{font-size:20px;font-weight:800}
+.st .cg .q,.st thead .q{font-size:12.5px}
+.st .q small{font-size:11.5px;font-weight:400}
 h2{font-weight:800}
 .box{border:0;border-radius:10px}.phv{border-radius:5px}
 .whm{border-radius:5px!important}
 /* 狭い画面: 面を画面の端まで */
 @media (max-width:859px){.card,#vSum>.seg,#vSum>#sumBtns,#catBtn{border-radius:0}.card{margin-inline:-16px}#pick{gap:8px}#catBtn{border-radius:5px}#vCat{padding-top:12px}#sumSeg{margin-top:12px}.pad,.li,.chips,.card>.prt{padding-inline:16px}.nsr,#addbar{margin-inline:-16px;padding-inline:16px}.xr.ed{box-shadow:-16px 0 0 var(--soft),16px 0 0 var(--soft)}.st th,.st td{padding-inline:16px}.sch{padding-inline:16px}.nums div:first-child{padding-left:16px}}
-@media (min-width:860px){header{margin-bottom:12px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;box-shadow:0 0 0 100vmax var(--plate);clip-path:inset(0 -100vmax)}#job{grid-area:1/2;justify-self:end;min-width:16rem;max-width:100%}.mei{height:36.3px!important}#addbar{bottom:calc(57px + env(safe-area-inset-bottom))}nav button{flex-direction:row;gap:8px;font-size:15px;min-height:56px}}
-@media (max-width:380px){.nums div{padding:10px}.nums b{font-size:31px}.xr{grid-template-columns:minmax(0,1fr) 62px}.xt{width:56px;height:56px}.tiles.dl .xn{grid-template-columns:56px 30px minmax(0,1fr);gap:6px}.xn{grid-template-columns:56px minmax(0,1fr)}.step input{font-size:20px}}
-/* 画面の色の切り替え(自動・ライト・ダーク。ほかの現場アプリと同じ形) */
+@media (min-width:860px){header{margin-bottom:12px;gap:16px;box-shadow:0 0 0 100vmax var(--plate);clip-path:inset(0 -100vmax)}#addbar{bottom:calc(57px + env(safe-area-inset-bottom))}nav button{flex-direction:row;gap:8px;font-size:15px;min-height:56px}}
+@media (max-width:359px){.nums b{font-size:19.2px}}
+@media (max-width:380px){.nums div{padding:8px 10px}.xr{grid-template-columns:minmax(0,1fr) 62px}.xt{width:56px;height:56px}.tiles.dl .xn{grid-template-columns:56px 30px minmax(0,1fr);gap:6px}.xn{grid-template-columns:56px minmax(0,1fr)}.step input{font-size:17px}}
+@media (min-width:701px){header{gap:16px}#job{flex:0 1 26rem}header .thm{margin-left:auto}.mei{height:26px!important;stroke-width:20}}
+@media (max-width:700px) and (max-height:700px){header{padding-block:6px}}
+@media (max-width:359px){header{gap:7px}#job,#job.un{padding-inline:8px;font-size:13.76px}}
+/* 画面の色の切り替え(ほかの現場アプリと同じ形) */
 header .thm{display:flex}
-header .thm{grid-area:1/2;margin:0;padding:0;border:0;background:none;gap:0}
-header .thm button{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;font-size:0;border-radius:50%;background:none;color:#fff;opacity:.62;box-shadow:none}
+header .thm{padding:0;border:0;background:none;gap:0}
+header .thm button{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;font-size:0;border-radius:50%;background:none;color:#fff;opacity:.85;box-shadow:none}
 header .thm button::before{content:"";width:1.2rem;height:1.2rem;background:currentColor;-webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat}
-header .thm button[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff;opacity:1;box-shadow:none}
+header .thm button:active{background:rgba(255,255,255,.2);opacity:1}
 header .thm button:hover{opacity:1;color:#fff}
-.thm [data-th="auto"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z'/%3E%3C/svg%3E")}
-.thm [data-th="light"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7'/%3E%3C/svg%3E")}
-.thm [data-th="dark"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z'/%3E%3C/svg%3E")}
+/* 絵は「押すとなる色」(ライトのとき月、ダークのとき太陽) */
+.thm{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z'/%3E%3C/svg%3E")}
+:root[data-kt=dark] .thm{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7'/%3E%3C/svg%3E")}
 @media (min-width:860px){header .thm{grid-area:1/3}}
 /* 名前の折り返し: ことばの切れ目(<wbr>)だけで折る。入りきらないほど長いときだけ途中で折る */
 .wd,.sg,.xx b,.xx small,.li h3,.li .sub,.links a,.xg,.phh h2,.st td:nth-child(2),.st .cd small{word-break:keep-all;overflow-wrap:anywhere}
@@ -376,7 +380,7 @@ input::placeholder{opacity:.88}
 /* 工事の切り替えのホイール: 右の小さい字は2行まで */
 .box:has(.pjb) .whi small{flex:none;max-width:none;white-space:nowrap;font-size:0;text-align:right}.box:has(.pjb) .whi small i{display:block;font-size:11.5px;line-height:1.3}
 /* 5けた・6けたの数量 */
-.step input.lg{font-size:18px}.step input.xlg{font-size:15px}
+.step input.lg{font-size:15px}.step input.xlg{font-size:12.5px}
 #hrBar{padding-inline:16px}
 .empty{text-wrap:balance}
 #hrBar>span{text-wrap:balance}
@@ -953,7 +957,7 @@ pick(){
   $('rows').innerHTML=p?.rows.length?p.rows.map(r=>`<div class="li"><div class="top"><div class="fcs">${ser(r.k).f==='floor'&&isSp(r.s[0])?rowPh(r):r.m&&RXok(r.k)?rowPh(r)||r.s.slice(0,4).map(y=>ico(y,1)).join(''):plt(r.s,r.k,grpOf(r),psCap(r))}</div><div><h3>${labH(r.s,r.g)}${ptB(r.o)}${plB(r)}</h3>${r.s.length===1&&isSp(r.s[0])?`<div class="sub">${esc(SYM[r.s[0]][0])}</div>`:''}${!same(r,S.sel)||noSer(r)?`<div class="sub">${serH(r)}</div>`:''}</div><div class="step"><button data-d="-1" data-r="${r.id}" aria-label="数量を減らす">−</button><input readonly inputmode="none" data-q="${r.id}"${r.n>99999?' class="xlg"':r.n>9999?' class="lg"':''} value="${r.n}" aria-label="${esc(lab(r.s))}の数量(タップで入力)"><button data-d="1" data-r="${r.id}" aria-label="数量を増やす">＋</button></div></div>${merge([r]).map(x=>prt(x,x.n)).join('')}${spNote(r)}${rowBar(r)}</div>`).join(''):`<div class="empty">数量を入力して「拾い出しに追加」をタップすると、品番と数量を表示します</div>`;$('lk1').innerHTML=lnk(S.sel.k);phxFill()},
 sum(){
   const R=S.places.flatMap(p=>p.rows),all=mergeS(R),na=R.filter(r=>{try{return partsR(r).some(x=>!x.code&&x.nc)}catch(e){return false}}).length;
-  $('nums').innerHTML=[[S.places.filter(p=>p.rows.length).length,'使用場所'],[R.reduce((a,r)=>a+r.n,0),'箇所'],[all.length,'品目']].map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join('');
+  $('nums').innerHTML=[[S.places.filter(p=>p.rows.length).length,'使用場所'],[R.reduce((a,r)=>a+r.n,0),'箇所'],[all.length,'品目']].map(([a,b])=>`<div><small>${b}</small><b>${a}</b></div>`).join('');
   const no=all.filter(x=>!x.code).length;$('sumNg').textContent=[no?'品番未登録の部品が'+no+'件あります。タップして入力してください。':'',na?'該当品なしの部品が'+na+'行にあり、その部品は集計に入っていません。拾い出しの行の「プレート・取付枠」で変更するか、行を削除して別の色・器具で追加してください。':''].join('');
   $('sumSeg').innerHTML=[['all','全体集計'],['pl','使用場所別']].map(([a,b])=>`<button data-c="${a}" aria-pressed="${sumBy===a}">${b}</button>`).join('');
   $('cp').disabled=$('csv').disabled=$('hrOut').disabled=!R.length;
