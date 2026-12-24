@@ -4,7 +4,7 @@ import os,re,json,hashlib
 D=os.path.dirname(os.path.abspath(__file__))+'/../'
 old=open(D+'sw.js',encoding='utf-8').read() if os.path.exists(D+'sw.js') else ''
 m=re.search(r'const CACHE = "kigu-(\d+)"',old);n=int(m.group(1))+1 if m else 1
-top=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png']
+top=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./fonts/num.woff2']
 js=sorted([f for f in os.listdir(D) if f.endswith('.js') and f!='sw.js'],key=lambda f:(len(f),f))
 ph=sorted('./ph/'+f for f in os.listdir(D+'ph') if f.endswith('.jpg'))
 fb=sorted('./fb/'+f for f in os.listdir(D+'fb') if f.endswith('.js')) if os.path.isdir(D+'fb') else []  # クラウド保存の部品(Firebase)
