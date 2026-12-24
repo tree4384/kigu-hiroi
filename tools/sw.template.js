@@ -61,12 +61,13 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/sw.js")) return; // 版の番号を見るとき(index.html の ds-up)は、いつもネットの分
   const isPage = req.mode === "navigate" || /(\/|\/index\.html)$/.test(url.pathname);
 
   if (isPage) {
     e.respondWith((async () => {
       const net = fetch(req.url, { cache: "no-cache" }).then(async (res) => {
-        if (res && res.ok) {
+        if (res && res.ok && (await res.clone().text()).includes('APP_V="' + CACHE + '"')) { // 同じ版の画面だけしまう
           const c = await caches.open(CACHE);
           await c.put("./index.html", res.clone());
         }
@@ -84,9 +85,12 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req, { ignoreSearch: true });
-    if (hit) return hit;
-    const res = await fetch(req);
-    if (res && res.ok) c.put(req, res.clone());
-    return res;
+    const v = url.searchParams.get("v"), same = !v || CACHE === "kigu-" + v; // 画面と版のちがう js は使わない(混ざると品番が狂う)
+    if (hit && same) return hit;
+    try {
+      const res = await (hit ? withTimeout(fetch(req), 8000) : fetch(req));
+      if (res && res.ok) { if (same) c.put(req, res.clone()); return res; }
+      return hit || res;
+    } catch (err) { if (hit) return hit; throw err; } // 電波なし・8秒待っても来ないときだけ、手元の js
   })());
 });
