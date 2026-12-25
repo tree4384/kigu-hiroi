@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-53";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=53" data-col="kigu"></script>
+<script>window.APP_V="kigu-54";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=54" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -226,7 +226,7 @@ nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background
 .whs{display:flex;gap:0;padding:2px 0 0}.whc{flex:1 1 0;min-width:0}.whh{margin:0 0 2px;font-size:12px;line-height:1.25;font-weight:700;color:var(--sub);text-align:center;padding:0 2px;min-height:15px;display:flex;align-items:flex-end;justify-content:center;overflow-wrap:anywhere}.whs:has(.whh) .whc{display:flex;flex-direction:column;justify-content:flex-end}
 .whw{position:relative;height:294px}.whm{position:absolute;left:0;right:0;top:126px;height:42px;background:var(--fill);pointer-events:none}.whc:first-child .whm{border-radius:11px 0 0 11px}.whc:last-child .whm{border-radius:0 11px 11px 0}.whc:only-child .whm{border-radius:11px}
 .whl{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:126px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;touch-action:pan-y}.whl::-webkit-scrollbar{display:none}.whw:has(.whl:focus-visible) .whm{box-shadow:inset 0 0 0 2px var(--acc)}
-.whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 5px;font-size:16px;color:var(--sub);cursor:pointer;-webkit-user-select:none;user-select:none;text-align:center}.whi span{text-wrap:balance;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}.whi span.sm{font-size:.86em}.whi span.bk{word-break:normal}.whi small i{font-style:normal;white-space:nowrap}.box:has(.pjb) .whi{gap:6px}.whp>p.pjf{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}.box:has(.pjb) .whi small{flex:0 1 auto;min-width:min-content;max-width:38%;font-size:11px;line-height:1.2;text-align:left}.whi small{flex:none;font-size:12px;color:var(--sub)}.whi small.no{color:var(--ng)}
+.whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 5px;font-size:16px;color:var(--sub);cursor:pointer;-webkit-user-select:none;user-select:none;text-align:center}.whi span{text-wrap:balance;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}.whi span.sm{font-size:.86em}.whi span.bk{word-break:normal}.whi small i{font-style:normal;white-space:nowrap}.box:has(.pjb) .whi{gap:6px}.whp>p.pjf{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}.box:has(.pjb) .whi small{flex:0 1 auto;min-width:min-content;max-width:38%;font-size:11px;line-height:1.2;text-align:left}.whi small{flex:none;font-size:12px;color:var(--sub)}.whi small.no{color:var(--ng)}.whl.al .whi{justify-content:flex-start;gap:12px;padding:0 6px 0 max(6px,calc((100% - var(--bw))/2))}.whl.al .whi>span{flex:0 1 var(--nw)}.whl.ms .whi{white-space:nowrap;font-weight:800;padding-left:0;padding-right:0}.whl.ms .whi>span{flex:none;overflow:visible}.whl.al .whi{text-align:left}.box:has(.pjb) .whi{justify-content:space-between;text-align:left;padding:0 10px}
 .whi.on{font-weight:800;color:var(--ink)}.whi.on span{color:var(--acc)}.whs:has(.whc+.whc) .whc.cur .whm{background:var(--soft)}.whs:has(.whc+.whc) .whc.cur .whh{color:var(--acc)}.whs.w3 .whi{font-size:14px;padding:0 3px}.whs.w4 .whi{font-size:12.5px;padding:0 2px}
 /* 「削除」は、どこでも赤い字(持ち主の希望 2026-12-25) */
 .pjb .btn.dl:not(.arm){color:var(--ng)}
@@ -558,10 +558,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=53"></script>
-<script src="floor.js?v=53"></script>
-<script src="amx.js?v=53"></script>
-<script src="mkx.js?v=53"></script>
+<script src="spx.js?v=54"></script>
+<script src="floor.js?v=54"></script>
+<script src="amx.js?v=54"></script>
+<script src="mkx.js?v=54"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1657,6 +1657,8 @@ $('serAdd').onclick=()=>{open(`<h2>シリーズ追加</h2><label class="fld"><sm
    列を横に並べ、まん中の帯に来たものが選ばれる。左の列を変えると右の列の中身を作り直し(今の値が無ければ先頭)、次の列に色(.cur)を付ける。
    「決定」・まん中の項目をもう一度タップ・Enter で確定。1行 42px(WIH)・7行分の高さ。CSS の吸い付きは使わず、止まりきったらいちばん近い項目に合わせる。
    list(i,V) = [[値,表示,小さい補足(列が1つのときだけ出す)],…]。opt: sub(見出しの下の HTML)、foot(ホイールの下・「決定」の上の HTML)、tail(「決定」の下の HTML)、flex(列の幅の上限。文字の長さに合わせる)、show(列ごとに false なら出さずに値だけ合わせる)、prev(V=>HTML。ホイールの上に決定前の予定を出す) */
+/* 列が1つのとき: 名前の頭と補足の頭を、どの行も同じ縦の線にそろえ、かたまりごと真ん中に置く(計算アプリの whAl と同じ考え) */
+const whAl=l=>{let n=0,s=0;l.classList.add('al','ms');for(const x of l.children){const q=x.firstElementChild,m=q.nextElementSibling;n=Math.max(n,q.offsetWidth+1);if(m)s=Math.max(s,m.offsetWidth+1)}l.classList.remove('ms');l.style.setProperty('--nw',n+'px');l.style.setProperty('--bw',n+(s?12+s:0)+'px')};
 const WIH=42,rmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ホイールの項目名: 言葉の切れ目(<wbr>)でだけ改行する(「ワンタ／ッチ」「取／付」のような改行を防ぐ)。Intl.Segmenter が無い端末はそのまま。
    言葉の切れ目だけでは2行に収まらない項目は、文字を少し小さく(.sm)し、それでも収まらなければふつうの改行(.bk)にする */
@@ -1669,7 +1671,7 @@ function wheel(title,names,vals,list,done,opt={}){const V=[...vals],n=names.leng
    on=(x,f)=>{x.classList.toggle('on',f);x.setAttribute('aria-selected',f)},
    look=l=>{const c=Math.round(l.scrollTop/WIH),a=l.children;if(l._c===c&&a[c]?.classList.contains('on'))return;if(l._c!=null&&a[l._c])on(a[l._c],false);else [...a].forEach(x=>on(x,false));if(a[c])on(a[c],true);l._c=c},
    prev=()=>{if(opt.prev){$('whP').innerHTML=opt.prev(V);phxFill()}},
-   fill=i=>{const l=L[i];if(!l)return;const it=l._it=list(i,V);l.innerHTML=it.map(x=>`<div class="whi" role="option" aria-selected="false"><span>${wbr(x[1])}${x[4]?`<small class="wc">${esc(x[4])}</small>`:''}</span>${x[2]&&vis.length===1?`<small${x[3]?' class="no"':''}>${String(x[2]).split('・').map(a=>`<i>${esc(a)}</i>`).join('・')}</small>`:''}</div>`).join('');l._c=null;if(!opt.flex){const len=Math.max(0,...it.map(x=>[...String(x[1])].reduce((a,c)=>a+(/[ -~]/.test(c)?.6:1),0)));l.parentNode.parentNode.style.flexGrow=Math.max(names[i]==='メーカー'?5.2:2.6,Math.min(9,len)).toFixed(1)}requestAnimationFrame(()=>box.querySelectorAll('.whl span').forEach(s=>{s.classList.remove('sm','bk');const c=()=>s.scrollHeight>s.clientHeight+4;if(c()){s.classList.add('sm');if(c())s.classList.add('bk')}}));if(opt.flex)l.parentNode.parentNode.style.flexGrow=it.length===1&&it[0][1]==='－'?3:(m=>Math.max(2.6,Math.min(m>12?7:opt.flex[i],m)))(Math.max(...it.map(x=>Math.max(String(x[1]).length,String(x[4]||'').length*.9)))).toFixed(1);l.scrollTop=Math.max(0,it.findIndex(x=>x[0]===V[i]))*WIH;look(l)},
+   fill=i=>{const l=L[i];if(!l)return;const it=l._it=list(i,V);l.innerHTML=it.map(x=>`<div class="whi" role="option" aria-selected="false"><span>${wbr(x[1])}${x[4]?`<small class="wc">${esc(x[4])}</small>`:''}</span>${x[2]&&vis.length===1?`<small${x[3]?' class="no"':''}>${String(x[2]).split('・').map(a=>`<i>${esc(a)}</i>`).join('・')}</small>`:''}</div>`).join('');l._c=null;if(vis.length===1&&!box.querySelector('.pjb'))whAl(l);if(!opt.flex){const len=Math.max(0,...it.map(x=>[...String(x[1])].reduce((a,c)=>a+(/[ -~]/.test(c)?.6:1),0)));l.parentNode.parentNode.style.flexGrow=Math.max(names[i]==='メーカー'?5.2:2.6,Math.min(9,len)).toFixed(1)}requestAnimationFrame(()=>box.querySelectorAll('.whl span').forEach(s=>{s.classList.remove('sm','bk');const c=()=>s.scrollHeight>s.clientHeight+4;if(c()){s.classList.add('sm');if(c())s.classList.add('bk')}}));if(opt.flex)l.parentNode.parentNode.style.flexGrow=it.length===1&&it[0][1]==='－'?3:(m=>Math.max(2.6,Math.min(m>12?7:opt.flex[i],m)))(Math.max(...it.map(x=>Math.max(String(x[1]).length,String(x[4]||'').length*.9)))).toFixed(1);l.scrollTop=Math.max(0,it.findIndex(x=>x[0]===V[i]))*WIH;look(l)},
    at=l=>Math.max(0,Math.min(l._it.length-1,Math.round(l.scrollTop/WIH))),
    /* 左の列が変わったら、右の列を作り直す */
    put=(i,v)=>{if(v===V[i])return false;V[i]=v;fix(i+1);for(let k=i+1;k<n;k++)fill(k);return true},
