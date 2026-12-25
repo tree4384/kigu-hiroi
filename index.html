@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-45";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=45" data-col="kigu"></script>
+<script>window.APP_V="kigu-46";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=46" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -327,7 +327,7 @@ header :focus-visible{outline-color:#fff}
 #tray .tray{margin:8px -14px 0;padding:8px 14px 11px;border:0;border-top:2px solid var(--acc);border-radius:0;background:var(--card);box-shadow:0 -6px 16px rgba(10,20,28,.12)}
 .tr1{display:flex;gap:8px;align-items:center;margin-bottom:8px}.tr1 .seg{flex:1;margin:0;min-width:0}.tr1 .seg button{min-height:44px}.tr1 .ttl{flex:1;font-size:15px}.tr1 .tx{flex:none;min-width:58px;min-height:44px;font-size:14px;font-weight:700;color:var(--sub)}
 #tray .gbx{min-height:52px;padding:3px 2px;line-height:1.4}#tray .gbx .ph{font-size:13px}#tray .gbx .ok{color:var(--acc);font-size:12.5px;font-weight:700;line-height:1.35}#tray .gb:not(.many) .gad{flex:none;width:44px}
-#tray .row{display:grid;grid-template-columns:minmax(0,auto) minmax(56px,84px) minmax(0,1fr);gap:8px;margin:0}#tray .row .btn{min-height:48px;padding:0 10px;white-space:normal;word-break:keep-all;line-height:1.2}#tray .bq{height:48px;min-width:0}#tray .btn.dl:not(:disabled){color:var(--ng)}#tray .gad:disabled{opacity:.45}
+#tray .row{display:grid;grid-template-columns:minmax(0,auto) minmax(56px,84px) minmax(0,1fr);gap:8px;margin:0}#tray .row .btn{min-height:48px;padding:0 10px;white-space:normal;word-break:keep-all;line-height:1.2}#tray .bq{height:48px;min-width:0}#tray .btn.dl:not(:disabled){color:var(--ng)}#tray .gad:disabled{opacity:.45}#tray .bq.ask{border-color:var(--acc)}#tray .bq.ask .ph{color:var(--acc);font-weight:700}
 #tray .rop{margin:0 0 8px}#tray .rop p{margin:0}#tray .tmsg{margin:0 0 8px}
 body:not(.kpo) .toast{bottom:calc(76px + var(--dk,0px) + env(safe-area-inset-bottom))}
 @media (max-width:359px){#tray .tr1{gap:4px}#tray .tr1 .seg button{font-size:13px;padding:0 1px;white-space:nowrap}#tray .tr1 .tx{min-width:44px}#tray .row{gap:6px;grid-template-columns:minmax(0,auto) 60px minmax(0,1fr)}#tray .row .btn{padding:0 6px;font-size:14px}}
@@ -511,10 +511,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=45"></script>
-<script src="floor.js?v=45"></script>
-<script src="amx.js?v=45"></script>
-<script src="mkx.js?v=45"></script>
+<script src="spx.js?v=46"></script>
+<script src="floor.js?v=46"></script>
+<script src="amx.js?v=46"></script>
+<script src="mkx.js?v=46"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1199,7 +1199,7 @@ function trayH(){const B=multi,TR=trayR(),syms=B.g.flat(),q=KP.on&&KP.b?KP.v:B.q
   tabs=$('catSeg').innerHTML,seg=tabs&&!$('catSeg').dataset.no?`<div class="seg">${tabs}</div>`:`<b class="ttl">組合せ</b>`,
   emp=B.done?`<span class="ok">${B.done}<br>追加しました</span>`:'<span class="ph">器具をタップした順に入ります</span>',
   pso=syms.length&&!x&&psOpts(TR).length>1;
-  return `<div class="tray"><div class="tr1">${seg}<button class="tx" data-t="no" aria-label="組合せ作成を終了">終了</button></div>${B.msg?`<p class="tmsg">${esc(B.msg)}</p>`:''}${pso||gp&&syms.length?`<div class="rop">${pso?`<button class="rob tps" data-t="tps" aria-label="プレートの形の変更(現在: ${esc(psLab(TR))})"><small>プレートの形</small><span>${esc(psLab(TR))}</span></button>`:''}${gp?amTray(TR):`<span class="fcs">${plt(syms,S.sel.k,grpOf(TR),psCap(TR))}</span>`}</div>`:''}<div class="gb${B.g.length>3?' many':''}">${B.g.map((a,i)=>`<button class="gbx${i===B.cur?' cur':''}" data-gs="${i}" aria-label="第${i+1}連${a.length?' '+esc(lab(a)):' 空'}">${a.length?a.map(y=>isSp(y)&&spY(S.sel.k,y)==='特殊'?wb(y.slice(1)):nm(y)).join('<br>'):syms.length||B.g.length>1?'<span class="ph">空</span>':emp}</button>`).join('')}${B.g.length<mx?`<button class="gbx gad" data-t="gadd" aria-label="連を追加" ${B.g.every(a=>a.length)?'':'disabled'}>＋<br>連</button>`:''}</div><div class="row">${last?'<button class="btn" data-t="again">前の組合せ</button>':`<button class="btn dl" data-t="gdel" ${B.g.length>1||B.g[0].length?'':'disabled'}>連を削除</button>`}<button class="tq bq${q?' has':''}" data-t="bq" aria-label="数量 ${esc(q||'未入力')}">${q?esc(q):'<span class="ph">数量</span>'}</button><button class="btn pri" data-t="ok" ${syms.length&&+q>0?'':'disabled'}>拾い出しに追加</button></div></div>`}
+  return `<div class="tray"><div class="tr1">${seg}<button class="tx" data-t="no" aria-label="組合せ作成を終了">終了</button></div>${B.msg?`<p class="tmsg">${esc(B.msg)}</p>`:''}${pso||gp&&syms.length?`<div class="rop">${pso?`<button class="rob tps" data-t="tps" aria-label="プレートの形の変更(現在: ${esc(psLab(TR))})"><small>プレートの形</small><span>${esc(psLab(TR))}</span></button>`:''}${gp?amTray(TR):`<span class="fcs">${plt(syms,S.sel.k,grpOf(TR),psCap(TR))}</span>`}</div>`:''}<div class="gb${B.g.length>3?' many':''}">${B.g.map((a,i)=>`<button class="gbx${i===B.cur?' cur':''}" data-gs="${i}" aria-label="第${i+1}連${a.length?' '+esc(lab(a)):' 空'}">${a.length?a.map(y=>isSp(y)&&spY(S.sel.k,y)==='特殊'?wb(y.slice(1)):nm(y)).join('<br>'):syms.length||B.g.length>1?'<span class="ph">空</span>':emp}</button>`).join('')}${B.g.length<mx?`<button class="gbx gad" data-t="gadd" aria-label="連を追加" ${B.g.every(a=>a.length)?'':'disabled'}>＋<br>連</button>`:''}</div><div class="row">${last?'<button class="btn" data-t="again">前の組合せ</button>':`<button class="btn dl" data-t="gdel" ${B.g.length>1||B.g[0].length?'':'disabled'}>連を削除</button>`}<button class="tq bq${q?' has':syms.length?' ask':''}" data-t="bq" aria-label="数量 ${esc(q||'未入力')}">${q?esc(q):'<span class="ph">数量</span>'}</button><button class="btn pri" data-t="ok" ${syms.length?'':'disabled'}>拾い出しに追加</button></div></div>`}
 function bAdd(y){const B=multi,s=ser(S.sel.k),z=v=>isSp(v)?spZ(S.sel.k,v)||9:s.z1?.includes(v)?1:SYM[v][2],kd=v=>SYM[v][1]==='x'?SPI[S.sel.k]?.[v]?.oc||spE(S.sel.k,v)?'c':'s':SYM[v][1],occ=a=>a.reduce((t,v)=>t+z(v),0),mix=s.f==='std'||s.f==='x',muT=s.mu?.[S.sel.t],
   mixed=a=>a.some(v=>kd(v)!==kd(a[0])),put=i=>B.g.map((a,j)=>j===i?[...a,y]:a),
   /* 同じ枠にスイッチとコンセントを付ける品番があるのは、スイッチ1＋コンセント1〜2(1連)と、スイッチ｜スイッチ＋コンセント1(2連)だけ */
@@ -1303,6 +1303,8 @@ const prqQ=it=>{try{let q=JSON.parse(localStorage.getItem('yb-q')||'[]');if(!Arr
 const KP={on:false,y:null,q:null,v:'',fresh:true,t:''};
 function kpShow(){$('kpT').innerHTML=KP.h||esc(KP.t);$('kpV').textContent=KP.v||'–';$('kp').hidden=!KP.on;{const o=$('kp').querySelector('[data-kn=ok]'),t=KP.b&&+KP.v>0&&multi?.g.some(a=>a.length)?'拾い出しに追加':'決定';if(o.textContent!==t)o.textContent=t}document.body.classList.toggle('kpo',KP.on);$('nav').style.visibility=KP.on?'hidden':''}
 function kpOpen(o){Object.assign(KP,{on:true,y:o.y||null,q:o.q||null,b:o.b||0,v:o.v||'',fresh:true,t:o.t,h:o.h});editY=o.y||null;render();kpShow();requestAnimationFrame(()=>{const el=o.y?$('tiles').querySelector('.ed'):document.querySelector(`[data-q="${o.q}"]`);if(!el)return;const r=el.getBoundingClientRect(),lim=innerHeight-$('kp').offsetHeight-12;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:'smooth'});else if(r.top<8)scrollBy({top:r.top-80,behavior:'smooth'})})}
+/* 組合せの数量の画面。押した所をもう一度(二重タップ)押したのが、下に出た数字のボタンに当たらないように、場所と時刻を覚える */
+function bqOpen(e){const G=multi.g.filter(a=>a.length);KP.ox=e.clientX;KP.oy=e.clientY;KP.ot=e.detail?performance.now():0;kpOpen({b:1,v:multi.q,t:'数量　'+(G.length?labT(G.flat(),G.map(a=>a.length)):'この組合せ')})}
 function kpClose(){KP.on=false;KP.ct=performance.now();KP.y=KP.q=null;KP.b=0;editY=null;kpShow();render();if(cHold)setTimeout(cLater)}
 function kpDone(){if(!KP.on)return;const n=KP.v?Math.min(9999,+KP.v):0,y=KP.y,q=KP.q;KP.on=false;
   if(y){if(n>0)pend[y]=n;else delete pend[y]}
@@ -1350,7 +1352,7 @@ function twice(b,f){if(b.classList.contains('arm'))return f();b.classList.add('a
 $('pcopy').onclick=()=>{const p=P(),q={id:uid(),name:(b=>{let n=b,i=2;while(S.places.some(q=>plName(q)===n))n=b.slice(0,-1)+i+++')';return n})(plName(p).replace(/\((?:コピー|複製)\d*\)$/,'')+'(コピー)'),ord:Date.now(),rows:p.rows.map(r=>({...r,id:uid()}))};S.places.push(q);cur=q.id;savePl(q);render()};
 $('pdel').onclick=e=>twice(e.target,()=>{const p=P(),i=S.places.indexOf(p);S.places.splice(i,1);cur=S.places[Math.max(0,i-1)]?.id||null;savePl(p);render()});
 $('serDel').onclick=e=>twice(e.target,()=>{const k=catK,used=(PJ?pjAll():[{job:S.job,places:S.places}]).filter(j=>j.places.some(p=>p.rows?.some(r=>r.k===k)));if(used.length){$('catNote').textContent='このシリーズは'+(PJ?'工事「'+pjNm(used[0].job)+'」'+(used.length>1?'ほか'+(used.length-1)+'件':'')+'の':'')+'拾い出しで使用中のため削除できません。';draw.cat&&($('serDel').className='mini ng',$('serDel').textContent='削除');return}delete S.cat[k];if(S.sel.k===k)S.sel={k:'pf',t:'モダン',c:'ホワイト'},saveMeta();catK='pf';saveCat(k);render()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;const d=b.dataset,inCat=b.parentNode?.id==='catSeg'||!!b.closest('#tray .seg');/* 器具を押した直後に箱が伸びて、同じ場所の2回目が箱のボタンに当たるのを防ぐ */if(e.detail&&b.closest('#tray')&&performance.now()-tpT<900&&Math.hypot(e.clientX-tpX,e.clientY-tpY)<30)return;if(d.kn){kpKey(d.kn);return}if(KP.on&&!(d.y&&!multi))kpDone();if(conv&&b.isConnected&&!d.cv&&!d.col&&!('mt' in d)&&!b.closest('#dlg'))conv=null;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;const d=b.dataset,inCat=b.parentNode?.id==='catSeg'||!!b.closest('#tray .seg');/* 器具を押した直後に箱が伸びて、同じ場所の2回目が箱のボタンに当たるのを防ぐ */if(e.detail&&b.closest('#tray')&&performance.now()-tpT<900&&Math.hypot(e.clientX-tpX,e.clientY-tpY)<30)return;if(d.kn){if(e.detail&&KP.ot&&performance.now()-KP.ot<450&&Math.hypot(e.clientX-KP.ox,e.clientY-KP.oy)<30)return;kpKey(d.kn);return}if(KP.on&&!(d.y&&!multi))kpDone();if(conv&&b.isConnected&&!d.cv&&!d.col&&!('mt' in d)&&!b.closest('#dlg'))conv=null;
   if('xo' in d){XO.has(d.xo)?XO.delete(d.xo):XO.add(d.xo);xfApply();return}
   if('xk' in d||'xa' in d){'xk' in d?XF.k=d.xk:XF.a=d.xa;xfApply();return}
   if('pt' in d){ptk=d.pt;render();return}
@@ -1366,14 +1368,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else if(d.pv)phView(d.pv)
   else if(d.pq){close();tileQty(d.pq)}
   else if(d.t==='no'){cmbKeep(multi);const y0=$('tiles').getBoundingClientRect().top;multi=null;render();if(y0<0)scrollBy(0,$('tiles').getBoundingClientRect().top-y0)}
-  else if(d.t==='ok'){const B=multi,G=B.g.filter(a=>a.length),syms=G.flat(),g=G.map(a=>a.length),n=+B.q;if(!(n>0)||!syms.length)return;const z=syms.find(y=>naOf(partsR({...S.sel,s:[y]})));if(z){B.msg=lab([z])+'は、選択中の色には該当品がありません。連を削除するか、色を変更してください';render();return}const ps=psCap(trayR())||ser(S.sel.k).gp?B.ps||'':'';cmbKeep(B);multi={g:[[]],cur:0,q:'',msg:'',done:labH(syms,syms.length===1?null:g)+' ×'+n};addRow(syms,n,syms.length===1?null:g,0,ps)}
+  else if(d.t==='ok'){const B=multi,G=B.g.filter(a=>a.length),syms=G.flat(),g=G.map(a=>a.length),n=+B.q;if(!syms.length)return;/* 数量がまだのときは、数量の画面を出す(そこの「拾い出しに追加」で入る) */if(!(n>0)){bqOpen(e);return}const z=syms.find(y=>naOf(partsR({...S.sel,s:[y]})));if(z){B.msg=lab([z])+'は、選択中の色には該当品がありません。連を削除するか、色を変更してください';render();return}const ps=psCap(trayR())||ser(S.sel.k).gp?B.ps||'':'';cmbKeep(B);multi={g:[[]],cur:0,q:'',msg:'',done:labH(syms,syms.length===1?null:g)+' ×'+n};addRow(syms,n,syms.length===1?null:g,0,ps)}
   else if(d.t==='again'){if(!multi||cmbL?.k!==cmbK()||performance.now()-(multi.td||-1e4)<600)return;multi.ta=performance.now();multi.g=cmbL.g.map(a=>[...a]);multi.ps=cmbL.ps;multi.cur=multi.g.length-1;multi.done='';multi.msg='';render()}
   else if(d.t==='tps'){const r=trayR(),L=psOpts(r),f=v=>L.find(o=>psKey(r,o)===v)||L[0],tx=v=>{const x={...r,n:+multi?.q>0?+multi.q:1};psSet(x,f(v));return x};
     wheel('プレートの形',['プレートの形'],[psKey(r,L[0])],()=>L.map(o=>[psKey(r,o),o.lab,o.code||'品番なし',!o.code]),V=>{const B=multi,G=B?.g.filter(a=>a.length),o=G&&f(V[0]);if(!o)return;const ys=G.flat();let i=0;B.g=(o.g||[ys.length]).map(n=>ys.slice(i,i+=n));B.ps=o.ps;B.cur=Math.min(B.cur,B.g.length-1);B.msg='';render()},
      {sub:`<p class="sub" style="margin:-4px 2px 8px">${labH(r.s,r.g)}　${serH(r)}<br>決定すると、組合せの連の分け方とプレートが変わります。</p>`,prev:V=>rowPrev(tx(V[0]),1)})}
   else if(d.t==='gdel'){const B=multi;/* 「前の組合せ」と同じ場所なので、続けて押したときに逆の操作をしない */if(performance.now()-(B.ta||-1e4)<600)return;B.td=performance.now();B.ps='';if(B.g.length>1){B.g.splice(B.cur,1);B.cur=Math.min(B.cur,B.g.length-1)}else B.g[0]=[];B.msg='';render()}
   else if(d.t==='gadd'){const B=multi;B.ps='';if(B.g.length<(ser(S.sel.k).gp?3:ser(S.sel.k).mxn||6)&&B.g.every(a=>a.length)){B.g.push([]);B.cur=B.g.length-1;B.msg='';render()}}
-  else if(d.t==='bq'){const G=multi.g.filter(a=>a.length);kpOpen({b:1,v:multi.q,t:G.length?labT(G.flat(),G.map(a=>a.length)):'この組合せの数量'})}
+  else if(d.t==='bq')bqOpen(e)
   else if(d.t==='addp')addPend()
   else if(d.c){inCat?catSel=d.c:sumBy=d.c;render();if(inCat&&multi)trTop()}
   else if(d.rd)twice(b,()=>{const p=P(),i=p?p.rows.findIndex(r=>r.id===d.rd):-1;if(i<0)return;const [r]=p.rows.splice(i,1);gone(p,r,i);savePl(p);render()})
