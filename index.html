@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-47";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=47" data-col="kigu"></script>
+<script>window.APP_V="kigu-48";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=48" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -324,16 +324,28 @@ header :focus-visible{outline-color:#fff}
 :root{--sat:env(safe-area-inset-top,0px)}
 /* 組合せ作成: 箱は一覧の下のふち(下のタブのすぐ上)に張り付く。上へ戻らずに続けて作れる(持ち主の希望 2026-12-25) */
 #nav{z-index:5}#tray{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:4;scroll-margin:0}#tray:empty{display:none}#pick:has(#tray .tray){overflow-anchor:none}
-#tray .tray{margin:8px -14px 0;padding:8px 14px 11px;border:0;border-top:2px solid var(--acc);border-radius:0;background:var(--card);box-shadow:0 -6px 16px rgba(10,20,28,.12)}
+#tray .tray{margin:8px -14px 0;padding:7px 14px 9px;border:0;border-top:2px solid var(--acc);border-radius:0;background:var(--card);box-shadow:0 -6px 16px rgba(10,20,28,.12)}
 .tr1{display:flex;gap:8px;align-items:center;margin-bottom:8px}.tr1 .seg{flex:1;margin:0;min-width:0}.tr1 .seg button{min-height:44px}.tr1 .ttl{flex:1;font-size:15px}.tr1 .tx{flex:none;min-width:58px;min-height:44px;font-size:14px;font-weight:700;color:var(--sub)}
-#tray .gbx{min-height:52px;padding:3px 2px;line-height:1.4}#tray .gbx .ph{font-size:13px}#tray .gbx .ok{color:var(--acc);font-size:12.5px;font-weight:700;line-height:1.35}#tray .gb:not(.many) .gad{flex:none;width:44px}
-#tray .row{display:grid;grid-template-columns:minmax(0,auto) minmax(56px,84px) minmax(0,1fr);gap:8px;margin:0}#tray .row .btn{min-height:48px;padding:0 10px;white-space:normal;word-break:keep-all;line-height:1.2}#tray .bq{height:48px;min-width:0}#tray .btn.dl:not(:disabled){color:var(--ng)}#tray .gad:disabled{opacity:.45}#tray .bq small{font-size:.8em;margin-right:1px}
-#tray .rop{margin:0 0 8px}#tray .rop p{margin:0}#tray .tmsg{margin:0 0 8px}
+#tray .gbx{min-height:52px;padding:3px 2px;line-height:1.4}#tray .gbx .ph{font-size:13px}#tray .gbx .ok{color:var(--acc);font-size:12.5px;font-weight:700;line-height:1.35}
+#tray .row{display:grid;grid-template-columns:minmax(0,auto) minmax(56px,84px) minmax(0,1fr);gap:8px;margin:0}#tray .row .btn{min-height:48px;padding:0 10px;white-space:normal;word-break:keep-all;line-height:1.2}#tray .bq{height:48px;min-width:0}#tray .btn.dl:not(:disabled){color:var(--ng)}#tray .bq small{font-size:.8em;margin-right:1px}
+.cb{--ph:88px;display:flex;gap:6px 12px;align-items:center;margin:0 0 8px;min-height:92px}.cbp{position:relative;flex:none;color:var(--ink)}#tray .cbh{margin:0;font-size:11px;line-height:14px;color:var(--sub)}#tray .cbh{display:flex;flex-wrap:wrap;gap:0 1em}#tray .arr{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.arr .dgo{opacity:.35}.cbp .gbx.dgo{opacity:1;background:color-mix(in srgb,var(--card) 62%,transparent)}
+.dgh{position:fixed;z-index:90;pointer-events:none;background:var(--card);color:var(--ink);border-radius:8px;box-shadow:0 0 0 1.5px var(--acc),0 6px 18px rgba(0,0,0,.28);overflow:hidden;font-weight:700;text-align:center;display:grid;place-items:center;transition:scale .14s,opacity .14s;opacity:.96}.dgh.up{scale:1.12}.dgn{cursor:grabbing}@media (prefers-reduced-motion:reduce){.dgh{transition:none}}
+.gl{display:flex;align-items:center;justify-content:center;gap:5px}.gl+.gl{margin-top:4px}.dgh .gl{font-size:17px}
+.cbn{display:block;margin-top:4px;font-size:12px;line-height:1.35;font-weight:600;color:var(--ng)}.cbp svg.pl{display:block;width:calc(var(--ph)*var(--a));max-width:100%;height:auto;background:var(--card);border-radius:7px}
+.cbp .gbx{position:absolute;top:0;bottom:0;min-height:0!important;padding:0;border:0;background:none;border-radius:6px}.cbp .gbx.cur{border:0;background:color-mix(in srgb,var(--acc) 15%,transparent);box-shadow:inset 0 -4px 0 var(--acc)}
+.cb.many{--ph:60px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:4px 12px}.cb.many .cbp{grid-area:1/1;justify-self:start;align-self:end;max-width:100%}.cb.many .cbs,.cb.many .ok{grid-area:1/2/span 2}.cb.many .cbx{grid-area:2/1}.cb.many:not(:has(.cbx)) .cbp{grid-row:span 2;align-self:center}.cbx{flex:1 1 92px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}.cbx p{margin:0}.cb .ph{flex:1;color:var(--sub);font-size:13px;font-weight:500}.cb .ok{flex:1;color:var(--acc);font-size:14px;font-weight:700;line-height:1.45}.cbn{margin:0}.cb .gb{flex:0 1 auto;display:flex;margin:0;gap:4px}#tray .cb .gb .gbx{min-width:46px;flex:none}.cb.many .gb{grid-area:1/1;min-width:0;align-self:end}#tray .cb.many .gb .gbx{min-width:0;flex:1 1 0;max-width:52px;padding:3px 0}
+.cbs{flex:none;max-width:100%;font-size:17px;line-height:1.35}
+/* 複合のシンボルの四角い枠 */
+.sbx{display:inline-grid;margin:0 1px;vertical-align:middle;line-height:1}.sbx i{font-style:normal}.sl{align-self:end;display:flex;flex-direction:column;align-items:center;padding-bottom:1px;min-width:0}.sl b{font-weight:700;line-height:1.04;white-space:nowrap}.sc{box-sizing:border-box;display:grid;place-items:end center;padding-bottom:1px}.sc.x{border-left:1px solid color-mix(in srgb,currentColor 40%,transparent)}.sc.y{border-top:1px solid color-mix(in srgb,currentColor 40%,transparent)}.sc.bl{padding:3px 4px;place-items:stretch}.sc.bl::after{content:' ';border:1.2px solid currentColor}.sc.em{background:color-mix(in srgb,currentColor 22%,transparent)}.cgl{display:block;width:var(--g,1.12em);height:var(--g,1.12em)}.sf{box-sizing:border-box;border:1.5px solid currentColor;margin:-1px;pointer-events:none}.cb .cbs{align-self:flex-end;display:flex;order:3;margin-left:auto}.cb .cbp{align-self:flex-end}#tray .cbx .tmsg{margin:0;font-size:12px;line-height:1.35}.cbx .rob{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;min-height:40px;padding:4px 10px;text-align:left}.cbx .rob small{grid-column:1;line-height:1.2}.cbx .rob span{grid-column:1;min-width:0;line-height:1.25;white-space:normal;word-break:keep-all;font-size:13px}#tray .tmsg{margin:0 0 8px}
 body:not(.kpo) .toast{bottom:calc(76px + var(--dk,0px) + env(safe-area-inset-bottom))}
+.sbw{display:flex;gap:4px 10px;align-items:center;margin:0 2px 8px!important}.sbw>span:first-child{flex:none;max-width:62%}.sbw>span+span{min-width:0}.li .top>div:has(>h3>.sbx){display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.li .top>div:has(>h3>.sbx)>h3{flex:none}.li .top:has(>div>h3>.sbx){flex-wrap:wrap}.li .top>div:not(.fcs):not(.step):has(>h3>.sbx){min-width:min-content;flex:1 1 0}.li .top:has(>div>h3>.sbx)>.step{margin-left:auto}.li .top>div:has(>h3>.sbx)>.sub{flex:1 1 74px;font-size:12px;line-height:1.35}
 @media (max-width:359px){#tray .tr1{gap:4px}#tray .tr1 .seg button{font-size:13px;padding:0 1px;white-space:nowrap}#tray .tr1 .tx{min-width:44px}#tray .row{gap:6px;grid-template-columns:minmax(0,auto) 60px minmax(0,1fr)}#tray .row .btn{padding:0 6px;font-size:14px}}
 @media (max-width:859px){#tray .tray{margin-inline:-16px;padding-inline:16px}}
 @media (min-width:860px){#tray{bottom:calc(56px + env(safe-area-inset-bottom))}}
-@media (max-height:480px) and (min-width:480px){#tray .tray{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding-block:6px 7px}#tray .tr1,#tray .gb,#tray .rop,#tray .tmsg{margin:0}#tray .tmsg{flex:1 0 100%;order:-1}#tray .tr1{flex:1 1 280px}#tray .gb{flex:1 1 240px;order:1}#tray .rop{flex:1 1 190px;order:2}#tray .row{flex:2 1 300px;order:3}#tray .tr1 .seg button{white-space:nowrap;padding:0 2px;font-size:14px;min-height:38px}}@media (max-height:480px) and (min-width:480px) and (max-width:620px){#tray .tr1 .seg button{font-size:13px}}
+@media (max-height:620px),(max-width:374px){.cb{--ph:72px;gap:6px 10px}.cb.many{--ph:60px}}
+/* 横向き: 左=種類の切り替えと下のボタン、右=絵とシンボル(2段ぶん)。作っている間もボタンの場所は動かない */
+@media (max-height:480px) and (min-width:480px){#tray .tray{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto;gap:6px 14px;align-items:center;padding-block:6px 7px}#tray .tmsg{grid-column:1/-1;margin:0}#tray .tr1{margin:0;grid-column:1}#tray .cb{--ph:76px;grid-column:2;grid-row:span 2;margin:0;min-height:88px;gap:4px 10px}#tray .cb.many{--ph:60px}#tray .row{grid-column:1}#tray .tr1 .seg button{white-space:nowrap;padding:0 2px;font-size:13.5px;min-height:40px}#tray .row .btn{min-height:42px}#tray .bq{height:42px}}
+@media (max-height:480px) and (min-width:480px) and (max-width:640px){#tray .tr1{gap:2px}#tray .tr1 .tx{min-width:42px;font-size:13px}#tray .tr1 .seg button{font-size:12.5px;padding:0}#tray .row{grid-template-columns:auto 52px minmax(0,1fr);gap:6px}#tray .row .btn{padding:0 6px;font-size:14px}}
 /* 集計表に追加・数字パッド・下のタブ */
 #addbar{bottom:calc(63px + env(safe-area-inset-bottom));margin:8px -14px 0;padding:8px 14px;background:var(--card);border-top:1px solid var(--line)}
 /* 数量がまだ無いうちは一覧の下にふつうに置く(一覧を広く見せる)。数量を入れると下に張り付く */
@@ -511,10 +523,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=47"></script>
-<script src="floor.js?v=47"></script>
-<script src="amx.js?v=47"></script>
-<script src="mkx.js?v=47"></script>
+<script src="spx.js?v=48"></script>
+<script src="floor.js?v=48"></script>
+<script src="amx.js?v=48"></script>
+<script src="mkx.js?v=48"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -537,6 +549,13 @@ const stdOf=k=>STD.filter(y=>!SYM[y][3]||(isX(k)?!!RX[ser(k).rx||ser(k).m]?.[y]:
 /* 特殊スイッチ(リモコン・調光・センサ・タイマなど): spx.js の self.SPXD={シリーズ:[{i:記号のキー,g:種類,n:名前,y:図面の記号,c:{色:品番},m:1なら1連いっぱい,md,nd,rt,lm,pg}]} */
 const FLD=self.FLX||{al:{},nt:{},ph:[],fig:[]},SPX=self.SPXD||{},SPI={},SPG=[['r','リモコン'],['d','調光'],['s','センサ'],['t','タイマ・遅延'],['o','その他'],['pn','表示付スイッチ'],['pc','コンセント・端子・足元灯'],['pp','簡易耐火プレート(単品)'],['w','シリーズなし(防水形スイッチ・プレート一体)']];
 for(const k in SPX)for(const it of SPX[k]){SYM[it.i]=SYM[it.i]||[it.n,'x',3];(SPI[k]=SPI[k]||{})[it.i]=it}
+const BLK='◇ブランク',EMP='◇スペース';
+/* スイッチの連の空きをふさぐ専用のブランクチップ(連の中の数 2=ダブル用・3=トリプル用) */
+const SWB={pc:(t,c,n)=>({'ホワイト':['WT30201W','WT3020WK'],'ベージュ':['WT30201F','WT3020FK']})[c]?.[n-2],
+ pa:(t,c,n)=>{const x={'ホワイト':'W','グレー':'H','ベージュ':'F','ブラック':'B'}[c];return x&&(n===2?'WTA30201':'WTA3020')+x},
+ /* 神保のアダプタチップは3個用(トリプル)の上か下の1個分だけ。サスト・黒サストには使えない */
+ jj:(t,c,n)=>n!==3||/サスト/.test(t)?'':'WJA-0T'+({'メタリックグレー':'-MGY','ダークブラウン':'-DBM','メタリックブラック':'-MBK','シルバー':'-SV'}[t.replace('(角)','')]??{PW:'',BK:'-BK',GY:'-GY'}[c]),
+ ja:(t,c,n)=>n===3?'AWA-0T-'+c:''};
 const isSp=y=>y?.[0]==='◇'&&!!(SYM[y]=SYM[y]||['特殊スイッチ','x',3]),spY=(k,y)=>SPI[k]?.[y]?.y||Object.values(SPI).find(o=>o[y])?.[y].y||'特殊';
 /* 簡易耐火のスイッチプレート(spz)は付属の耐火ブランクチップがスイッチの個数で違う。1連を占有する特殊の器具・2個分の大きさのスイッチに使う品番は資料に無いので空にする */
 const spzQ=(r,x)=>{if(!ser(r.k).spz?.[r.t]||!/:sz/.test(x.slot)||!r.s.some(y=>{const i=SPI[r.k]?.[y];return i&&(i.m&&!i.op||i.z1)}))return x;const slot=x.slot.replace(':sz',':sq'),[cd,st]=code(r.k,slot,'');return{...x,slot,code:cd,st,nc:0,name:'スイッチプレート '+r.t+(cd?'':'(品番要確認)')}};
@@ -564,8 +583,8 @@ function xfApply(){const T=$('tiles');if(!T.querySelector('.xf'))return;let all=
   T.querySelectorAll('[data-xk]').forEach(b=>b.setAttribute('aria-pressed',XF.k===b.dataset.xk));T.querySelectorAll('[data-xa]').forEach(b=>b.setAttribute('aria-pressed',XF.a===b.dataset.xa));const e=T.querySelector('.xfe');if(e)e.hidden=!!all;phxFill()}
 /* 前の床用シリーズ(t5・t0)を選んだままの端末は、テラダ フロアコンセント(ft)に読みかえる */
 function flFix(){if(SER[S.sel.k]?.hide&&SER.ft)S.sel={k:'ft',t:'標準',c:'標準',m:''}}
-function spList(cnt){const sel=S.sel;if(XF.s!==sel.k){XF.s=sel.k;XF.q=XF.k=XF.a='';XO.clear()}const L=SPX[sel.k]||[],flo=ser(sel.k).f==='floor',big=L.length>40,fk=L.some(x=>x.f)||(XF.k=XF.a='',0),seg=(k,o)=>`<div class="seg xfs">${o.map(([a,b])=>`<button data-${k}="${a}" aria-pressed="${XF[k[1]]===a}">${b}</button>`).join('')}</div>`;
-  return '<p class="tilh" style="margin:8px 2px 0">'+(multi?'タップで組合せに追加します'+(ser(sel.k).gp?'':'。1連占有の器具は単独の連になります'):'写真・名称をタップで拡大写真・品番・注意事項を表示。右欄に数量を入力し「拾い出しに追加」をタップしてください')+'</p>'+(big?`<div class="xf"><input id="xfq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="${flo?'品番・名称(例: '+(sel.k==='fp'?'DU1100':'TFB502')+')':fk?'品番・定格で検索(例: 3220、L6-20)':sel.k==='tw'?'品番・名称で検索(例: WDG5310、丸形)':sel.k==='ml'?'品番・名称で検索(例: ML1287、医用)':'品番・名称で検索'}" aria-label="${flo?'品番・名称で検索':'品番・定格で検索'}" value="${esc(XF.q)}">${flo?seg('xk',[['','すべて'],['e','電源'],['t','弱電'],['b','その他']]):fk?seg('xk',[['','すべて'],['l','引掛形'],['s','平刃形'],...(L.some(x=>x.f==='z')?[['z','抜止形']]:[])])+seg('xa',[['','すべて'],['15','15A'],['20','20A'],['30','30A'],['50','50A〜']]):''}</div><p class="tilh xfe" hidden>該当する品番はありません。絞り込み条件を変更してください</p>`:'')+(SPGK[sel.k]||SPG).map(([g,t])=>{const a=L.filter(x=>x.g===g);return a.length?`<div class="xgp"><h4 class="xg${flo&&big?' xgo':''}">${flo&&big?`<button data-xo="${g}" aria-expanded="false">`:''}<span>${t}</span><small>${a.length}種類</small>${flo&&big?'</button>':''}</h4>`+a.map(it=>{const y=it.i,cd=ovr(spxParts({...sel,s:[y]})[0]).code,ed=editY===y,n=cnt[y],f=phL(sel,y),th=f?(PHX[f.k]?`<img class="xt" data-px="${esc(f.k)}" alt="">`:`<img class="xt" src="ph/${encodeURIComponent(f.k)}.jpg" alt="" loading="lazy">`):`<span class="xt">${plt([y],sel.k)}</span>`;
+function spList(cnt){const sel=S.sel;if(XF.s!==sel.k){XF.s=sel.k;XF.q=XF.k=XF.a='';XO.clear()}const L=(SPX[sel.k]||[]).filter(x=>multi?x.g==='bk'||!SPI[sel.k]?.[BLK]?.c[sel.c]||x.c[sel.c]!==blCd(sel.k,sel.t,sel.c):x.g!=='bk'),flo=ser(sel.k).f==='floor',big=L.length>40,fk=L.some(x=>x.f)||(XF.k=XF.a='',0),seg=(k,o)=>`<div class="seg xfs">${o.map(([a,b])=>`<button data-${k}="${a}" aria-pressed="${XF[k[1]]===a}">${b}</button>`).join('')}</div>`;
+  return '<p class="tilh" style="margin:8px 2px 0">'+(multi?'タップで組合せに追加します'+(ser(sel.k).gp?'':'。1連占有の器具は単独の連になります'):'写真・名称をタップで拡大写真・品番・注意事項を表示。右欄に数量を入力し「拾い出しに追加」をタップしてください')+'</p>'+(big?`<div class="xf"><input id="xfq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="${flo?'品番・名称(例: '+(sel.k==='fp'?'DU1100':'TFB502')+')':fk?'品番・定格で検索(例: 3220、L6-20)':sel.k==='tw'?'品番・名称で検索(例: WDG5310、丸形)':sel.k==='ml'?'品番・名称で検索(例: ML1287、医用)':'品番・名称で検索'}" aria-label="${flo?'品番・名称で検索':'品番・定格で検索'}" value="${esc(XF.q)}">${flo?seg('xk',[['','すべて'],['e','電源'],['t','弱電'],['b','その他']]):fk?seg('xk',[['','すべて'],['l','引掛形'],['s','平刃形'],...(L.some(x=>x.f==='z')?[['z','抜止形']]:[])])+seg('xa',[['','すべて'],['15','15A'],['20','20A'],['30','30A'],['50','50A〜']]):''}</div><p class="tilh xfe" hidden>該当する品番はありません。絞り込み条件を変更してください</p>`:'')+[['bk','ブランク・スペース'],...(SPGK[sel.k]||SPG)].map(([g,t])=>{const a=L.filter(x=>x.g===g);return a.length?`<div class="xgp"><h4 class="xg${flo&&big?' xgo':''}">${flo&&big?`<button data-xo="${g}" aria-expanded="false">`:''}<span>${t}</span><small>${a.length}種類</small>${flo&&big?'</button>':''}</h4>`+a.map(it=>{const y=it.i,cd=y===EMP?'品番なし(プレートの穴だけ空けておく)':ovr((y===BLK?partsR:spxParts)({...sel,s:[y]})[0]).code,ed=editY===y,n=cnt[y],f=phL(sel,y),th=f?(PHX[f.k]?`<img class="xt" data-px="${esc(f.k)}" alt="">`:`<img class="xt" src="ph/${encodeURIComponent(f.k)}.jpg" alt="" loading="lazy">`):`<span class="xt">${plt([y],sel.k)}</span>`;
   const na=cd?'':String(CN[sel.c]||sel.c),cz=!multi||spZ(sel.k,y);
   return `<div class="xr${cd?'':' none na'}${ed?' ed':''}${multi?' m1':''}"${big?` data-xf="${it.f||''}|${it.a||''}|${esc(xfN([y,it.y,it.n,it.rt,it.io,t,it.sb,it.cl,...Object.keys(it.c||{}),...Object.values(it.c||{})].filter(Boolean).join(' ')))}"`:''}><button class="xn" ${multi?`data-y="${esc(y)}" aria-label="${esc(it.n)}を組合せに追加"${cd&&cz?'':' disabled'}`:`data-pv="${esc(y)}" aria-label="${esc(it.n)}の写真・品番・注意事項"`}>${th}<span class="xx"><b>${wb(it.y||t)}</b><span class="wd">${wb(it.n)}</span><small>${cd?esc(cd)+(cz?'':'　組合せ不可(単独で追加してください)')+(it.ed?'　'+it.ed+' 生産終了予定':'')+(f?.c?'　写真は'+esc(colName(f.c)):wb(phN(sel,y)))+(FLD.nt[y.slice(1)]?'　'+FLD.nt[y.slice(1)]:f&&flo&&PHF.has(f.k)?'　図(写真は未公開)':''):esc(na)+'には該当品なし'}</small></span></button>${multi?'':!cd?`<button class="tq" disabled aria-label="${esc(it.n)}は${esc(na)}には該当品なし">－</button>`:`<button class="tq${n?' has':''}" data-y="${esc(y)}" aria-label="${esc(it.n)}の数量 ${ed?esc(KP.v||'未入力'):n||0}">${ed?(KP.v?esc(KP.v):'<span class="ph">数量</span>'):n?n:'<span class="ph">数量</span>'}</button>`}</div>`}).join('')+'</div>':''}).join('')}
 /* NEMA規格(アメリカン電機。NEMA規格接続器一覧表 2025年7月22日現在): [名前, 黒の本体, 白の本体('' = 白なし)] */
@@ -831,7 +850,24 @@ function spParts(r,out){const o=r.o,s=ser(r.k),pi=out.findIndex(x=>x.slot[0]==='
     .map(y=>{if(!x.nf||y.slot!=='fc'||!/絶縁/.test(y.name))return y;const [c1,s1]=code(r.k,'fm','');return{...y,slot:'fm',code:c1,st:s1,nc:0,name:'金属取付枠'+(c1?'':'(品番要確認)')+'　※絶縁の '+(s.fco||'WTF3710K')+' は不可。カタログの例: WTA3700K・WN3700020・WNS3730'}});
   res.push(x);if(own&&fl&&v.fill){const F=v.fill[0].split('/'),fc=F[Math.max(0,s.cols.indexOf(r.c))]||F[0],[c2,s2]=code(r.k,'n:'+fc,fc);res.push({k:r.k,slot:'n:'+fc,name:'ブランクチップ(空きをふさぐ)',code:c2,st:s2,n:fl,o:3,nc:0})}
   res.g=out.g;return res}
-const partsB=r=>{if(ser(r.k).gp)return amParts(r);if(r.s.some(isSp)){const z=r.s.length===1&&spZ(r.k,r.s[0]);return r.s.length===1&&z!==1&&z!==2?spxParts(r):spCombo(r)}const x=r.m&&RXok(r.k),o=x?xParts(r.k,r.s,r.g,r.c):psNote(r,parts(r.k,r.o&&r.pl!=='none'&&ser(r.k).t0?.[r.t]||r.t,r.c,r.s,grpOf(r),psCap(r)));return r.o&&!x&&r.pl!=='none'?spParts(r,o):o};
+/* ブランク・スペースの扱い: 連の中がスイッチだけのとき、SWB にあるシリーズ(ワイドハンドル)は空きも「スイッチ1個分」と数えて専用のブランクチップを使う。ほかはコンセント1個分の穴として数える */
+const isBl=y=>y===BLK||y===EMP,kdOf=(k,y)=>isSp(y)?SPI[k]?.[y]?.oc||spE(k,y)?'c':'s':SYM[y]?.[1]==='s'?'s':'c',
+ blAs=(k,a)=>SWB[k]&&a.some(y=>!isBl(y))&&a.every(y=>isBl(y)||kdOf(k,y)==='s')?'●':'1',blSub=(k,G)=>G.map(a=>a.some(isBl)?a.map(y=>isBl(y)?blAs(k,a):y):a),
+ /* コンセントの穴用のブランクチップ。NK のシボ加工の器具には、同じシボ加工のもの */blCd=(k,t,c)=>k==='jn'&&/シボ/.test(t)?'JEC-BN-0NK '+c:SPI[k]?.[BLK]?.c[c]||'',
+ blNote=(r,x)=>x.slot[0]==='p'&&r.s.includes(EMP)?{...x,name:x.name+'　※スペース'+r.s.filter(y=>y===EMP).length+'個分は空けたまま(他業者用)'}:x;
+/* 空きを 1(コンセント)か ●(スイッチ)に置きかえて枠・ハンドル・プレートを出し、置きかえた本体とハンドルを引いて、ブランクチップの品番を足す(スペースは本体なし。スペースだけの連は、標準の取付枠も数えない) */
+const FIRN={p:'　※簡易耐火プレートで使う場合は鋼製ボックスが必要',t:'　※簡易耐火プレートでの使用可否はメーカーに要確認'};
+function blParts(r){let i=0;const G=(r.g||[r.s.length]).map(n=>r.s.slice(i,i+=n)),D=blSub(r.k,G),C=[],fire=/簡易耐火/.test(r.t);let a=partsB({...r,s:D.flat(),o:'',ov:''});const g0=a.g,
+  cut=(re,n)=>{const n0=n;a=a.map(x=>{if(!n||!re.test(x.slot,x))return x;const d=Math.min(n,x.n);n-=d;return{...x,n:x.n-d}}).filter(x=>x.n>0);return n0-n},
+  /* 空きをふさぐチップ(自動)の数。スペースだけの連にチップが付くとき(3個用の穴しか無いプレート)は、チップを付ける取付枠も数える */
+  chN=o=>o.reduce((t,x)=>t+(x.slot[0]==='n'?x.n:0),0),ch0=chN(a),chG=j=>ch0>0&&G[j].length<3&&ch0>chN(partsB({...r,s:D.flatMap((d,i)=>i===j?[d[0],d[0],d[0]]:d),g:D.map((d,i)=>i===j?3:d.length),o:'',ov:''})),
+  add=(slot,name,cd,nc)=>{const o=C.find(x=>x.slot===slot);if(o){o.n++;return}const [c2,st]=code(r.k,slot,cd||'');C.push({k:r.k,slot,name,code:c2,st,n:1,o:0,nc:c2?0:nc||r.c})};
+  G.forEach((z,j)=>{const nb=z.filter(isBl).length;if(!nb)return;const sw=D[j].every(y=>y==='●'||!isBl(y)&&kdOf(r.k,y)==='s')&&blAs(r.k,z)==='●',n=z.length;
+    if(sw){cut(/^b:●(?=$|[:@])/,nb);const h=partsB({...r,s:Array(n).fill('●'),g:[n],o:'',ov:'',ps:''}).find(x=>x.slot[0]==='h')?.slot;cut({test:v=>v===h},nb)}else cut(/^b:1(?=$|[:@])/,nb);/* 標準の取付枠だけを引く(左の連の器具の専用の枠を引かない) */if(z.every(y=>y===EMP)&&!chG(j)&&!cut({test:(v,x)=>/^fc?(?=$|:)/.test(v)&&!x.fx},1))cut({test:(v,x)=>/^fs(?=$|:)/.test(v)&&!x.fx},1);
+    for(const y of z)if(y===BLK){if(sw){const cd=SWB[r.k](r.t,r.c,n)||'',pn=r.k[0]==='p';add('q:'+BLK+':s'+n+(pn?'':':'+r.t)+':'+r.c,pn?'ブランクチップ(スイッチ用・'+(n===2?'ダブル':'トリプル')+')'+(fire?'　※簡易耐火プレートは耐火ブランクチップ(WT3029 など)が別途必要':''):'ブランクアダプタチップ(スイッチ用)',cd,!cd&&!pn?/サスト/.test(r.t)?r.t:'この個数':0)}
+      else add('q:'+BLK+(/シボ/.test(r.t)?':NK':'')+':'+r.c,'ブランクチップ'+(fire?FIRN[r.k[0]]||'':''),blCd(r.k,r.t,r.c))}});
+  a=a.map(x=>blNote(r,x));const j=a.findIndex(x=>!/^(b|sw|q|h):/.test(x.slot));a.splice(j<0?a.length:j,0,...C);a.g=g0;return a}
+const partsB=r=>{if(ser(r.k).gp)return amParts(r);if(r.s.some(isBl))return blParts(r);if(r.s.some(isSp)){const z=r.s.length===1&&spZ(r.k,r.s[0]);return r.s.length===1&&z!==1&&z!==2?spxParts(r):spCombo(r)}const x=r.m&&RXok(r.k),o=x?xParts(r.k,r.s,r.g,r.c):psNote(r,parts(r.k,r.o&&r.pl!=='none'&&ser(r.k).t0?.[r.t]||r.t,r.c,r.s,grpOf(r),psCap(r)));return r.o&&!x&&r.pl!=='none'?spParts(r,o):o};
 const partsR=r=>{const a=rowOpt(r,partsB(r)),b=a.map(ovr);b.g=a.g;return b};
 /* 行ごとの変更(集計表の行の「プレート・取付枠」): r.pl = ''(器具と同じ色のプレート) | 'none'(プレートなし) | 色の名前、r.fr = ''(標準の取付枠) | 取付枠の種類の名前(SER[k].frs の n)。
    データのつなぎ口:
@@ -872,7 +908,7 @@ function psCap0(r,gp=r.g||(r.ps?[r.s.length]:null)){const s=ser(r.k),c=r.ps?Stri
   return gp.map((n,j)=>{const a=r.s.slice(i,i+=n);return a.some(y=>sz(y)!==1)||s.f!=='std'&&a.some(y=>SYM[y][1]!=='c')||!(c[j]>n&&c[j]<=3)?null:c[j]})}
 const psNote=(r,o)=>{const c=psCap(r);if(!c||o.some(x=>x.bk))return o;const gp=grpOf(r),e=c.reduce((t,v,j)=>t+(v?v-gp[j]:0),0),i=o.findIndex(x=>x.slot[0]==='p');if(!e||i<0)return o;const res=o.map((x,j)=>j===i?{...x,name:x.name+'　※空き'+e+'個分はブランクチップ(別途)でふさぎます'}:x);res.g=o.g;return res};
 const psLab=(r,gp=grpOf(r)||[r.s.length])=>{const s=ser(r.k),c=psCap(r,gp),sz=y=>s.z1?.includes(y)?1:SYM[y][2];let i=0;if(s.gp)return amLab(r);
-  return gp.map((n,j)=>{const a=r.s.slice(i,i+=n);if(a.some(y=>sz(y)!==1))return '3個用';if(s.f!=='std'&&a.every(y=>SYM[y][1]==='s'))return s.f==='nk'?'スイッチ用':'スイッチ'+n+'個';if(mxOK(r.k,a))return 'スイッチ1個＋コンセント'+(n-1)+'個(1連)';const v=c?.[j]||n;return v+'個用'+(v>n?'('+n+'個取付)':'')}).join('＋')};
+  return gp.map((n,j)=>{const a=r.s.slice(i,i+=n);if(a.some(y=>sz(y)!==1))return '3個用';if(s.f!=='std'&&a.every(y=>SYM[y][1]==='s'))return 'スイッチ'+n+'個';if(mxOK(r.k,a))return 'スイッチ1個＋コンセント'+(n-1)+'個(1連)';const v=c?.[j]||n;return v+'個用'+(v>n?'('+n+'個取付)':'')}).join('＋')};
 /* mxg のシリーズ(artific)は、連ごとに スイッチ1個＋1口の器具1〜2個 を上下に並べられる(スイッチは上端か下端。まん中は不可) */
 const mxOK=(k,a)=>{const s=ser(k),sw=a.map(y=>SYM[y][1]==='s');return !!s.mxg&&!a.some(isSp)&&a.length<=3&&sw.filter(Boolean).length===1&&(sw[0]||sw[a.length-1])&&a.every((y,i)=>sw[i]||s.z1?.includes(y)||SYM[y][2]===1)};
 const PSC=new Map();
@@ -887,6 +923,16 @@ function psOpts(r){const s=ser(r.k),N=r.s.length;if(s.gp)return amOpts(r);if(r.m
   const cur=out[0],cg=(cur.g||[N]).join('+');out.splice(0,1);out.sort((a,b)=>(a.g||[N]).length-(b.g||[N]).length||a.blank-b.blank);
   /* 今の形(品番が無い形でも今の行のものは先頭に出す)。同じ分け方の自動の行と同じものは除く */
   const res=[cur,...out.filter(o=>!((o.g||[N]).join('+')===cg&&o.ps===cur.ps))];PSC.set(ck,res);return res}
+/* 組合せの箱の「プレートの形」: 特殊・ブランク・スペースを含むときは、並び順のまま連に分ける分け方だけ(プレートの品番があるもの) */
+function trOpts(r){if(!r.s.some(isSp)||ser(r.k).gp)return psOpts(r);const s=ser(r.k),N=r.s.length;if(isX(r.k)||N<2||N>9)return [];
+  const sz=y=>isSp(y)?spZ(r.k,y)||3:s.z1?.includes(y)?1:SYM[y][2],ks=a=>{const b=blSub(r.k,[a])[0].map(y=>kdOf(r.k,y));return b.every(v=>v===b[0])?b[0]:''},P=[],mxn=s.mxn||6;
+  const mx=a=>!!s.mxg&&!a.some(y=>isSp(y)&&!isBl(y))&&mxOK(r.k,blSub(r.k,[a])[0]),sp=g=>{let i=0;return g.map(n=>r.s.slice(i,i+=n))},cur=(r.g||[N]).join('+');
+  const rec=(i,acc)=>{if(acc.length>mxn)return;if(i===N){P.push(acc);return}let t=0;for(let n=1;i+n<=N;n++){const y=r.s[i+n-1],z=sz(y);t+=z;if(t>3||n>1&&z===3)break;const a=r.s.slice(i,i+n);if(n>1&&s.f!=='std'&&!ks(a)&&!mx(a))continue;rec(i+n,[...acc,n])}};rec(0,[]);
+  if(!P.some(g=>g.join('+')===cur))P.unshift(r.g||[N]);
+  /* 実際のプレートの穴が器具より多い連(NK の SG・SB の2連以上など)は「3個用(1個取付)」と書く(ブランクの無い行と同じ書き方) */
+  const lb=(g,nm)=>{const H=((nm||'').match(/(\d(?:\+\d)*)[個口]用/)||[])[1]?.split('+')||[];return sp(g).map((a,j)=>{const t=a.reduce((x,y)=>x+sz(y),0),h=H.length===g.length&&H.every(v=>v==='3')?3:t;return s.f!=='std'&&!ks(a)&&mx(a)?'スイッチ1個＋'+(a.some(isBl)?a.length-1+'個用':'コンセント'+(a.length-1)+'個')+'(1連)':s.f!=='std'&&ks(a)==='s'?'スイッチ'+Math.min(t,3)+'個':h>t&&s.f==='nk'?h+'個用('+t+'個取付)':t+'個用'}).join('＋')},
+   o=P.map(g=>{let p=null;try{p=partsR({...r,g}).find(x=>x.slot[0]==='p')}catch(e){}return{g,ps:'',code:p?.code||'',name:p?.name||'',lab:lb(g,p?.name),cur:g.join('+')===cur,blank:0}}).filter(x=>x.cur||x.code&&!swN(r.k,r.t,sp(x.g)));
+  return o.sort((a,b)=>b.cur-a.cur||a.g.length-b.g.length)}
 /* 形を行に入れる(g・ps) */
 const psSet=(r,o)=>{if(o.g&&r.s.length>1)r.g=o.g;else delete r.g;if(o.ps)r.ps=o.ps;else delete r.ps};
 /* 行で選べるもの: pl=プレートがある、plc=プレートの色、fr=取付枠の種類(その行に置きかえる取付枠があるものだけ) */
@@ -913,12 +959,12 @@ const spE=(k,y)=>isSp(y)&&ser(k).f==='cosmo'&&!!SPI[k]?.[y]?.e;
 const spPx=(k,y)=>{if(!isSp(y))return [y];const z=spZ(k,y),e=spE(k,y);if(SPI[k]?.[y]?.sw)return [SPI[k][y].sw];if(SPI[k]?.[y]?.px)return SPI[k][y].px;return z===3?[ser(k).f==='std'||SPI[k]?.[y]?.op||SPI[k]?.[y]?.oc||e?'2E':'●']:Array(z||1).fill(SPI[k]?.[y]?.oc||e?'1':'●')};
 function spCombo(r){const s=ser(r.k),gp=r.g||[r.s.length],out=[],px=[],pg=[],cp=[];let i=0;
   for(const n of gp){const a=r.s.slice(i,i+=n),q=a.flatMap(y=>spPx(r.k,y));px.push(...q);pg.push(q.length);const w2=q.length===2&&a.length===1&&SPI[r.k]?.[a[0]]?.w2;cp.push(w2?3:0);
-    a.filter(isSp).forEach(y=>{const [b,...ad]=spxParts({...r,s:[y],g:null});out.push(spZ(r.k,y)?b:{...b,name:b.name+'　※組合せの大きさが不明です。取付枠・プレートはカタログで確認してください'});out.push(...ad.filter(x=>x.ad))});
+    a.filter(y=>isSp(y)&&y!==EMP).forEach(y=>{const [b,...ad]=spxParts({...r,s:[y],g:null});out.push(spZ(r.k,y)?b:{...b,name:b.name+'　※組合せの大きさが不明です。取付枠・プレートはカタログで確認してください'});out.push(...ad.filter(x=>x.ad))});
     if(a.some(y=>isSp(y)&&spZ(r.k,y)===3))continue;
-    const rm=a.filter(isSp).flatMap(y=>spPx(r.k,y)),fr=a.map(y=>SPI[r.k]?.[y]?.fr).find(Boolean),sf=a.map(y=>isSp(y)&&SPI[r.k]?.[y]?.sp).find(Boolean);
-    out.push(...parts(r.k,r.t,r.c,q).map(x=>sf&&/^fc?$/.test(x.slot)&&x.st!=='u'?{...x,code:sf,fx:1,name:x.name.replace(/^ワンタッチ/,'')}:x).filter(x=>{if(x.slot[0]==='p')return false;const j=rm.findIndex(y=>x.slot==='b:'+y||x.slot.startsWith('b:'+y+':'));if(j>=0){rm.splice(j,1);return false}return true}).map(x=>{if(!fr||x.slot!=='f')return x;const slot='f#'+fr[0],[cd,st]=code(r.k,slot,fr[1]);return{...x,slot,code:cd,st,name:fr[0]}}));
+    const rm=a.filter(isSp).flatMap(y=>spPx(r.k,y)),fr=a.map(y=>SPI[r.k]?.[y]?.fr).find(Boolean),sx=a.map(y=>isSp(y)&&SPI[r.k]?.[y]?.sp).filter(Boolean),sf=sx.includes(s.fco)?s.fco:sx[0];/* 専用サポートが違う器具を同じ連に入れたとき(東芝の NDG1761 と NDG1923)は、並び順で品番が変わらないようシリーズの標準の枠にする。カタログ2025-2026でスイッチ器具はどちらの枠にも付く(WDG4303 はかしめ作業が必要) */
+    out.push(...parts(r.k,r.t,r.c,q).map(x=>sf&&/^fc?$/.test(x.slot)&&x.st!=='u'?{...x,code:sf,fx:1,name:x.name.replace(/^ワンタッチ/,'')}:x).filter(x=>{if(x.slot[0]==='p'||x.slot[0]==='f'&&a.every(y=>y===EMP))return false;const j=rm.findIndex(y=>x.slot==='b:'+y||x.slot.startsWith('b:'+y+':'));if(j>=0){rm.splice(j,1);return false}return true}).map(x=>{if(!fr||x.slot!=='f')return x;const slot='f#'+fr[0],[cd,st]=code(r.k,slot,fr[1]);return{...x,slot,code:cd,st,name:fr[0]}}));
     if(w2){const B=s.bk1||[],bc=B[Math.max(0,s.cols.indexOf(r.c))]||'',[c2,s2]=code(r.k,'n:bk1:'+r.c,bc);out.push({k:r.k,slot:'n:bk1:'+r.c,name:'ブランクチップ(空きをふさぐ)',code:c2,st:s2,n:1,o:3,nc:c2?0:r.c})}}
-  out.push(...parts(r.k,r.t,r.c,px,pg.length>1||cp.some(Boolean)?pg:null,cp).filter(x=>x.slot[0]==='p'||x.bk).map(x=>spzQ(r,x)));out.g=pg.length;return s.cx?s.cx(r,out):out}
+  out.push(...parts(r.k,r.t,r.c,px,pg.length>1||cp.some(Boolean)?pg:null,cp).filter(x=>x.slot[0]==='p'||x.bk).map(x=>spzQ(r,x)).map(x=>blNote(r,x)));out.g=pg.length;return s.cx?s.cx(r,out):out}
 /* メーカーの品番詳細ページ(品番ごと。2026-12 に各社の形を実際に開いて確認)。分からないメーカーは null(リンクを出さない)
    パナソニック: 品番詳細(bh_cd・b_cd を付けると定格・色まで出る) / 東芝: 商品データベース / テラダ: 製品ページ(品番を小文字)
    アメリカン電機: 製品ID(型番から作れないため対応表 AMP。無い型番は検索) / 神保電器: 下の JSH・JCD・JPG(2026-12-19 全品番を開いて確認) */
@@ -949,7 +995,7 @@ const SW={'GB':'#cdc1b8','KW':'#f4f4f6','CG':'#b9b8b4','ダークブラウン':'
 const colChips=(cs,cur)=>cs.length>1?cs.map(x=>`<button data-col="${esc(x)}" aria-pressed="${x===cur}"><i style="background:${SW[x]||'var(--fill)'}"></i>${esc({PW:'ホワイト',SG:'グレー',SB:'ブラック'}[x]||CN[x]||x)}</button>`).join(''):'';
 let conv=null,undo=null,catC=null,ut;
 const same=(r,l)=>r.k===l.k&&r.t===l.t&&r.c===l.c&&(r.m||'')===(l.m||''),grp=k=>{const f=ser(k).f;return f==='floor'?SPX[k]?k:f:f==='set'?f:'x'};
-const cvOK=r=>same(r,conv)&&!(r.s.some(isSp)&&(S.sel.k!==r.k||S.sel.m))&&!(ser(r.k).gp&&r.s.length>1&&!ser(S.sel.k).gp);
+const cvOK=r=>same(r,conv)&&!(r.s.some(isSp)&&(S.sel.k!==r.k&&r.s.some(y=>isSp(y)&&!(isBl(y)&&SPI[S.sel.k]?.[y]))||S.sel.m))&&!(ser(r.k).gp&&r.s.length>1&&!ser(S.sel.k).gp);
 function convN(){if(!conv||grp(conv.k)!==grp(S.sel.k))return [0,0];const m=cvOK;return [(P()?.rows||[]).filter(m).length,S.places.reduce((a,p)=>a+p.rows.filter(m).length,0)]}
 /* シリーズを変えた行を整える: 品種は同じ名前の物へ(無ければ標準の品種)。保護カバーは普通のプレートの代わりなので、カバーの無いシリーズでは標準のプレートに戻す(戻したら true)。使えないプレートの色・取付枠の名前は残さない */
 function cvFix(r,vn){let back=false;const L=spV(r);if(r.o==='c'&&r.pl!=='none'&&!L.length){delete r.o;delete r.pl;back=true}if(r.ov){const i=L.findIndex(x=>x.v.n===vn);if(i>0)r.ov=L[i].v.i;else delete r.ov}
@@ -968,7 +1014,7 @@ let LS=LSB;try{const u=localStorage.getItem(LSB+'-last');if(u)LS=LSB+':'+u}catch
 const SER0={m:'シリーズ不明',n:'(削除されたシリーズ)',f:'std',types:['標準'],cols:['標準']},ser=k=>SER[k]||S.cat[k]?.ser||(k?SER0:SER.pf);
 const allSer=()=>[...Object.keys(SER).filter(k=>!SER[k].hide),...Object.keys(S.cat).filter(k=>S.cat[k].ser)];
 function save(path,get){ // 同じ文書は1つずつ、まとめて書く
-  if(!db){if(!later.ls){later.ls=1;queueMicrotask(()=>{later.ls=0;try{localStorage.setItem(LS,JSON.stringify(S));if(later.ng){later.ng=0;note('')}}catch{later.ng=1;note('保存容量の上限に達したため保存できませんでした')}})}cTouch(path);return} // 端末保存: 同じ処理の中の保存は1回にまとめる(CSV読み込みで使用場所が多いとき)
+  if(!db){if(!later.ls){later.ls=1;queueMicrotask(()=>{later.ls=0;try{localStorage.setItem(LS,sJ());if(later.ng){later.ng=0;note('')}}catch{later.ng=1;note('保存容量の上限に達したため保存できませんでした')}})}cTouch(path);return} // 端末保存: 同じ処理の中の保存は1回にまとめる(CSV読み込みで使用場所が多いとき)
   clearTimeout(later[path]);BUSY[path]=(BUSY[path]||0)||1;
   later[path]=setTimeout(async function go(){const d=get();try{d?await db.doc(path).set(JSON.parse(JSON.stringify(d))):await db.doc(path).delete();BUSY[path]=0;note('')}catch(e){note(e?.code==='quota_exceeded'?'保存容量の上限に達したため保存できませんでした':'保存できませんでした。通信状態の良い場所で再度操作してください')}},450)}
 const savePl=p=>save('places/'+p.id,()=>S.places.includes(p)?{name:p.name,ord:p.ord,rows:p.rows}:null);
@@ -982,7 +1028,7 @@ function needPlace(){let p=P();if(!p){p={id:uid(),name:$('pname').value.trim(),o
 function code(k,slot,def){return [def||'',def?(ser(k).st||''):'']}
 function ovr(x){const c=S.cat[x.k]?.codes;if(!c||x.df!=null||x.st==='misc')return x;const o=c[x.slot+'>'+(x.code||'')]||c[x.slot];return o?{...x,df:x.code,code:o,st:'u',nc:0}:x}
 const edK=x=>esc(x.k+'|'+x.slot+'>'+(x.df??x.code??''));
-const pack=c=>c==='WT3029'?3:/^(WN\d{4}W?010)$/.test(c)?10:/^(WT3700020|WN3700020|WN3710020)$/.test(c)?20:1;
+const pack=c=>c==='WT3029'?3:/^(WN\d{4}W?010)$/.test(c)?10:/^(WT3700020|WN3700020|WN3710020|WN3020020)$/.test(c)?20:1;
 function parts(k,t,c,syms,gp,cap){const f=ser(k).fx;return f?f(k,t,c,syms,gp,cap):parts0(k,t,c,syms,gp,cap)}
 function parts0(k,t,c,syms,gp,cap){
   if(isX(k))return xParts(k,syms,gp,c);
@@ -1029,13 +1075,46 @@ function parts0(k,t,c,syms,gp,cap){
   add('p:'+t+':'+key+CS,'プレート '+(s.p&&t!=='標準'?t+' ':'')+gs,ci&&s.pk1?.includes(key)?'':PS(s.p?.[t]?.[key]),1,{o:3,nc:(pn||ci&&s.pk1?.includes(key))&&s.p?.[t]?.[key]?c:NP(s.p?.[t]?.[key])});return out}
 /* 扉付の図面の記号は S(持ち主 2026-12-24)。中の目印は前からの「2 扉」「2EET 扉」のまま(保存した行・手入力の品番を壊さない)で、見せる記号だけ 2S・2EETS にする */
 const symT=y=>y.replace(/ ?扉(?=[:@]|$)/,'S'),lab=syms=>syms.map(y=>y[0]==='◇'?y.slice(1):y==='ET単'?'ET(単体)':symT(y)).join(' ＋ '),labT=(syms,gp)=>{if(!gp||gp.length<2)return lab(syms);let i=0;return gp.length+'連 '+gp.map(n=>lab(syms.slice(i,i+=n))).join(' ｜ ')};
+/* 組合せで使う1マスの部品: ブランクチップ(BLKC[シリーズ][色]の品番)と、他業者の器具のために空けておくスペース(部品なし。プレートの穴だけ数える) */
+SYM[BLK]=['ブランクチップ','x',1,1];SYM[EMP]=['スペース(他業者用・部品なし)','x',1,1];
+for(const y of ['_b','_e','_c'])Object.defineProperty(SYM,y,{value:['','c',1]});
 /* 名前に出す図面の記号(JIS C 0303): コンセントは丸に縦2本で壁側を塗る、床は下に三角、スイッチは●。読み上げ・コピー用の文字は .vh に残す */
 const SY=b=>`<svg class="sy" viewBox="0 0 30 30" aria-hidden="true">${b}</svg>`,SYO='fill="none" stroke="currentColor" stroke-width="2.2"',VH=t=>`<span class="vh">${t}</span>`,
  SYC=SY(`<path d="M4.61 21H25.39A12 12 0 0 1 4.61 21z" fill="currentColor"/><circle cx="15" cy="15" r="12" ${SYO}/><path d="M11 3.7V21M19 3.7V21" ${SYO}/>`),
  SYE=SY(`<path d="M15 3v12M5.5 15h19M9.5 20.5h11M13 26h4" ${SYO}/>`),
  SYF=SY(`<circle cx="15" cy="11.5" r="9.5" ${SYO}/><path d="M11.5 2.7v17.6M18.5 2.7v17.6" ${SYO}/><path d="M10 29.5h10l-5-7.5z" fill="currentColor"/>`),SYS=SY('<circle cx="15" cy="15" r="9" fill="currentColor"/>');
-const nm=y=>{if(isSp(y))return wb(spY(S.sel.k,y));const k=SYM[y]?.[1];return k==='s'?SYS+VH('●')+esc(y.replace('●','')):k==='f'?SYF+VH('床')+esc(y.replace('床','')):y==='ET単'?SYE+'ET'+VH('単'):y==='1'?SYC+VH('1'):SYC+esc(symT(y))},labH=(syms,gp)=>{if(!gp)return syms.map(nm).join(' ＋ ');let i=0;return `<small class="gn">${gp.length}連</small>`+gp.map(n=>syms.slice(i,i+=n).map(nm).join(' ＋ ')).join(' ｜ ')};
-/* 品名などを、ことばの切れ目(「付」「用」のうしろ・漢字とカタカナの境・「コンセント」「プレート」などの前・かっこの前・「・」のうしろ)だけで折り返せるようにする。CSS の word-break:keep-all と組みで使う */
+const nm=(y,K=S.sel.k)=>{if(isSp(y))return wb(spY(K,y));const k=SYM[y]?.[1];return k==='s'?SYS+VH('●')+esc(y.replace('●','')):k==='f'?SYF+VH('床')+esc(y.replace('床','')):y==='ET単'?SYE+'ET'+VH('単'):y==='1'?SYC+VH('1'):SYC+esc(symT(y))},/* 複合のシンボル(持ち主の手書きの図 2026-12-25): 1つの四角い枠の中に、連を横に、連の中のコマを縦に並べる(少ない連は下にそろえる)。種類の字(3・2EET・LK など)は枠の外の上に、下から詰めて書く。スペースは空いたマスに SP、ブランクは実線の囲いに BL(持ち主「スペースはうすく黒、ブランクは実線の囲い」) */
+ SG=b=>`<svg class="cgl" viewBox="2 2 26 26" aria-hidden="true">${b}</svg>`,SGO=`<circle cx="15" cy="15" r="12" ${SYO}/>`,
+ SGG={s:SG('<circle cx="15" cy="15" r="11.4" fill="currentColor"/>'),d:SG('<path d="M15 3l12 12-12 12L3 15z" fill="currentColor"/>'),D:SG(`<path d="M15 4l11 11-11 11L4 15z" ${SYO}/>`),
+  c:SG(`<path d="M4.61 21H25.39A12 12 0 0 1 4.61 21z" fill="currentColor"/>${SGO}<path d="M11 3.7V21M19 3.7V21" ${SYO}/>`),f:SG(`<circle cx="15" cy="12" r="9" ${SYO}/><path d="M11.7 3.7v16.6M18.3 3.7v16.6" ${SYO}/><path d="M10 28h10l-5-6.5z" fill="currentColor"/>`),
+  o:SG(SGO),tv:SG(SGO+`<circle cx="15" cy="15" r="4.4" ${SYO}/>`),tel:SG(SGO+'<circle cx="15" cy="15" r="5.4" fill="currentColor"/>'),lan:SG(SGO+'<path d="M11 7.4h8v15.2h-8z" fill="currentColor"/>'),et:SG(SGO+`<path d="M15 5.6v9M8 14.6h14M10.4 18.8h9.2M12.8 22.8h4.4" ${SYO}/>`),
+  v:SG(`<path d="M4 6h22L15 25z" ${SYO}/>`),b:'',e:''},
+ /* 器具 → [[印, 上に書く字],…]。1つで2つの器具のもの(3路＋コンセントのセットなど)は2つに分ける */
+ spI=(k,y)=>SPI[k]?.[y]||Object.values(SPI).find(o=>o[y])?.[y],
+ gls=(y,k)=>{if(y===BLK)return [['b','BL']];if(y===EMP)return [['e','SP']];if(y==='ET単')return [['et','']];
+  if(!isSp(y)){const q=SYM[y]?.[1];return [[q==='s'?'s':q==='f'?'f':'c',y==='1'?'':symT(y).replace(/^[●床]/,'')]]}
+  const i=spI(k,y)||{},n=i.n||'',t0=i.y||'',pn=y.slice(1),t=t0.replace(/\((?:どちらも|片切・3路共通の表記)[^)]*\)?/,'').replace(/^SL( SL)?$/,v=>v.replace(/SL/g,'◆SL'));let m;
+  if(!t)return /ブランクチップ/.test(n)?[['b','BL']]:[[/アースターミナル/.test(n)&&!/コンセント/.test(n)?'et':/コンセント/.test(n)?'c':/スイッチ|押ボタン|押釦|コントロール|コントルクス|ライコン|タイマ|調光/.test(n)?'s':'o',pn]];
+  if(/^[●◆]/.test(t))return (/^●MR/.test(t)?[t.replace('●RG','RG')]:t.split(/\s*(?:と|＋)\s*(?=[●◆])|\s+(?=[●◆])|\s+(?=(?:1S?|USB)(?:\s|$))/)).flatMap(v=>{const x=v.match(/^(.*[^\d])×(\d)$/)||v.match(/^([●◆]\d)×(\d)$/),a=x?x[1]:v,g=/^[●◆]/.test(a)?[a[0]==='●'?'s':'d',a.slice(1).replace(/^＋/,'')]:['c',a==='1'?'':a];return Array(x?+x[2]:1).fill(g)});
+  if(m=t.match(/^(.*\S)\s+●$/))return [['c',m[1]],['s','']];
+  if(m=t.match(/^(2?(?:TV|CS)2?)$/))return [['tv',t.replace('TV','')]];if(m=t.match(/^TEL(?:\((\d)\))?$/))return [['tel',m[1]||'']];if(t==='LAN')return [['lan','']];
+  if(t==='ET'||t==='アース記号')return [['et','']];if(/接地端子/.test(t))return [['et',t.replace(/\(.*/,'')]];if(/^▽/.test(t))return [['v','S']];if(/^◇/.test(t))return [['D',t.slice(1)]];if(/^○/.test(t))return [['o',t.replace(/^○\(?|\)$/g,'')]];
+  if(/ブランクチップ/.test(n)&&t==='ブランク')return [['b','BL']];
+  if(/コンセント/.test(n))return [['c',t.replace(/^1 (?=\S)/,'').replace(/\(ML端子\)/,'')]];
+  return [[/スイッチ|押ボタン|押釦|コントルクス/.test(n)?'s':'o',t]]},
+ /* 連の分け方: 分け方の指定(gp)が無い行は、プレートの絵と同じ分け方 */
+ gpA=(syms,gp,k)=>{if(gp){let i=0;return gp.map(n=>syms.slice(i,i+=n))}return syms.some(isSp)?[syms]:gangs(syms,k).map(g=>g.y)},
+ /* 1連=3マス(縦)のマス目。印も上の字も下から詰める。2個分・3個分の大きさの器具はマスをつなげて1つにする。fit=字と枠の高さの目安(px) */
+ sxH=(syms,gp,k,H=54,W=27,FH=32)=>{const s=ser(k),sz=y=>Math.min(3,isSp(y)?spZ(k,y)||3:s.z1?.includes(y)?1:SYM[y][2]||1),C=gpA(syms,gp,k).map(a=>{let L=a.flatMap(y=>{const g=gls(y,k),z=Math.max(sz(y),g.length);return g.map((v,i)=>({v,h:i?1:z-g.length+1}))}),t=L.reduce((x,e)=>x+e.h,0);if(t>3){L.forEach(e=>e.h=1);t=L.length}return{L,t}}),
+   M=Math.max(3,...C.map(c=>c.t)),fw=t=>[...t].reduce((a,c)=>a+(/[ -~]/.test(c)?c===' '?.3:.63:1),0);
+  /* 上の字: 1マスの幅に入るまで小さくする。小さくなりすぎる字は区切りのよい所で2段・3段にし、いちばん小さい字がいちばん大きくなる分け方を選ぶ。段が多いときは全部を縮めて、字の場所の高さ(FH)に収める。7px より小さくなるときは、スイッチのアンペア(品番の行に出る)を省き、まだ小さければ続く同じ字を「×n」にまとめる。H・W=枠の高さと1連の幅(拾い出しの行などは少し小さく) */
+  const cut=t=>{const n=fw(t);if((W-2)/n>=7.6)return[t];let b=null;for(const m of t.matchAll(/ |(?=[＋・/×])|(?<=[＋・/])|(?<=\d[AVP口])(?=[^\s])|(?<=[ぁ-ん一-龠ァ-ヶー])(?=[\dA-Z])|(?<=-)/g)){if(!m.index)continue;const p=[t.slice(0,m.index),t.slice(m.index).trim()],w=Math.max(...p.map(fw));if(!b||w<b.w-.01)b={p,w}}if(!b||b.w>n*.8){const c=[...t],h=Math.ceil(c.length/2);b={p:[c.slice(0,h).join(''),c.slice(h).join('')]}}return b.p},
+   T=C.map(c=>{const w=c.L.map(e=>sxT(e.v[1])).filter(Boolean);if(!w.length)return'';let B=null;const w2=c.L.map(e=>{const t=sxT(e.v[1]);return/^[sd]$/.test(e.v[0])?t.replace(/\s*\d+(\.\d+)?A$/,''):t}).filter(Boolean),w3=w2.reduce((a,t)=>{const l=a[a.length-1];l&&l[0]===t?l[1]++:a.push([t,1]);return a},[]).flatMap(([t,n])=>n>1?[t,'×'+n]:[t]);for(const w1 of[w,w2,w3]){if(B&&B.m>=7||!w1.length)break;if(B&&w1.join()===w.join())continue;for(let n=0,l=w1;n<3;n++,l=l.flatMap(cut)){const f=l.map(t=>Math.min(10.5,(W-2)/fw(t))),z=Math.min(1,FH/f.reduce((a,x)=>a+x*1.04,0)),m=Math.min(...f)*z;if(!B||m>B.m+.3)B={m,z,l,f}}}return B.l.map((t,i)=>`<b style="font-size:${(B.f[i]*B.z).toFixed(1)}px">${esc(t)}</b>`).join('')});
+  let A='';C.forEach((c,x)=>{let r=M-c.t;const put=(h,g,q)=>{A+=`<i class="sc${x?' x':''}${r?' y':''}${q||''}" style="grid-area:${r+2}/${x+1}/span ${h}">${g}</i>`;r+=h};for(let n=r,i=(r=0);i<n;i++)put(1,'');c.L.forEach(e=>put(e.h,SGG[e.v[0]],e.v[0]==='b'?' bl':e.v[0]==='e'?' em':''))});
+  return `<span class="sbx" data-nph style="grid-template:${T.some(Boolean)?'auto':'0'} repeat(${M},${+(H/M).toFixed(2)}px)/repeat(${C.length},${W}px);--g:${Math.min(16,H/M-2.5).toFixed(1)}px">${T.map((t,x)=>`<i class="sl" style="grid-area:1/${x+1}">${t}</i>`).join('')}${A}<i class="sf" style="grid-area:2/1/-1/-1"></i></span>`},
+ /* 上に書く字は短くする(かっこ書き・ワイヤレスなどの説明は省く。くわしい中身は品番の行に出る) */
+ sxT=t=>t.replace(/\((\d)\)/g,'$1').replace(/「[^」]*」/g,'').replace(/\([^()]*\)/g,'').replace(/ワイヤレス/g,'').replace(/(^|\s)(?:ブラック|200V)$/,'').replace(/^ほたる\s*/,'').replace(/^スピーカー端子.*/,'スピーカー').replace(/^パイロットランプ$/,'ランプ').replace(/^音量調整$/,'音量').replace(/^接地形2P /,'E ').replace(/^接地形3P /,'E3P ').replace(/^2P /,'').replace(/ 125V$/,'').replace(/^引掛 /,'引掛').replace(' / ','/').replace(/＋$/,'').trim(),
+ labH=(syms,gp,k=S.sel.k)=>syms.length===1?nm(syms[0],k):`<span class="vh">${esc(labT(syms,gp))}</span>`+sxH(syms,gp,k,46,23,27);
 const wbC=c=>/[ァ-ヶー]/.test(c)?'K':/[一-鿿々]/.test(c)?'C':/[ぁ-ん]/.test(c)?'H':/[0-9A-Za-z.]/.test(c)?'A':'O',
 wb=t=>{t=String(t??'');let o='';for(let i=0;i<t.length;i++){const c=t[i],p=t[i-1];if(i){const a=wbC(p),b=wbC(c);if(/[・＋+、。　\/]/.test(p)&&b!=='O'||/[((※]/.test(c)&&p!==' '||/[))]/.test(p)&&b!=='O'||/[付用]/.test(p)&&/[KCA]/.test(b)&&!/^(付属|取付(枠|台|金具))/.test(t.slice(p==='付'&&t[i-2]==='取'?i-2:i-1))||a==='K'&&i>2&&/^(コンセント|スイッチ|プレート|ハンドル|カバー|ボックス|ジョインタ|ホルダ|コントロー|シーリング|ケーブル|アダプタ|ワイヤレス|ターミナル|ブロック|セット|フロア)/.test(t.slice(i))||a==='K'&&b==='C'&&!/[付用形型式製個連口色無本枠側]/.test(c)||(a==='C'||a==='H')&&b==='K'||a==='A'&&b==='K'&&wbC(t[i-2]||'')==='A')o+='<wbr>'}o+=esc(c)}return o};
 const noSer=r=>r.s?.length===1&&isSp(r.s[0])&&wpsw(r.k).includes(r.s[0]),serName=r=>{const s=ser(r.k);if(noSer(r))return s.m+' シリーズなし';const t=serT(r);return s.m+' '+s.n+(t?' '+t:'')},
@@ -1061,7 +1140,7 @@ pick(){
   $('bxRow').innerHTML='';if(0)$('bxRow').innerHTML=(pc.length>1||pc.length&&pc[0]!==S.sel.c?sg('プレート色','opl',[['',pc.includes(S.sel.c)?'器具と同色':'標準('+colName(pc[0])+')'],...pc.filter(c=>c!==pl0c(S.sel.k,S.sel.c,S.sel.t)).map(c=>[c,colName(c)])],opl):'')+(fs.length?sg('取付枠','ofr',[['','標準'],...fs.map(f=>[f.n,f.n])],ofr):'');
   const [cH,cA]=convN();$('convBar').innerHTML=cA?`<div class="conv">拾い出し済みの器具も「${serH(S.sel)}」に変更しますか？<div class="row">${cH&&cH<cA?`<button data-cv="here">この使用場所のみ(${cH}件)</button>`:''}<button class="pri" data-cv="all">${cH<cA?'全使用場所':'変更'}(${cA}件)</button><button data-cv="no">変更しない</button></div></div>`:'';
   const list=s.f==='set'?Object.keys(s.ne||NEMA):s.f==='floor'?(SPX[S.sel.k]?[]:['床2E']):stdOf(S.sel.k),flx=s.f==='floor'&&!!SPX[S.sel.k],two=s.f!=='set'&&s.f!=='floor',mk=two||!!s.gp&&!S.sel.m; // mk=組合せ作成ができる(アメリカン電機は2個・3個用プレート)
-  const setX=s.f==='set'&&!!SPX[S.sel.k],hasX=(two||setX)&&(!S.sel.m||isX(S.sel.k)&&!multi)&&!(multi&&setX&&!s.gp)&&!!SPX[S.sel.k];if(catSel==='x'&&!hasX||setX&&catSel==='s')catSel='c';const xl=flx||hasX&&catSel==='x';
+  const setX=s.f==='set'&&!!SPX[S.sel.k],hasX=(two||setX)&&(!S.sel.m||isX(S.sel.k)&&!multi)&&!(multi&&setX&&!s.gp)&&!!SPX[S.sel.k]?.some(x=>multi||x.g!=='bk');if(catSel==='x'&&!hasX||setX&&catSel==='s')catSel='c';const xl=flx||hasX&&catSel==='x';
   ptk='';$('ptRow').hidden=true;$('ptSeg').innerHTML=(xl&&!multi?[['','標準']]:[['','標準'],['k',PTB.k],['r',PTB.r],['d',PTB.d]]).concat([['-','なし']]).map(([a,b])=>`<button data-pt="${a}" aria-pressed="${a==='-'?ptk==='-':a===''?ptk===''||xl&&!multi&&ptk!=='-':ptk===a}">${b}</button>`).join('');
   $('catSeg').hidden=!two&&!setX||!!multi&&mk;$('catSeg').dataset.no=two||setX?'':'1';$('catSeg').innerHTML=(setX?[['c','コンセント'],['x','全品番']]:[['c','コンセント'],['s','スイッチ'],...(hasX?[['x','特殊']]:[])]).map(([a,b])=>`<button data-c="${a}" aria-pressed="${catSel===a}">${b}</button>`).join('');
   $('tiles').style.marginTop=two||setX?'':'10px';$('symLb').textContent=flx?'品番を入力':'記号を入力';$('symIn').placeholder='例: '+(flx?(SPX[S.sel.k][0].i.slice(1)):'2E')+'×5';
@@ -1075,7 +1154,7 @@ pick(){
   const pn=Object.keys(pend).filter(y=>pend[y]>0),pt=pn.reduce((a,y)=>a+pend[y],0);
   $('addbar').innerHTML=multi?'':`<button class="btn pri" data-t="addp" ${pn.length?'':'disabled'}>拾い出しに追加${pn.length?`(${PT()?PTN[PT()]+'・':''}${PL0()?'プレートなし・':''}${pn.length}種類・${pt}個)`:''}</button>`;
   $('tray').innerHTML=multi&&mk?trayH():'';dkS();
-  $('rows').innerHTML=p?.rows.length?p.rows.map(r=>`<div class="li"><div class="top"><div class="fcs">${ser(r.k).f==='floor'&&isSp(r.s[0])?rowPh(r):r.m&&RXok(r.k)?rowPh(r)||r.s.slice(0,4).map(y=>ico(y,1)).join(''):plt(r.s,r.k,grpOf(r),psCap(r))}</div><div><h3>${labH(r.s,r.g)}${ptB(r.o)}${plB(r)}</h3>${r.s.length===1&&isSp(r.s[0])?`<div class="sub">${wb(SYM[r.s[0]][0])}</div>`:''}${!same(r,S.sel)||noSer(r)?`<div class="sub">${serH(r)}</div>`:''}</div><div class="step"><button data-d="-1" data-r="${r.id}" aria-label="数量を減らす">−</button><input readonly inputmode="none" data-q="${r.id}"${r.n>99999?' class="xlg"':r.n>9999?' class="lg"':''} value="${r.n}" aria-label="${esc(lab(r.s))}の数量(タップで入力)"><button data-d="1" data-r="${r.id}" aria-label="数量を増やす">＋</button></div></div>${merge([r]).map(x=>prt(x,x.n)).join('')}${spNote(r)}${rowBar(r)}</div>`).join(''):`<div class="empty">数量を入力して「拾い出しに追加」をタップすると、品番と数量を表示します</div>`;$('lk1').innerHTML=lnk(S.sel.k);phxFill()},
+  $('rows').innerHTML=p?.rows.length?p.rows.map(r=>`<div class="li"><div class="top"><div class="fcs">${ser(r.k).f==='floor'&&isSp(r.s[0])?rowPh(r):r.m&&RXok(r.k)?rowPh(r)||r.s.slice(0,4).map(y=>ico(y,1)).join(''):plt(r.s,r.k,grpOf(r),psCap(r))}</div><div><h3>${labH(r.s,r.g,r.k)}${ptB(r.o)}${plB(r)}</h3>${r.s.length===1&&isSp(r.s[0])?`<div class="sub">${wb(SYM[r.s[0]][0])}</div>`:''}${!same(r,S.sel)||noSer(r)?`<div class="sub">${serH(r)}</div>`:''}</div><div class="step"><button data-d="-1" data-r="${r.id}" aria-label="数量を減らす">−</button><input readonly inputmode="none" data-q="${r.id}"${r.n>99999?' class="xlg"':r.n>9999?' class="lg"':''} value="${r.n}" aria-label="${esc(lab(r.s))}の数量(タップで入力)"><button data-d="1" data-r="${r.id}" aria-label="数量を増やす">＋</button></div></div>${merge([r]).map(x=>prt(x,x.n)).join('')}${spNote(r)}${rowBar(r)}</div>`).join(''):`<div class="empty">数量を入力して「拾い出しに追加」をタップすると、品番と数量を表示します</div>`;$('lk1').innerHTML=lnk(S.sel.k);phxFill()},
 sum(){
   const R=S.places.flatMap(p=>p.rows),all=mergeS(R),na=R.filter(r=>{try{return partsR(r).some(x=>!x.code&&x.nc)}catch(e){return false}}).length;
   $('nums').innerHTML=[[S.places.filter(p=>p.rows.length).length,'使用場所'],[R.reduce((a,r)=>a+r.n,0),'箇所'],[all.length,'品目']].map(([a,b])=>`<div><small>${b}</small><b>${a}</b></div>`).join('');
@@ -1112,8 +1191,11 @@ function sTabs(list,all,at){const ks=[...new Set(list.map(x=>x.k))];return ks.ma
 $('sum').addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.sp)d.open?SPC.delete(d.dataset.sp):SPC.add(d.dataset.sp)},true);
 const makers=l=>[...new Set(l.map(x=>ser(x.k).m))],plName=p=>p.name||'使用場所'+(S.places.indexOf(p)+1);
 /* 集計用: 該当品なし(品番が空で nc がある部品。本体・プレートなど。例 絶縁取付枠付のため鍵付プレートに使えない器具)は品目に数えない */
+/* 同じ品番をまとめたとき、行ごとに違う注(※スペース・※空き)は「一部」と書きかえる */
+const NTE=/　※(?:スペース\d+個分は空けたまま\(他業者用\)|空き\d+個分はブランクチップ\(別途\)でふさぎます|一部は空きあり\(ブランクチップは別途\)|一部にスペースあり\(他業者用\))/g,
+ mrgN=(y,x)=>{if(y.name===x.name)return;const a=y.name+x.name,b=y.name.replace(NTE,'');if(a.replace(NTE,'')===a)return;y.name=b+(/空き\d|空きあり/.test(a)?'　※一部は空きあり(ブランクチップは別途)':'')+(/※スペース\d|にスペースあり/.test(a)?'　※一部にスペースあり(他業者用)':'')};
 const mergeS=rows=>merge(rows).filter(x=>x.code||!x.nc);
-function merge(rows){const m=new Map();rows.forEach(r=>{const p=S.places.find(q=>q.rows.includes(r));partsR(r).forEach(x=>{const id=ser(x.k).m+'|'+(x.code||x.k+x.slot),y=m.get(id)||m.set(id,{...x,n:0,at:new Map(),rid:r.id}).get(id);y.n+=x.n*r.n;const a=p?plName(p):'';y.at.set(a,(y.at.get(a)||0)+x.n*r.n)})});const K=[...Object.keys(SER),...allSer()];return [...m.values()].sort((a,b)=>K.indexOf(a.k)-K.indexOf(b.k)||a.o-b.o)}
+function merge(rows){const m=new Map();rows.forEach(r=>{const p=S.places.find(q=>q.rows.includes(r));partsR(r).forEach(x=>{const id=ser(x.k).m+'|'+(x.code||x.k+x.slot),y=m.get(id)||m.set(id,{...x,n:0,at:new Map(),rid:r.id}).get(id);mrgN(y,x);y.n+=x.n*r.n;const a=p?plName(p):'';y.at.set(a,(y.at.get(a)||0)+x.n*r.n)})});const K=[...Object.keys(SER),...allSer()];return [...m.values()].sort((a,b)=>K.indexOf(a.k)-K.indexOf(b.k)||a.o-b.o)}
 /* 器具の正面の絵(メーカーの姿図をもとに): u=口の種類 n普通 g接地 k抜け止め K抜け止め接地 t20A125V接地 h250V15A接地 l20A250V接地(250Vは口が左に縦2つ・接地は右) G・T・H=アメリカン電機の 5-15・5-20・6-15(接地が上)、t=アースターミナル、s=小さい器具、d=扉 */
 const FACE={'1 扉':{u:'n',s:1,d:1},'E 扉':{u:'e',s:1},'2ET 扉':{u:'nn',t:1,d:1},'20A':{u:'n',s:1},'1':{u:'n',s:1},'2':{u:'nn'},'3':{u:'nnn'},'E':{u:'e',s:1},'2E':{u:'gg'},'ET':{u:'n',t:1},'2ET':{u:'nn',t:1},'EET':{u:'g',t:1},'2EET':{u:'gg',t:1},'LK':{u:'k',s:1},'2LK':{u:'kk'},'ELK':{u:'Q',s:1},'2ELK':{u:'KK'},'2 扉':{u:'nn',d:1},'1 扉':{u:'n',s:1,d:1},'E 扉':{u:'e',s:1,d:1},'20A':{u:'m',s:1},'3LK':{u:'kkk'},'2EET 扉':{u:'gg',t:1,d:1},'ET単':{u:'',s:1,a:1},'3ELK':{u:'QQQ'},'2ELK 鍵':{u:'KK',d:1},'20A E':{u:'t'},'20A EET':{u:'t',t:1},'15A250V E':{u:'h'},'20A250V E':{u:'l'},'20A250V EET':{u:'l',t:1},'5-15':{u:'GG'},'5-15 1口':{u:'G'},'5-15 横型':{u:'ee'},'6ALT-20':{u:'AA'},'5-20':{u:'TT'},'6-15':{u:'HH'},'1 扉':{u:'n',s:1,d:1},'3LK':{u:'kkk'},'ELKET':{u:'Q',t:1},'20A':{u:'2',s:1}};
 /* 露出型: 箱の中に正面を小さく(写真の角型コンセントのように、ふたの段と浮いた面) */
@@ -1126,10 +1208,14 @@ function xSw(y){const sv=b=>`<svg class="xi" viewBox="0 0 20 30" aria-hidden="tr
   return sv('<rect x="1" y="5.5" width="18" height="19" rx="3.2"/><rect x="4.4" y="10.6" width="11.2" height="6.4" rx="1" stroke-width="1"/><path d="M12.6 10.8v6" stroke-width=".8"/>'+dot(10,20.6))}
 const ico=(y,x,k)=>x?(SYM[y][1]==='s'?xSw(y):xIco(ico0(y,1),(FACEX[y]||FACE[y])?.s).replace('<svg','<svg class="xi"')):plt([y],k);
 /* 埋込型: プレート(7:12・角丸)のまん中に細い器具。写真(コスモワイドのダブルコンセント+プレート)をもとに。連の分け方は parts() と同じ、並びは入れた順 */
-function gangs(syms,k,gp,cap){const s=ser(k);if(gp){const z=y=>s.z1?.includes(y)?1:SYM[y][2];let i=0;return gp.map((n,j)=>{const y=syms.slice(i,i+n),o={i,y,c:cap?.[j]||0};i+=n;if(n===1&&z(y[0])!==1)o.d=1;else o.w=(s.f!=='std'||!!s.h)&&y.every(v=>SYM[v][1]==='s');return o})}const sz=i=>s.z1?.includes(syms[i])?1:SYM[syms[i]][2],I=syms.map((y,i)=>i),G=I.filter(i=>sz(i)!==1).map(i=>({i,y:[syms[i]],d:1}));
+function gangs(syms,k,gp,cap){const s=ser(k);if(gp){const z=y=>s.z1?.includes(y)?1:SYM[y][2];let i=0;return gp.map((n,j)=>{const y=syms.slice(i,i+n),o={i,y,c:cap?.[j]||0};i+=n;if(n===1&&z(y[0])!==1)o.d=1;else o.w=(s.f!=='std'||!!s.h)&&y.some(v=>SYM[v][1]==='s')&&y.every(v=>SYM[v][1]==='s'||SWB[k]&&(v==='_b'||v==='_e'));return o})}const sz=i=>s.z1?.includes(syms[i])?1:SYM[syms[i]][2],I=syms.map((y,i)=>i),G=I.filter(i=>sz(i)!==1).map(i=>({i,y:[syms[i]],d:1}));
   for(const kind of s.f==='std'?['x']:['s','c']){const u=I.filter(i=>sz(i)===1&&(s.f==='std'||SYM[syms[i]][1]===kind));for(let j=0;j<u.length;j+=3){const y=u.slice(j,j+3).map(i=>syms[i]);G.push({i:u[j],y,w:kind==='s'||!!s.h&&y.every(v=>SYM[v][1]==='s')})}}
   return G.sort((a,b)=>a.i-b.i)}
-function plt(syms,k,gp,cap){if(syms.length===1&&ser(k).gp&&spZ(k,syms[0]))syms=[amI(syms[0])];if(syms.length>1&&syms.some(isSp)){let i=0;const ns=[],ng=[];for(const n of gp||[syms.length]){const a=syms.slice(i,i+=n).flatMap(y=>isSp(y)?ser(k).gp?[amI(y)]:spZ(k,y)===3?SPI[k]?.[y]?.op?['2E']:['●','●','●']:Array(spZ(k,y)||1).fill('●'):[y]);ns.push(...a);ng.push(a.length)}return plt(ns,k,ng)}
+/* 特殊の器具をプレートの絵にするときの口の並び。スイッチは ●、コンセントは口、USB・テレビ・端子は丸い口(_c) */
+const spFc=(k,y)=>{const i=spI(k,y)||{},z=spZ(k,y)||1,g=gls(y,k),sw=v=>v[0]==='s'||v[0]==='d',one=v=>sw(v)?'●':v[0]!=='c'||/USB/.test(v[1])?'_c':/E/.test(v[1]+(/接地/.test(i.n||'')?'E':''))?'E':'1',t=g[0][1];if(i.op)return ['2E'];if(g.every(sw))return Array(z).fill('●');if(g.length>1)return g.map(one);if(/^2(USB|CS|TV)/.test(t))return ['_c','_c',...(/・S/.test(t)?['1']:[])];if(z<3)return Array(z).fill(one(g[0]));return [g[0][0]==='c'&&/^2|ダブル/.test(t+(i.n||''))?'2E':one(g[0])]};
+/* 絵の中の空きの描き分け: ブランク=実線の囲いだけ(ワイドハンドルの連では、ハンドルのマスと見分けるため内側に囲い)、スペース=うすい黒 */
+const hz=(x,y,w,h)=>`<rect x="${(x+1.7).toFixed(2)}" y="${(y+1.7).toFixed(2)}" width="${(w-3.4).toFixed(2)}" height="${(h-3.4).toFixed(2)}" rx=".5" stroke-width=".9"/>`,gz=(x,y,w,h)=>`<rect x="${(x+.5).toFixed(2)}" y="${(y+.5).toFixed(2)}" width="${(w-1).toFixed(2)}" height="${(h-1).toFixed(2)}" rx=".6" fill="currentColor" fill-opacity=".26" stroke="none"/>`;
+function plt(syms,k,gp,cap){if(syms.length===1&&ser(k).gp&&spZ(k,syms[0]))syms=[amI(syms[0])];if((syms.length>1||syms[0]===BLK||syms[0]===EMP)&&syms.some(isSp)){let i=0;const ns=[],ng=[];for(const n of gp||[syms.length]){const a=syms.slice(i,i+=n).flatMap(y=>isSp(y)?ser(k).gp?[amI(y)]:y===BLK?['_b']:y===EMP?['_e']:spFc(k,y):[y]);ns.push(...a);ng.push(a.length)}return plt(ns,k,ng)}
   if(isSp(syms[0]))return '<svg class="pl" style="--a:.58" viewBox="0 0 28 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><rect x=".7" y=".7" width="26.6" height="46.6" rx="3.3"/><rect x="7" y="9" width="14" height="30" rx="1.6" stroke-width=".9"/><circle cx="14" cy="17.5" r="2.7" stroke-width=".9"/><path d="M10.5 30.5h7" stroke-width="1.2"/></svg>';
   if(SYM[syms[0]][1]==='f')return ico0(syms[0]);
   const G=gangs(syms,k,gp,cap),W=28+18.4*(G.length-1),f=v=>+v.toFixed(2),ln=(x,y)=>`<path d="M${x} ${f(y)}h14" stroke-width=".8"/>`,mk=(y,cx,cy)=>/H/.test(y)?`<circle cx="${cx}" cy="${f(cy)}" r="1.1" fill="currentColor" stroke="none"/>`:/L/.test(y)?`<rect x="${cx-1.5}" y="${f(cy-.9)}" width="3" height="1.8" fill="currentColor" stroke="none"/>`:'';
@@ -1138,17 +1224,17 @@ function plt(syms,k,gp,cap){if(syms.length===1&&ser(k).gp&&spZ(k,syms[0]))syms=[
     if(/^L\d/.test(y0))return b+=T(9,nemaB(y0));
     const one=g.d&&N===1&&!!FACE[y0]?.s;
     /* 1個用・2個用・3個用(連用枠の3つの位置 上・中・下): 1個用=中、2個用=上と下(まん中はプレートでふさがる)、3個用=上・中・下の1つの穴。
-       器具より大きいプレートの空きはブランクチップ(点線)。メーカーの姿図・写真(WN6001W・WN6002W・WN6003W など)に合わせた */
+       器具より大きいプレートの空きはブランクチップ(実線の囲い)。メーカーの姿図・写真(WN6001W・WN6002W・WN6003W など)に合わせた */
     if(!g.w&&!(g.d&&!one)&&N<=3){const C=Math.max(N,Math.min(3,g.c||N)),pos=C===1?[1]:C===2?[0,2]:N===1?[1,0,2]:[0,1,2],S3=28/3,yy=p=>10+S3*p,use=pos.slice(0,N),runs=[];
       [...use].sort((a,b)=>a-b).forEach(p=>{const L=runs[runs.length-1];L&&L[L.length-1]===p-1?L.push(p):runs.push([p])});
       runs.forEach(L=>{b+=`<rect x="${x}" y="${f(yy(L[0]))}" width="14" height="${f(S3*L.length)}" rx="1.2" stroke-width="1"/>`;L.slice(1).forEach(p=>b+=ln(x,yy(p)))});
-      pos.slice(N).forEach(p=>b+=`<rect x="${x+.6}" y="${f(yy(p)+.6)}" width="12.8" height="${f(S3-1.2)}" rx="1" stroke-width=".7" stroke-dasharray="1.4 1.1" opacity=".75"/>`);
-      g.y.forEach((y,j)=>{const cy=yy(use[j])+S3/2;
+      pos.slice(N).forEach(p=>b+=`<rect x="${x}" y="${f(yy(p))}" width="14" height="${f(S3)}" rx="1.2" stroke-width="1"/>`);
+      g.y.forEach((y,j)=>{const cy=yy(use[j])+S3/2;if(y[0]==='_'){b+=y==='_b'?'':y==='_e'?gz(x,cy-S3/2,14,S3):`<circle cx="${x+7}" cy="${f(cy)}" r="2.5" stroke-width=".9"/>`;return}
         if(SYM[y][1]==='s')b+=`<rect x="${x+1.7}" y="${f(cy-2.9)}" width="10.6" height="5.8" rx="1" stroke-width=".9"/>`+mk(y,x+10,cy);
         else b+=T(cy-15,faceB({...(FACE[y]||{u:'n'}),s:1}))});return}
     const h=g.w||g.d&&!one?28:9.34*N,top=24-h/2;b+=`<rect x="${x}" y="${f(top)}" width="14" height="${f(h)}" rx="1.2" stroke-width="1"/>`;
     g.y.forEach((y,j)=>{const cy=top+h*(j+.5)/N;if(j)b+=ln(x,top+h*j/N);
-      if(g.w)b+=mk(y,x+7,cy+h/N/4);
+      if(g.w)b+=y==='_e'?gz(x,cy-h/N/2,14,h/N):y==='_b'?hz(x,cy-h/N/2,14,h/N):mk(y,x+7,cy+h/N/4);
       else if(SYM[y][1]==='s')b+=`<rect x="${x+1.7}" y="${f(cy-2.9)}" width="10.6" height="5.8" rx="1" stroke-width=".9"/>`+mk(y,x+10,cy);
       else b+=g.d&&!one?T(9,faceB({...(FACE[y]||{u:'n'}),s:0})):T(cy-15,faceB({...(FACE[y]||{u:'n'}),s:1}))})});
   return `<svg class="pl" style="--a:${f(W/48)}" viewBox="0 0 ${f(W)} 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">${b}</svg>`}
@@ -1189,28 +1275,71 @@ function addPend(){const ys=Object.keys(pend).filter(y=>pend[y]>0);if(!ys.length
 /* 連数で組む: multi={g:[[記号…],…],cur,q,msg}。1枠に1口の器具は3個まで、ダブルなどは1個 */
 /* 組合せ作成中の器具を行の形にしたもの(プレートの形の選択肢を求めるため) */
 const trayR=()=>{const B=multi,G=B.g.filter(a=>a.length),ys=G.flat(),l=S.sel,o=ys.some(isSp)?'':PT();return{s:ys,g:ys.length>1?G.map(a=>a.length):undefined,k:l.k,t:l.t,c:l.c,m:l.m||'',...(o?{o}:{}),pl:PL0()?'none':opt0().pl,...(B.ps||amPs(l.k,ys)?{ps:B.ps||amPs(l.k,ys)}:{})}};
-/* 直前の組合せ(「前の組合せ」で出し直す)。途中で終了したときも残す。シリーズ・プレート種・色が変わったら出さない */
-let tpX=0,tpY=0,tpT=0,cmbL=null;const cmbK=()=>[S.sel.k,S.sel.t,S.sel.c,S.sel.m||''].join('|'),cmbKeep=B=>{const g=B?.g.filter(a=>a.length).map(a=>[...a]);if(g?.length)cmbL={k:cmbK(),g,ps:B.ps||''}};
+let tpX=0,tpY=0,tpT=0,enX=0,enY=0,enT=0;
 /* お知らせを箱の上に出すための、箱の高さ(--dk)。箱が下のタブの近くにあるときだけ */
 const dkS=()=>{const r=$('tray').getBoundingClientRect(),n=$('nav').getBoundingClientRect().top;document.documentElement.style.setProperty('--dk',(r.height&&r.bottom>n-17-($('toast').offsetHeight||52)?Math.max(0,n-r.top):0)+'px')};addEventListener('scroll',dkS,{passive:true});addEventListener('resize',dkS);
 /* 一覧の先頭を画面の上へ(組合せを作っている間は、種類の切り替えが下にあるため) */
 const trTop=()=>{const y=$('tiles').getBoundingClientRect().top+scrollY-((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0)+8);scrollTo({top:y})};
-function trayH(){const B=multi,TR=trayR(),syms=B.g.flat(),q=KP.on&&KP.b?KP.v:B.q,x=S.sel.m&&RXok(S.sel.k),gp=ser(S.sel.k).gp,mx=gp?3:ser(S.sel.k).mxn||6,last=!syms.length&&B.g.length===1&&cmbL?.k===cmbK(),
+/* 絵をタップ: その連の中のコマの並びを次に変える(ひと回りで元に戻る)。連の入れ替えは、長押しで持ち上げて動かす(下の DG) */
+const nxA=a=>{const n=[...a];let j=n.length-2;while(j>=0&&n[j]>=n[j+1])j--;if(j<0)n.sort();else{let k=n.length-1;while(n[k]<=n[j])k--;[n[j],n[k]]=[n[k],n[j]];n.push(...n.splice(j+1).reverse())}return n},
+ /* その連の次の並び。作れない並び(artific のスイッチがまん中 など)は飛ばす。ほかに並びが無ければ null */
+ reNx=(g,i)=>{const a=g[i];if(!a||new Set(a).size<2)return null;const ok=cmbR().okG;for(let n=nxA(a),c=0;c<6;n=nxA(n),c++){if(n.join()===a.join())return null;const G=g.map((x,q)=>q===i?n:x);if(ok(G))return G}return null},
+ reCan=g=>g.some((a,i)=>reNx(g,i));
+function reArr(i){const B=multi,a=B.g[i];if(!a)return;B.cur=i;B.msg='';const G=reNx(B.g,i);if(G)B.g=G}
+/* 長押しで連を入れ替え(iPhone のホーム画面のアイコンと同じ動き)。DG={i:つかんだ連,at:今の場所,g0,ps0:元の並び} */
+let DG=null,dgT=0;
+const mvA=(L,a,b)=>{const n=[...L];n.splice(b,0,n.splice(a,1)[0]);return n};
+function dgEnd(ok){const d=DG;clearTimeout(d?.tm);DG=null;if(!d?.on)return;d.gh?.remove();document.body.classList.remove('dgn');dgT=performance.now();const B=multi;if(B===d.B&&!ok){B.g=d.g0;B.ps=d.ps0;B.cur=d.i}render()}
+function dgSet(at){const d=DG,B=d.B;if(at===d.at)return;d.at=at;B.g=mvA(d.g0,d.i,at);const P=d.ps0?d.ps0.split('+'):[];B.ps=P.length===d.g0.length?mvA(P,d.i,at).join('+'):d.ps0;B.cur=at;
+  /* 箱は作り直さず、絵とシンボルだけ描き直す(つかんでいる指が離れたことにならないように) */
+  const r=trayR(),t=document.querySelector('#tray .cbs'),v=d.box.querySelector('svg.pl');if(v)v.outerHTML=plt(r.s,r.k,grpOf(r),psCap(r));if(t)t.innerHTML=t.dataset.w?`<span class="vh">${esc(labT(r.s,r.g))}</span>`+sxH(r.s,r.g,r.k,54,+t.dataset.w):labH(r.s,r.g);if(KP.on&&KP.b)$('kpT').innerHTML=KP.h=esc('数量 '+labT(r.s,r.g));
+  const L=[...d.box.querySelectorAll('[data-gs]')];if(!v)mvA(L,d.el,at).forEach(b=>d.box.append(b));d.el=v?d.el:at;L.forEach((b,j)=>b.classList.toggle('dgo',v?j===at:b===d.b));L.forEach((b,j)=>b.classList.toggle('cur',v?j===at:b===d.b))}
+function dgLift(){const d=DG;if(!d||d.on||multi!==d.B||!d.box.isConnected)return;d.on=1;d.B.msg='';d.B.cur=d.i;try{d.box.setPointerCapture(d.id)}catch(e){}const c=d.b.getBoundingClientRect(),v=d.box.querySelector('svg.pl'),g=document.createElement('div');g.className='dgh';
+  if(v){const V=v.viewBox.baseVal,q=v.getBoundingClientRect(),w=V.width/q.width,n=v.cloneNode(true);n.setAttribute('viewBox',((c.left-q.left)*w).toFixed(2)+' 0 '+(c.width*w).toFixed(2)+' 48');n.style.cssText='width:100%;height:100%';g.append(n)}else g.innerHTML=d.b.innerHTML;
+  g.style.cssText=`left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px`;document.body.append(g);d.gh=g;document.body.classList.add('dgn');d.b.classList.add('dgo');dgMv(d.lx,d.ly);requestAnimationFrame(()=>g.classList.add('up'))}
+function dgMv(x,y){const d=DG;d.lx=x;d.ly=y;if(!d.on)return;d.gh.style.translate=(x-d.x)+'px '+(y-d.y)+'px';let m=1e9,at=d.i;d.R.forEach((r,j)=>{const q=Math.hypot(x-(r.left+r.width/2),(y-(r.top+r.height/2))/3);if(q<m){m=q;at=j}});dgSet(y<d.R[0].top-90||y>d.R[0].bottom+130?d.i:at)}
+addEventListener('pointerdown',e=>{dgT=0;if(DG){if(e.pointerId!==DG.id)dgEnd(0);return}const box=e.target.closest?.('#tray .arr'),B=multi;if(!box||!B||B.g.length<2||e.button>0)return;const L=[...box.querySelectorAll('[data-gs]')],R=L.map(b=>b.getBoundingClientRect()),i=R.findIndex(r=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);if(i<0)return;
+  DG={B,box,b:L[i],i,el:i,at:i,R,id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,g0:B.g,ps0:B.ps||'',tm:e.pointerType==='mouse'?0:setTimeout(dgLift,330)}},true);
+/* 持ち上げている間だけ画面のスクロールを止める(ふだんは絵の上からもスクロールできる) */$('tray').addEventListener('touchmove',e=>{if(DG?.on&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener('pointermove',e=>{const d=DG;if(!d||e.pointerId!==d.id)return;if(d.on){if(!d.box.isConnected||multi!==d.B)return dgEnd(0);e.preventDefault();dgMv(e.clientX,e.clientY)}else if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10){if(e.pointerType==='mouse'){dgLift();dgMv(e.clientX,e.clientY)}else{clearTimeout(d.tm);DG=null}}else{d.lx=e.clientX;d.ly=e.clientY}},{capture:true,passive:false});
+addEventListener('pointerup',e=>{if(DG&&e.pointerId===DG.id)dgEnd(1)},true);addEventListener('pointercancel',e=>{if(DG&&e.pointerId===DG.id)dgEnd(0)},true);
+addEventListener('contextmenu',e=>{if(e.target.closest?.('#tray .arr'))e.preventDefault()});addEventListener('keydown',e=>{if(e.key==='Escape'&&DG?.on){e.stopPropagation();dgEnd(0)}
+  /* キーボードでは ← → で連を入れ替える */const b=document.activeElement;if(multi&&multi.g.length>1&&b?.closest?.('#tray .arr')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const i=+b.dataset.gs,j=i+(e.key==='ArrowLeft'?-1:1),B=multi;if(j<0||j>=B.g.length)return;e.preventDefault();const P=B.ps?B.ps.split('+'):[];if(P.length===B.g.length)B.ps=mvA(P,i,j).join('+');B.g=mvA(B.g,i,j);B.cur=j;B.msg='';render();document.querySelector(`#tray [data-gs="${j}"]`)?.focus()}},true);
+/* 神保のスイッチの連のブランク(アダプタチップ)は、3個用の上か下だけ */
+const swN=(k,t,G,cur)=>{if(k!=='jj'&&k!=='ja')return '';for(let i=0;i<G.length;i++){const a=G[i],n=G.length>1?'第'+(i+1)+'連':'';if(a.includes(BLK)&&blAs(k,a)==='●'){if(/サスト/.test(t))return 'サスト・黒サストのスイッチの連にブランクは使えません';if(a.length<3)return (n||'スイッチの連')+'のブランクは3個用だけです。'+(n&&i!==cur?n+'を選んで':'')+(3-a.length)+'個追加してください';if(a[1]===BLK)return (n&&n+'の')+'ブランクは上か下だけです。絵'+(n&&'の'+n)+'をタップして並び替えてください'}}return ''};
+/* 今の並びに合うプレートの品番が無いとき、箱に一言出す。連を入れ替えると品番があるときは、それも書く */
+function noPl(r,G,sh){const f=x=>{try{return partsR(x).find(y=>y.slot[0]==='p')}catch(e){}},p=f(r);if(!p||p.code||/品番要確認/.test(p.name)&&!p.nc)return '';let ok=0;if(G.length>1&&G.length<5&&!r.ps){const P=[[]];for(const a of G)P.splice(0,P.length,...P.flatMap(L=>Array.from({length:L.length+1},(_,i)=>[...L.slice(0,i),a,...L.slice(i)])));ok=P.some(L=>f({...r,s:L.flat(),g:L.map(a=>a.length)})?.code)}
+  return 'この並びのプレートは該当品なし'+(ok?'(連の入れ替えで該当品あり)':sh?'(「プレートの形」の変更で該当品あり)':'')}
+/* 箱の絵: 出来上がりのプレートを1枚で描き、連ごとに押せる所(.gbx)を重ねる。1連=縦3マス。器具を入れる前は3マスの点線 */
+const pltE='<svg class="pl" style="--a:.58" viewBox="0 0 28 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x=".7" y=".7" width="26.6" height="46.6" rx="3.3"/>'+[0,1,2].map(i=>`<rect x="7" y="${(10+28/3*i).toFixed(2)}" width="14" height="8.6" rx="1" stroke-width=".7" stroke-dasharray="1.4 1.1"/>`).join('')+'</svg>';
+function trayH(){const B=multi,TR=trayR(),syms=B.g.flat(),q=KP.on&&KP.b?KP.v:B.q,k=S.sel.k,x=S.sel.m&&RXok(k),gp=ser(k).gp,N=B.g.length,dn=!syms.length&&B.done&&B.dn,
   tabs=$('catSeg').innerHTML,seg=tabs&&!$('catSeg').dataset.no?`<div class="seg">${tabs}</div>`:`<b class="ttl">組合せ</b>`,
-  emp=B.done?`<span class="ok">${B.done}<br>追加しました</span>`:'<span class="ph">器具をタップした順に入ります</span>',
-  pso=syms.length&&!x&&psOpts(TR).length>1;
-  return `<div class="tray"><div class="tr1">${seg}<button class="tx" data-t="no" aria-label="組合せ作成を終了">終了</button></div>${B.msg?`<p class="tmsg">${esc(B.msg)}</p>`:''}${pso||gp&&syms.length?`<div class="rop">${pso?`<button class="rob tps" data-t="tps" aria-label="プレートの形の変更(現在: ${esc(psLab(TR))})"><small>プレートの形</small><span>${esc(psLab(TR))}</span></button>`:''}${gp?amTray(TR):`<span class="fcs">${plt(syms,S.sel.k,grpOf(TR),psCap(TR))}</span>`}</div>`:''}<div class="gb${B.g.length>3?' many':''}">${B.g.map((a,i)=>`<button class="gbx${i===B.cur?' cur':''}" data-gs="${i}" aria-label="第${i+1}連${a.length?' '+esc(lab(a)):' 空'}">${a.length?a.map(y=>isSp(y)&&spY(S.sel.k,y)==='特殊'?wb(y.slice(1)):nm(y)).join('<br>'):syms.length||B.g.length>1?'<span class="ph">空</span>':emp}</button>`).join('')}${B.g.length<mx?`<button class="gbx gad" data-t="gadd" aria-label="連を追加" ${B.g.every(a=>a.length)?'':'disabled'}>＋<br>連</button>`:''}</div><div class="row">${last?'<button class="btn" data-t="again">前の組合せ</button>':`<button class="btn dl" data-t="gdel" ${B.g.length>1||B.g[0].length?'':'disabled'}>連を削除</button>`}<button class="tq bq has" data-t="bq" aria-label="数量 ${esc(q||'未入力')}">${q?'<small>×</small>'+esc(q):'<span class="ph">数量</span>'}</button><button class="btn pri" data-t="ok" ${syms.length?'':'disabled'}>拾い出しに追加</button></div></div>`}
-function bAdd(y){const B=multi,s=ser(S.sel.k),z=v=>isSp(v)?spZ(S.sel.k,v)||9:s.z1?.includes(v)?1:SYM[v][2],kd=v=>SYM[v][1]==='x'?SPI[S.sel.k]?.[v]?.oc||spE(S.sel.k,v)?'c':'s':SYM[v][1],occ=a=>a.reduce((t,v)=>t+z(v),0),mix=s.f==='std'||s.f==='x',muT=s.mu?.[S.sel.t],
-  mixed=a=>a.some(v=>kd(v)!==kd(a[0])),put=i=>B.g.map((a,j)=>j===i?[...a,y]:a),
+  L=syms.length&&!x&&!swN(k,trayR().t,B.g,B.cur)?trOpts(TR):[],W=28+18.4*(N-1),
+  /* 4連から上(せまい画面は3連から上)は、絵を縮めてシンボルと横に並べ、案内は絵の下に置く。cw=箱の中の幅 */
+  M=dn?(B.dn.g||[1]).length:N,cw=innerHeight<=480&&innerWidth>=480?(innerWidth-46)*.53:innerWidth-32,many=M>3||M>2&&cw<343,sw=many?Math.max(18,Math.min(27,Math.floor(cw*.47/M))):27,
+  r0=dn||TR,img=x?'':syms.length||dn?plt(r0.s,r0.k,grpOf(r0),psCap(r0)):pltE,
+  can=syms.length&&reCan(B.g),hint=can||N>1?`<p class="cbh">${can?'<span>絵をタップで並び替え</span>':''}${N>1?`<span>${can?'':'絵を'}長押しで連の入れ替え</span>`:''}</p>`:'',
+  sn=x||gp||!syms.length?'':swN(k,TR.t,B.g,B.cur),np=x||gp||!syms.length?'':sn||noPl(TR,B.g,L.length>1),
+  hit=x||!syms.length||N<2&&!can?'':B.g.map((a,i)=>`<button class="gbx${i===B.cur&&N>1?' cur':''}" data-gs="${i}" style="left:${(i?(4.8+18.4*i)/W*100:0).toFixed(2)}%;width:${(N<2?100:(i&&i<N-1?18.4:23.2)/W*100).toFixed(2)}%" aria-label="第${i+1}連 ${esc(lab(a))}${reNx(B.g,i)?'(タップで並び替え)':''}"></button>`).join(''),
+  tx=B.done&&!syms.length?`<span class="ok">${B.done}<br>追加しました</span>`:syms.length?`<b class="cbs" data-w="${sw}"><span class="vh">${esc(labT(syms,N>1?B.g.map(a=>a.length):null))}</span>${sxH(syms,B.g.map(a=>a.length),k,54,sw)}</b>`:'<span class="ph">器具をタップした順に入ります</span>';
+  return `<div class="tray"><div class="tr1">${seg}<button class="tx" data-t="no" aria-label="組合せ作成を終了">終了</button></div>${B.msg?`<p class="tmsg">${esc(B.msg)}</p>`:''}`+
+   (x&&syms.length?`<div class="cb${N>2?' many':''}"><div class="gb${N>1||can?' arr':''}">${B.g.map((a,i)=>`<button class="gbx${i===B.cur&&N>1?' cur':''}" data-gs="${i}" aria-label="第${i+1}連 ${esc(lab(a))}${reNx(B.g,i)?'(タップで並び替え)':''}">${a.map(y=>`<span class="gl"><span class="fcs">${ico(y,1)}</span></span>`).join('')}</button>`).join('')}</div><b class="cbs">${labH(syms,N>1?B.g.map(a=>a.length):null)}</b><div class="cbx">${hint}</div></div>`
+    :`<div class="cb${many?' many':''}">${img?`<div class="cbp${N>1||can?' arr':''}${dn?' dn':''}">${img}${hit}</div>`:''}${tx}${np||gp&&syms.length||L.length>1||hint?`<div class="cbx">${np?`<small class="cbn">${np}</small>`:''}${gp&&syms.length?amTray(TR):''}${L.length>1?`<button class="rob tps" data-t="tps" aria-label="プレートの形の変更(現在: ${esc(L[0].lab)})"><small>プレートの形</small><span>${esc(L[0].lab).replace(/＋/g,'＋<wbr>')}</span></button>`:''}${np&&(L.length>1||/絵/.test(np))||many&&(np||L.length>1)?'':hint}</div>`:''}</div>`)+
+   `<div class="row"><button class="btn dl" data-t="gdel" ${syms.length?'':'disabled'} aria-label="選択中の連の最後の器具を削除">削除</button><button class="tq bq has" data-t="bq" aria-label="数量 ${esc(q||'未入力')}">${q?'<small>×</small>'+esc(q):'<span class="ph">数量</span>'}</button><button class="btn pri" data-t="ok" ${syms.length?'':'disabled'}>拾い出しに追加</button></div></div>`}
+/* 組合せの決まり: okG(G)=その並びで作れるか */
+function cmbR(){const s=ser(S.sel.k),k=S.sel.k,z=v=>isSp(v)?spZ(k,v)||9:s.z1?.includes(v)?1:SYM[v][2],kd=v=>SYM[v][1]==='x'?kdOf(k,v):SYM[v][1],occ=a=>a.reduce((t,v)=>t+z(v),0),mix=s.f==='std'||s.f==='x',muT=s.mu?.[S.sel.t],
+  mixed=a=>a.some(v=>kd(v)!==kd(a[0])),
   /* 同じ枠にスイッチとコンセントを付ける品番があるのは、スイッチ1＋コンセント1〜2(1連)と、スイッチ｜スイッチ＋コンセント1(2連)だけ */
   muOK=G=>{const F=G.filter(a=>a.length),all=F.flat();if(s.mxg)return F.every(a=>!mixed(a)||mxOK(S.sel.k,a));if(all.some(isSp))return false;const ns=all.filter(v=>kd(v)==='s').length,nc=all.length-ns;return !!muT&&all.every(v=>z(v)===1)&&(s.muF?ns===1&&nc>=1&&nc<=2&&F.length===1:ns===1&&nc>=1&&nc<=2&&F.length===1||ns===2&&nc===1&&F.length===2&&F.some(a=>a.length===1&&kd(a[0])==='s'))},
-  fits=(a,i)=>!a.length||z(y)<3&&a.every(v=>z(v)<3)&&occ(a)+z(y)<=3&&(mix||!mixed([...a,y])||muOK(put(i)));
+  okA=(a,G)=>a.length<2||a.every(v=>z(v)<3)&&occ(a)<=3&&(mix||!mixed(blSub(k,[a])[0])||muOK(blSub(k,G))),
+  okG=G=>G.length<=mx&&G.every(a=>okA(a,G))&&(mix||!blSub(k,G).some(mixed)||muOK(blSub(k,G))),mx=s.gp?3:s.mxn||6;return{z,okA,okG,mx,gp:s.gp}}
+function bAdd(y){const B=multi,{z,okA,okG,mx,gp}=cmbR(),put=(G,i)=>G.map((a,j)=>j===i?[...a,y]:a),fits=(a,i)=>okA([...a,y],put(B.g,i));
   if(naOf(partsR({...S.sel,s:[y]}))){B.msg='この色には該当品がありません';render();return}
   if(isSp(y)&&!spZ(S.sel.k,y)){B.msg='この特殊器具は大きさのデータが無いため組合せに入れられません。単独で追加してください';render();return}
   let i=B.cur,G=B.g;if(!fits(G[i],i)){i=G.findIndex((a,j)=>j>B.cur&&!a.length);if(i<0)i=G.findIndex(a=>!a.length);
-    if(i<0){if(G.length<(s.gp?3:s.mxn||6)){G=[...G,[]];i=G.length-1}else{i=G.findIndex(fits);if(i<0){B.msg=(s.gp?'3個':(s.mxn||6)+'連')+'までです。いずれかの連を削除してください';render();return}}}}
-  const N=G.map((a,j)=>j===i?[...a,y]:a);
-  if(!mix&&N.some(mixed)&&!muOK(N)){B.msg='スイッチとコンセントを同じ連に入れた組合せに、この器具は追加できません。別の組合せで追加してください';render();return}
+    if(i<0){if(G.length<mx){G=[...G,[]];i=G.length-1}else{i=G.findIndex(fits);if(i<0){B.msg=(gp?'3個':mx+'連')+'までです。いずれかの器具を削除してください';render();return}}}}
+  const N=put(G,i);
+  if(!okG(N)){B.msg='スイッチとコンセントを同じ連に入れた組合せに、この器具は追加できません。別の組合せで追加してください';render();return}
   B.g=N;B.msg='';B.done='';B.cur=i;B.ps='';render()}
 function setCount(syms,n){const l=S.sel;let p=P();if(!p){if(!n)return;p=needPlace()}const r=p.rows.find(r=>same(r,l)&&r.s.join()===syms.join());if(r){if(r.n===n)return;if(n)r.n=n;else{const i=p.rows.indexOf(r);p.rows.splice(i,1);gone(p,r,i)}}else if(n)p.rows.unshift({id:uid(),s:syms,n,k:l.k,t:l.t,c:l.c,m:l.m||''});else return;savePl(p)}
 
@@ -1315,7 +1444,7 @@ function kpKey(k){if(!KP.on)return;if(k==='ok'){const go=KP.b&&multi?.g.some(a=>
   if(k==='c')KP.v='';else if(k==='b')KP.v=KP.fresh?'':KP.v.slice(0,-1);else KP.v=((KP.fresh?'':KP.v)+k).replace(/^0+(?=\d)/,'').slice(0,4);
   KP.fresh=false;kpShow();if(KP.y){const t=$('tiles').querySelector('.xr.ed .tq');if(t)t.innerHTML=KP.v?esc(KP.v):'<span class="ph">数量</span>'}else if(KP.q){const i=document.querySelector(`[data-q="${KP.q}"]`);if(i)i.value=KP.v}else if(KP.b&&multi){const t=document.querySelector('.bq');if(t)t.innerHTML=KP.v?'<small>×</small>'+esc(KP.v):'<span class="ph">数量</span>'}}
 addEventListener('keydown',e=>{if(!KP.on||e.target.matches?.('input:not([readonly]),textarea'))return;if(/^\d$/.test(e.key))kpKey(e.key);else if(e.key==='Backspace')kpKey('b');else if(e.key==='Enter')kpKey('ok');else if(e.key==='Escape')kpKey('x');else return;e.preventDefault()});
-$('rows').addEventListener('click',e=>{const i=e.target.closest('input[data-q]');if(!i)return;if(KP.on)kpDone();const r=P()?.rows.find(r=>r.id===i.dataset.q);if(r)kpOpen({q:r.id,t:lab(r.s),h:labH(r.s),v:String(r.n)})});
+$('rows').addEventListener('click',e=>{const i=e.target.closest('input[data-q]');if(!i)return;if(KP.on)kpDone();const r=P()?.rows.find(r=>r.id===i.dataset.q);if(r)kpOpen({q:r.id,t:lab(r.s),h:r.s.length>1?esc(labT(r.s,r.g)):nm(r.s[0],r.k),v:String(r.n)})});
 const clean=s=>s.normalize('NFKC').toUpperCase().replace(/[\s\u3000]/g,'').replace(/200V/g,'250V').replace(/[〇◯]/g,'●');
 function readSym(v,k=S.sel.k){let s=clean(v),n=1;const m=s.match(/^(.+?)[X×*✕](\d+)個?$/);if(m){s=m[1];n=+m[2]}
   const al={'1S':'1扉','ES':'E扉','2ETS':'2ET扉','15/20A':'20A','S':'●','片切':'●','3路':'●3','4路':'●4','両切':'●2P','S3':'●3','S4':'●4','EE':'E','2EE':'2E','2S':'2扉','1S':'1扉','2ES':'2E扉','2SE':'2E扉','2EETS':'2EET扉','1S':'1扉','ES':'E扉','20AE':'20AE','15/20AE':'20AE','15/20AEET':'20AEET','15/20AEET(250V)':'20A250VEET','E15/20A(250V)':'20A250VE','250VE':'20A250VE','250VEET':'20A250VEET'};s=al[s]||s.replace(/^NEMA/,'').replace(/^(L?\d+-\d+)R$/,'$1');
@@ -1352,7 +1481,7 @@ function twice(b,f){if(b.classList.contains('arm'))return f();b.classList.add('a
 $('pcopy').onclick=()=>{const p=P(),q={id:uid(),name:(b=>{let n=b,i=2;while(S.places.some(q=>plName(q)===n))n=b.slice(0,-1)+i+++')';return n})(plName(p).replace(/\((?:コピー|複製)\d*\)$/,'')+'(コピー)'),ord:Date.now(),rows:p.rows.map(r=>({...r,id:uid()}))};S.places.push(q);cur=q.id;savePl(q);render()};
 $('pdel').onclick=e=>twice(e.target,()=>{const p=P(),i=S.places.indexOf(p);S.places.splice(i,1);cur=S.places[Math.max(0,i-1)]?.id||null;savePl(p);render()});
 $('serDel').onclick=e=>twice(e.target,()=>{const k=catK,used=(PJ?pjAll():[{job:S.job,places:S.places}]).filter(j=>j.places.some(p=>p.rows?.some(r=>r.k===k)));if(used.length){$('catNote').textContent='このシリーズは'+(PJ?'工事「'+pjNm(used[0].job)+'」'+(used.length>1?'ほか'+(used.length-1)+'件':'')+'の':'')+'拾い出しで使用中のため削除できません。';draw.cat&&($('serDel').className='mini ng',$('serDel').textContent='削除');return}delete S.cat[k];if(S.sel.k===k)S.sel={k:'pf',t:'モダン',c:'ホワイト'},saveMeta();catK='pf';saveCat(k);render()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;const d=b.dataset,inCat=b.parentNode?.id==='catSeg'||!!b.closest('#tray .seg');/* 器具を押した直後に箱が伸びて、同じ場所の2回目が箱のボタンに当たるのを防ぐ */if(e.detail&&b.closest('#tray')&&performance.now()-tpT<900&&Math.hypot(e.clientX-tpX,e.clientY-tpY)<30)return;if(d.kn){if(e.detail&&KP.ot&&performance.now()-KP.ot<450&&Math.hypot(e.clientX-KP.ox,e.clientY-KP.oy)<30)return;kpKey(d.kn);return}if(KP.on&&!(d.y&&!multi))kpDone();if(conv&&b.isConnected&&!d.cv&&!d.col&&!('mt' in d)&&!b.closest('#dlg'))conv=null;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;/* 長押しで連を動かした指を離したときの click は、タップとして扱わない */if(e.detail&&performance.now()-dgT<400&&b.closest('#tray'))return;if(e.detail&&performance.now()-enT<450&&Math.hypot(e.clientX-enX,e.clientY-enY)<30)return;const d=b.dataset,inCat=b.parentNode?.id==='catSeg'||!!b.closest('#tray .seg');/* 器具を押した直後に箱が伸びて、同じ場所の2回目が箱のボタンに当たるのを防ぐ */if(e.detail&&b.closest('#tray')&&performance.now()-tpT<900&&Math.hypot(e.clientX-tpX,e.clientY-tpY)<30)return;if(d.kn){if(e.detail&&KP.ot&&performance.now()-KP.ot<450&&Math.hypot(e.clientX-KP.ox,e.clientY-KP.oy)<30)return;kpKey(d.kn);return}if(KP.on&&!(d.y&&!multi))kpDone();if(conv&&b.isConnected&&!d.cv&&!d.col&&!('mt' in d)&&!b.closest('#dlg'))conv=null;
   if('xo' in d){XO.has(d.xo)?XO.delete(d.xo):XO.add(d.xo);xfApply();return}
   if('xk' in d||'xa' in d){'xk' in d?XF.k=d.xk:XF.a=d.xa;xfApply();return}
   if('pt' in d){ptk=d.pt;render();return}
@@ -1363,18 +1492,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.v){/* 数量の決定の二重タップが、下に出てくるタブに当たるのを防ぐ */if(KP.on)kpClose();else if(e.detail&&performance.now()-(KP.ct||-1e4)<400)return;view=d.v;if(view==='cat')catK=S.sel.k,catC=S.sel.c;scrollTo(0,0);render();dkS()}
   else if(d.pl){if(d.pl==='+'){if(!S.places.length)needPlace(),savePl(P());const f0=flOf(P()?.name),p={id:uid(),name:f0?f0+' ':'',ord:Date.now()+1,rows:[]};S.places.push(p);cur=p.id;savePl(p)}else cur=d.pl;if(multi)multi.done='';document.activeElement?.blur?.();render()}
   else if('gn' in d){multi={g:[[]],cur:0,q:'1',msg:''};render();trTop()}
-  else if('gs' in d){multi.cur=+d.gs;multi.msg='';render()}
+  else if('gs' in d){reArr(+d.gs);render();if(!e.detail)document.querySelector(`#tray [data-gs="${d.gs}"]`)?.focus()}
   else if(d.y){if(multi){tpX=e.clientX;tpY=e.clientY;tpT=performance.now();bAdd(d.y)}else tileQty(d.y)}
   else if(d.pv)phView(d.pv)
   else if(d.pq){close();tileQty(d.pq)}
-  else if(d.t==='no'){cmbKeep(multi);const y0=$('tiles').getBoundingClientRect().top;multi=null;render();if(y0<0)scrollBy(0,$('tiles').getBoundingClientRect().top-y0)}
-  else if(d.t==='ok'){const B=multi,G=B.g.filter(a=>a.length),syms=G.flat(),g=G.map(a=>a.length),n=+B.q;if(!syms.length)return;const z=syms.find(y=>naOf(partsR({...S.sel,s:[y]})));if(z){B.msg=lab([z])+'は、選択中の色には該当品がありません。連を削除するか、色を変更してください';render();return}const ps=psCap(trayR())||ser(S.sel.k).gp?B.ps||'':'';cmbKeep(B);multi={g:[[]],cur:0,q:'1',msg:'',done:labH(syms,syms.length===1?null:g)+' ×'+n};addRow(syms,n,syms.length===1?null:g,0,ps)}
-  else if(d.t==='again'){if(!multi||cmbL?.k!==cmbK()||performance.now()-(multi.td||-1e4)<600)return;multi.ta=performance.now();multi.g=cmbL.g.map(a=>[...a]);multi.ps=cmbL.ps;multi.cur=multi.g.length-1;multi.done='';multi.msg='';render()}
-  else if(d.t==='tps'){const r=trayR(),L=psOpts(r),f=v=>L.find(o=>psKey(r,o)===v)||L[0],tx=v=>{const x={...r,n:+multi?.q>0?+multi.q:1};psSet(x,f(v));return x};
+  else if(d.t==='no'){if(e.detail){enX=e.clientX;enY=e.clientY;enT=performance.now()}const y0=$('tiles').getBoundingClientRect().top;multi=null;render();if(y0<0)scrollBy(0,$('tiles').getBoundingClientRect().top-y0)}
+  else if(d.t==='ok'){const B=multi,G=B.g.filter(a=>a.length),syms=G.flat(),g=G.map(a=>a.length),n=+B.q;if(!syms.length)return;const z=syms.find(y=>naOf(partsR({...S.sel,s:[y]})));if(z){B.msg=lab([z])+'は、選択中の色には該当品がありません。その器具を削除するか、色を変更してください';render();return}const ps=psCap(trayR())||ser(S.sel.k).gp?B.ps||'':'';multi={g:[[]],cur:0,q:'1',msg:'',dn:trayR(),done:labH(syms,syms.length===1?null:g)+' ×'+n};addRow(syms,n,syms.length===1?null:g,0,ps)}
+  else if(d.t==='tps'){const r=trayR(),L=trOpts(r),f=v=>L.find(o=>psKey(r,o)===v)||L[0],tx=v=>{const x={...r,n:+multi?.q>0?+multi.q:1};psSet(x,f(v));return x};
     wheel('プレートの形',['プレートの形'],[psKey(r,L[0])],()=>L.map(o=>[psKey(r,o),o.lab,o.code||'品番なし',!o.code]),V=>{const B=multi,G=B?.g.filter(a=>a.length),o=G&&f(V[0]);if(!o)return;const ys=G.flat();let i=0;B.g=(o.g||[ys.length]).map(n=>ys.slice(i,i+=n));B.ps=o.ps;B.cur=Math.min(B.cur,B.g.length-1);B.msg='';render()},
-     {sub:`<p class="sub" style="margin:-4px 2px 8px">${labH(r.s,r.g)}　${serH(r)}<br>決定すると、組合せの連の分け方とプレートが変わります。</p>`,prev:V=>rowPrev(tx(V[0]),1)})}
-  else if(d.t==='gdel'){const B=multi;/* 「前の組合せ」と同じ場所なので、続けて押したときに逆の操作をしない */if(performance.now()-(B.ta||-1e4)<600)return;B.td=performance.now();B.ps='';if(B.g.length>1){B.g.splice(B.cur,1);B.cur=Math.min(B.cur,B.g.length-1)}else B.g[0]=[];B.msg='';render()}
-  else if(d.t==='gadd'){const B=multi;B.ps='';if(B.g.length<(ser(S.sel.k).gp?3:ser(S.sel.k).mxn||6)&&B.g.every(a=>a.length)){B.g.push([]);B.cur=B.g.length-1;B.msg='';render()}}
+     {sub:`<p class="sub sbw"><span>${labH(r.s,r.g,r.k)}</span><span>${serH(r)}<br>決定すると、組合せの連の分け方とプレートが変わります。</span></p>`,prev:V=>rowPrev(tx(V[0]),1)})}
+  else if(d.t==='gdel'){/* 選んでいる連の、最後に入れた1つを消す。空になった連はなくす */const B=multi,a=B.g[B.cur];a.pop();B.ps='';B.msg='';if(!a.length&&B.g.length>1){B.g.splice(B.cur,1);B.cur=Math.min(B.cur,B.g.length-1)}render()}
   else if(d.t==='bq')bqOpen(e)
   else if(d.t==='addp')addPend()
   else if(d.c){inCat?catSel=d.c:sumBy=d.c;render();if(inCat&&multi)trTop()}
@@ -1393,10 +1520,11 @@ const ptOf=(r,o)=>r.s.some(isSp)||isX(r.k)||r.m&&RXok(r.k)||['set','floor'].incl
 /* 行の「プレート・取付枠」のホイール(持ち主 2026-12-18): 列 = プレートの種類(標準/鍵付 K/防水 WP/防滴/保護カバー/なし) / 品種・色(標準のときはプレートの色。鍵付などは品種と色を1行に。320px で5列は読めないため) / プレートの形 / 取付枠。
    選べるものが1つしかない列は出さない。左の列を変えると右の列を作り直す(プレートなしなら色・形は「－」)。決定で行の o・ov・pl・ps(g)・fr を書きかえる。
    ホイールの上に、決定前の予定の品番(とプレートの形の絵)を出す */
+const psOf=r=>r.s.some(isBl)?trOpts(r):psOpts(r);
 const psKey=(r,o)=>(o.g||[r.s.length]).join('+')+'|'+(o.ps||'');
 /* ホイールの値 V=[種類,品種・色,形,取付枠] を入れた行(写し)。品種・色は、鍵付などでは「品種の記号\t色」。fin=1 で、標準の品種・色のときの ov・pl を省く(保存用) */
 function rowTry(r,V,fin){const x={...r};delete x.o;delete x.ov;delete x.pl;delete x.fr;
-  if(V[0]==='none')x.pl='none';else{if(V[0])x.o=V[0];if(V[1]&&PTN[V[0]]){const [i,c]=V[1].split('\t');x.ov=i;const p=spPick(x);if(p&&c&&spCol(x,p)[0][0]!==c)x.pl=c}else if(V[1])x.pl=V[1];const o=V[2]&&psOpts(x).find(o=>psKey(x,o)===V[2]);if(o)psSet(x,o)}
+  if(V[0]==='none')x.pl='none';else{if(V[0])x.o=V[0];if(V[1]&&PTN[V[0]]){const [i,c]=V[1].split('\t');x.ov=i;const p=spPick(x);if(p&&c&&spCol(x,p)[0][0]!==c)x.pl=c}else if(V[1])x.pl=V[1];const o=V[2]&&psOf(x).find(o=>psKey(x,o)===V[2]);if(o)psSet(x,o)}
   if(V[3]&&V[3]!=='-')x.fr=V[3];if(fin&&x.ov&&spV(x)[0]?.v.i===x.ov)delete x.ov;return x}
 /* ホイールの決定前の品番: 変えるプレート・取付枠を先に出す(画面の低い iPhone では2〜3行しか見えないため) */
 /* プレートの写真(ホイールの上に小さく) */
@@ -1409,14 +1537,14 @@ function rowOptView(id){const r=rowById(id);if(!r)return close();const o=optAv(r
   /* 列ごとの選択肢 */
   pcL=t=>{if(t==='none')return[['','－']];if(PTN[t]){const x=bs(t),L=spV(x).flatMap(p=>spCol(x,p).map(c=>[p.v.i+'\t'+c[0],p.v.n+(p.v.old&&p.v.n.length<6?'(終了予定)':''),'',0,c[0]+(p.v.old&&p.v.n.length>5?'・終了予定':'')]));return L.length?L:[['','－']]}
     return pc.length?[['',pc.includes(r.c)?'器具と同色':'標準('+colName(pc[0])+')'],...pc.filter(c=>c!==pl0c(r.k,r.c,r.t)).map(c=>[c,colName(c)])]:[['','標準']]},
-  psL=V=>{if(V[0]==='none')return [['','－']];const x=rowTry(r,[V[0],V[1],'','']),L=psOpts(x);return L.length?L.map(p=>[psKey(x,p),p.lab]):[['','－']]},
+  psL=V=>{if(V[0]==='none')return [['','－']];const x=rowTry(r,[V[0],V[1],'','']),L=psOf(x);return L.length?L.map(p=>[psKey(x,p),p.lab]):[['','－']]},
   frL=V=>{const f=V[0]==='none'?optAv({...r,o:undefined}).fr:optAv(rowTry(r,[V[0],V[1],'',''])).fr;return f.length?[['','標準'],...f.map(f=>[f.n,f.n])]:[['-','－']]},
   p0=spPick(r),v1=p0?p0.v.i+'\t'+(plName1(r)||spCol(r,p0)[0][0]):r.pl&&r.pl!=='none'?r.pl:'',
-  show=[T.length>1,T.some(t=>pcL(t).length>1),T.some(t=>t!=='none'&&psOpts(rowTry(r,[t,pcL(t)[0][0],'',''])).length>1),T.some(t=>frL([t,pcL(t)[0][0]]).length>1)],
+  show=[T.length>1,T.some(t=>pcL(t).length>1),T.some(t=>t!=='none'&&psOf(rowTry(r,[t,pcL(t)[0][0],'',''])).length>1),T.some(t=>frL([t,pcL(t)[0][0]]).length>1)],
   V0=[t0,v1,psKey(r,{g:r.g,ps:psCap(r)||ser(r.k).gp?r.ps:''}),o.fr.some(f=>f.n===r.fr)?r.fr:''],no=ptNo(r,T);
   wheel('プレート・取付枠',['種類',T.some(t=>PTN[t])?'品種・色':'プレート色',ser(r.k).gp?'プレート':'形','取付枠'],V0,(i,V)=>i===0?T.map(t=>[t,t==='none'?'なし':PTB[t]||'標準']):i===1?pcL(V[0]):i===2?psL(V):frL(V),
    V=>{const x=rowTry(r,V,1),p=S.places.find(q=>q.rows.includes(r));['o','ov','pl','fr','g','ps'].forEach(k=>x[k]!==undefined?r[k]=x[k]:delete r[k]);savePl(p);render()},
-   {show,flex:[5,10.5,6.3,5.5],sub:`<p class="sub" style="margin:-4px 2px 8px">${labH(r.s,r.g)}　${serH(r)}　${r.n}個</p>`,tail:no.length?`<p class="tilh ptno">選択できない種類　${no.map(esc).join('。')}</p>`:'',prev:V=>rowPrev(rowTry(r,V),show[2])})}
+   {show,flex:[5,10.5,6.3,5.5],sub:`<p class="sub sbw"><span>${labH(r.s,r.g,r.k)}</span><span>${serH(r)}　${r.n}個</span></p>`,tail:no.length?`<p class="tilh ptno">選択できない種類　${no.map(esc).join('。')}</p>`:'',prev:V=>rowPrev(rowTry(r,V),show[2])})}
 /* まん中に出る画面 */
 let back,dlgNo=null;const open=h=>{dlgNo=null;if($('dlg').hidden)back=document.activeElement;$('box').innerHTML=h;$('dlg').hidden=false;phxFill()},close=()=>{$('dlg').hidden=true;$('box').innerHTML='';back?.focus?.({preventScroll:true});if(cHold)setTimeout(cLater)};
 /* dlgNo: キャンセル(外側のタップ・Escape)で前の画面に戻すとき(工事名の入力 → 工事のホイール) */
@@ -1473,14 +1601,14 @@ const jc=o=>JSON.parse(JSON.stringify(o)),pjNm=j=>j||'工事名未設定';
 function pjW(){try{localStorage.setItem(PJK,JSON.stringify({cur:PJ.cur,list:PJ.list.map(x=>x.id===PJ.cur?{id:x.id,ord:x.ord,...(x.u?{u:x.u}:{}),...(x.c?{c:x.c}:{}),...(x.fresh?{fresh:1}:{})}:x)}));later.np=0;return true}catch{later.np=1;note('保存容量の上限に達したため保存できませんでした');return false}}
 function pjLoad(){let l=[],c=null;try{const o=JSON.parse(localStorage.getItem(PJK));if(o&&Array.isArray(o.list)){l=o.list.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&x.id).map(x=>({...x,ord:+x.ord||0}));c=o.cur}}catch{}
   if(!l.some(x=>x.id===c)){c=uid();l.push({id:c,ord:Math.max(0,...l.map(x=>x.ord))+1,...(!S.job&&!S.places.length?{fresh:1}:{})})}PJ={cur:c,list:l};pjW()}
-const pjOut=()=>jc({job:S.job,places:S.places,sel:S.sel,opt:S.opt,pc:cur});
-function pjIn(x){S.job=typeof x.job==='string'?x.job:'';S.places=(Array.isArray(x.places)?x.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));
+const pjOut=()=>jc({job:S.job,places:plO(S.places),sel:S.sel,opt:S.opt,pc:cur});
+function pjIn(x){S.job=typeof x.job==='string'?x.job:'';S.places=(Array.isArray(x.places)?x.places:[]).filter(p=>p&&typeof p==='object').map(plIn);
   S.sel=x.sel&&typeof x.sel==='object'&&allSer().includes(x.sel.k)?x.sel:{k:'pf',t:'モダン',c:'ホワイト',m:''};S.opt=x.opt&&typeof x.opt==='object'?x.opt:{pl:'',fr:''};
   S.places.sort((a,b)=>a.ord-b.ord);cur=x.pc||null;if(!P())cur=S.places[0]?.id||null}
 /* 一覧(並び順)。今の工事は S から */
-const pjAll=()=>[...PJ.list].sort((a,b)=>a.ord-b.ord).map(x=>x.id===PJ.cur?{...x,job:S.job,places:S.places}:{...x,places:Array.isArray(x.places)?x.places.filter(p=>p&&typeof p==='object'):[]});
+const pjAll=()=>[...PJ.list].sort((a,b)=>a.ord-b.ord).map(x=>x.id===PJ.cur?{...x,job:S.job,places:S.places}:{...x,places:Array.isArray(x.places)?x.places.filter(p=>p&&typeof p==='object').map(plIn):[]});
 /* 今の工事を書き出す(haisen-v1・haisen-v1-cur・一覧) */
-function pjSave(){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LS+'-cur',cur||'');later.ng=0}catch{later.ng=1;note('保存容量の上限に達したため保存できませんでした')}pjW()}
+function pjSave(){try{localStorage.setItem(LS,sJ());localStorage.setItem(LS+'-cur',cur||'');later.ng=0}catch{later.ng=1;note('保存容量の上限に達したため保存できませんでした')}pjW()}
 /* 切り替え: 今の工事の中身を一覧へしまい、id の工事を S へ。入力途中の状態(組合せ作成・入力待ちの数量など)と、行の削除の「元に戻す」は消す。
    保存容量の上限で書けなかったときは、一覧(haisen-v1-pj)を前の内容に戻し、切り替えをやめる(前の工事が新しい工事の id で読まれて消えるのを防ぐ)。true = 切り替えた */
 function pjGo(id,keep){const b=PJ.list.find(x=>x.id===id);if(!b)return false;if(id!==PJ.cur){if(KP.on)kpClose();const a=PJ.list.find(x=>x.id===PJ.cur),bk={a:a&&{...a},b:{...b},pc:PJ.cur,cur,S:{job:S.job,places:S.places,sel:S.sel,opt:S.opt}};
@@ -1489,7 +1617,7 @@ function pjGo(id,keep){const b=PJ.list.find(x=>x.id===id);if(!b)return false;if(
     multi=null;pend={};pendK='';conv=null;if(!keep){if(undo&&!undo.pj){undo=null;$('toast').hidden=true}render();return true}}pjSave();render();return true}
 /* 切り替えの書き込み: 一覧 → 今の工事の順。今の工事が書けなければ一覧を元に戻す */
 function pjSw(){let o=null;try{o=localStorage.getItem(PJK)}catch{}if(!pjW())return false;
-  try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LS+'-cur',cur||'');note('');return true}catch{try{o==null?localStorage.removeItem(PJK):localStorage.setItem(PJK,o)}catch{}return false}}
+  try{localStorage.setItem(LS,sJ());localStorage.setItem(LS+'-cur',cur||'');note('');return true}catch{try{o==null?localStorage.removeItem(PJK):localStorage.setItem(PJK,o)}catch{}return false}}
 function pjNew(name){const sel=jc(S.sel),id=uid();PJ.list.push({id,ord:Math.max(0,...PJ.list.map(x=>x.ord))+1,job:name,places:[],sel,opt:{pl:'',fr:''},pc:null});if(pjGo(id)){cMark(id);return id}PJ.list=PJ.list.filter(x=>x.id!==id);return null}
 /* ホイールのまん中の工事 */
 const pjMid=()=>{const l=$('box').querySelector('.whl');return l?._it?.[Math.max(0,Math.min(l._it.length-1,Math.round(l.scrollTop/WIH)))]?.[0]}
@@ -1503,7 +1631,7 @@ function pjOpen(at){if(KP.on)kpDone();if(!PJ){pjName('工事名の変更',S.job,
   $('pjNew').onclick=()=>{const m=pjMid();pjName('工事の新規作成','工事'+(PJ.list.length+1),'作成',v=>{if(pjNew(v))toast('工事「'+v+'」を作成しました')},()=>pjOpen(m))};
   $('pjRen').onclick=()=>{const id=pjMid(),x=pjAll().find(x=>x.id===id);if(!x)return;pjName('工事名の変更',x.job,'決定',v=>{if(id===PJ.cur){S.job=v;pjSave();render()}else{PJ.list.find(y=>y.id===id).job=v;pjW()}cMark(id);pjOpen(id)},()=>pjOpen(id))};
   $('pjDup').onclick=()=>{const id=pjMid(),L=pjAll(),i=L.findIndex(x=>x.id===id);if(i<0)return;const src=id===PJ.cur?pjOut():jc(PJD.reduce((o,k)=>(o[k]=L[i][k],o),{})),m={};
-    src.places=(src.places||[]).map(p=>{const n=uid()+Object.keys(m).length;m[p.id]=n;return{...p,id:n}});src.pc=m[src.pc]||null;src.job=pjNm(src.job)+'(コピー)';
+    src.places=plO(src.places).map(p=>{const n=uid()+Object.keys(m).length;m[p.id]=n;return{...p,id:n}});src.pc=m[src.pc]||null;src.job=pjNm(src.job)+'(コピー)';
     const nid=uid();PJ.list.push({id:nid,ord:L[i+1]?(L[i].ord+L[i+1].ord)/2:L[i].ord+1,...src});if(!pjW()){PJ.list=PJ.list.filter(x=>x.id!==nid);pjOpen(id);return}cMark(nid);pjOpen(nid)};
   $('pjDel').onclick=e=>{const b=e.currentTarget,id=pjMid();if(!id)return;if(b._id!==id&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='削除'}b._id=id;twice(b,()=>pjDel(id))};
   $('box').querySelector('.whl').addEventListener('scroll',()=>{const b=$('pjDel');if(b?.classList.contains('arm')&&b._id!==pjMid()){b.classList.remove('arm');b.textContent='削除'}},{passive:true})}
@@ -1540,7 +1668,7 @@ function cPush(id){if(!COL)return null;if(cFly[id]){clearTimeout(cT[id]);cT[id]=
     const n=cBody(id);if(!n||n.updated===b.updated)delete cDirty[id];if(!Object.keys(cDirty).length)cSync('ok')},
    e=>{if(g!==cGen)return;cFly[id]=0;const c=e?.code||'';cSync(c==='quota_exceeded'||c==='resource-exhausted'?'full':c==='invalid-argument'?'big':'err')})}
 /* 画面を閉じる・隠すとき: 待たずに送る */
-function cFlush(){if(PJ&&ready&&LS)try{localStorage.setItem(LS,JSON.stringify(S))}catch{}return Promise.all(Object.keys(cDirty).map(id=>{if(cFly[id])return cFly[id];clearTimeout(cT[id]);return cPush(id)}))}
+function cFlush(){if(PJ&&ready&&LS)try{localStorage.setItem(LS,sJ())}catch{}return Promise.all(Object.keys(cDirty).map(id=>{if(cFly[id])return cFly[id];clearTimeout(cT[id]);return cPush(id)}))}
 addEventListener('pagehide',()=>{if(COL)cFlush()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&COL)cFlush()});
 /* クラウドの変更を受け取る */
 function cRemote(qs){if(!PJ)return;let cur0=null,lst=false,catCh=false,gone=false,cw=false;
@@ -1582,7 +1710,7 @@ function cStore(id){const ls=id?LSB+':'+id:LSB;try{id?localStorage.setItem(LSB+'
   const wo=!$('dlg').hidden&&!!$('pjNew');if(KP.on)kpClose();if(!$('dlg').hidden)close();multi=null;pend={};pendK='';conv=null;if(undo){undo=null;$('toast').hidden=true}
   LS=ls;PJK=LS+'-pj';S={...S,places:[],job:'',sel:{k:'pf',t:'モダン',c:'ホワイト',m:''},cat:{},opt:{pl:'',fr:''}};cur=null;selE=null;
   try{const o=JSON.parse(localStorage.getItem(LS));if(o&&typeof o==='object')S={...S,...o};cur=localStorage.getItem(LS+'-cur')||null}catch{}
-  S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));if(!S.opt)S.opt={pl:'',fr:''};if(!S.cat||typeof S.cat!=='object')S.cat={};
+  S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(plIn);if(!S.opt)S.opt={pl:'',fr:''};if(!S.cat||typeof S.cat!=='object')S.cat={};
   pjLoad();start();if(wo)pjOpen()}
 /* このスマホで初めてログインした人には、それまで端末にあった工事を引き継ぐ(2人目からは引き継がない) */
 function cClaim(id){let own='';try{own=localStorage.getItem(LSB+'-owner')||''}catch{}if(own||LS!==LSB)return true;
@@ -1652,6 +1780,8 @@ function csvParse(t){const d=/\t/.test(t.split(/\r?\n/)[0]||'')&&!/,/.test(t.spl
 /* 記号の読み取り(シリーズ k に合うものだけ): 特殊(◇)・普通の記号(readSym の言い換えも使う) */
 const hrAny=v=>{const s=clean(v);return Object.keys(SYM).find(y=>!isSp(y)&&(clean(y)===s||clean(symT(y))===s))||null};
 const hrSym=(v,k)=>{v=v.replace(/^(\d{1,2})月(\d{1,2})日$/,'$1-$2');const sp=SPI[k]||{};if(sp[v])return v;if(sp['◇'+v])return '◇'+v;return readSym(v,k)?.y||null};
+/* 連の分け方が書いていない行(簡単な表)で、特殊・ブランク・スペースを含むとき: 書いた順に、3個分・同じ種類までを1連に詰める */
+const spDiv=(k,t,L)=>{const s=ser(k),sz=y=>isSp(y)?spZ(k,y)||3:s.z1?.includes(y)?1:SYM[y][2],sb=a=>blSub(k,[a])[0],kd=y=>kdOf(k,y),one=a=>a.length<2||a.reduce((x,y)=>x+sz(y),0)<=3&&!a.some(y=>sz(y)>2)&&(s.f==='std'||sb(a).every(y=>kd(y)===kd(sb(a)[0]))||!!s.mxg&&!a.some(y=>isSp(y)&&!isBl(y))&&mxOK(k,sb(a))),G=[],ns=L.filter(y=>!isBl(y)&&kd(y)==='s').length;if(s.mu?.[t]&&L.length<4&&ns===1&&L.every(y=>(isBl(y)||!isSp(y))&&sz(y)===1)&&L.some(y=>!isBl(y)&&kd(y)!=='s'))return [L.length];for(const y of L){const a=G[G.length-1];if(a&&one([...a,y]))a.push(y);else G.push([y])}return G.map(a=>a.length)};
 function hrParse(txt){const A=csvParse(txt),out={rows:[],empty:[],ord:[],err:[],warn:[],simple:false};let h=-1;
   for(let i=0;i<A.length&&h<0;i++)if(A[i].some(Boolean))h=i;if(h<0){out.err.push('データがありません');return out}
   const H=A[h].map(v=>v.normalize('NFKC').replace(/\s/g,'')),al={'場所':'使用場所','部屋':'使用場所','個数':'数量'},ix={};H.forEach((v,j)=>{const n=al[v]||v;if(!(n in ix))ix[n]=j});
@@ -1669,7 +1799,7 @@ function hrParse(txt){const A=csvParse(txt),out={rows:[],empty:[],ord:[],err:[],
     const gv=g('連の分け方'),gp=gv?gv.normalize('NFKC').split('+').map(v=>+v.trim()):null;if(gp&&(gp.some(v=>!(v>=1&&Number.isInteger(v)))||gp.reduce((x,v)=>x+v,0)!==ys.length||gp.length>6)){bad('連の分け方「'+gv+'」が記号の数と合いません');continue}
     const ov=g('プレート種別'),o=HRO[ov];if(o===undefined){bad('プレート種別「'+ov+'」が正しくありません(標準・鍵付・防水・防滴・保護カバー)');continue}
     let ex={};const xv=g('その他');if(xv){try{const j=JSON.parse(xv);if(j&&typeof j==='object'&&!Array.isArray(j))for(const q in j)if(!HRC.includes(q)&&!['__proto__','constructor','prototype'].includes(q))ex[q]=j[q]}catch{out.warn.push(L+'行目: 「その他」の列を読み取れないため、その列を除いて読み込みます')}}
-    const pv=g('プレート色'),fv=g('取付枠'),pk=g('プレートの品種'),r={id:uid(),s:ys,n,k,t,c,m,...(gp&&ys.length>1?{g:gp}:{}),...(o&&!ys.some(isSp)?{o}:{})};
+    const pv=g('プレート色'),fv=g('取付枠'),pk=g('プレートの品種'),r={id:uid(),s:ys,n,k,t,c,m,...(gp&&ys.length>1?{g:gp}:{}),...(o&&!ys.some(isSp)?{o}:{})};if(!r.g&&ys.length>1&&ys.some(isSp)&&!ser(k).gp&&!isX(k)&&m!=='x')try{r.g=spDiv(k,t,ys);/* 書いた順の分け方にプレートの品番が無いときは、同じ連数で品番のある分け方にする */const q=trOpts(r);if(q[1]&&!q[0].code)r.g=q.filter(x=>x.code&&x.g.length===q[1].g.length).pop().g}catch(e){}
     try{partsR(r)}catch{bad('品番を特定できない組合せです');continue}
     if(pk&&r.o){const q=spV({...r,ps:g('プレートの形').normalize('NFKC').replace(/\s|個用?/g,'')||undefined}),f=q.find(x=>x.v.n===pk||x.v.i===pk);if(!f)out.warn.push(L+'行目: プレートの品種「'+pk+'」は選択できないため、標準の品種にします');else if(f!==q[0])r.ov=f.v.i}
     if(pv&&!['器具と同色','標準'].includes(pv)){const av=optAv({...r,ps:r.ps||amPs(k,ys)||undefined}),v=pv==='プレートなし'?'none':pv;if(v==='none'?av.pl:av.plc.includes(v))r.pl=v;else out.warn.push(L+'行目: プレート色「'+pv+'」は選択できないため、'+(r.o?'標準の色':'器具と同色')+'にします')}
@@ -1692,12 +1822,15 @@ $('hrIn').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f
 /* ---- 読み込み ---- */
 const start=()=>{S.places.sort((a,b)=>a.ord-b.ord);if(!P())cur=S.places[0]?.id||null;flFix();if(!allSer().includes(S.sel.k))S.sel={k:'pf',t:'モダン',c:'ホワイト'};ready=true;note('');render()};
 /* 読み込んだ行の点検: 無い記号を含む行(壊れたデータ・新しい版のデータ)は除く。取付枠の旧名は新しい名前に */
-const FRN={'サポート(ワンタッチでない)':'サポート(NDG4301)'},rowsOk=a=>(Array.isArray(a)?a:[]).filter(r=>r&&Array.isArray(r.s)&&r.s.length&&r.s.every(y=>SYM[y])).map(r=>(FRN[r.fr]&&(r.fr=FRN[r.fr]),r));
-const local=()=>{try{const o=JSON.parse(localStorage.getItem(LS));if(o)S={...S,...o};S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));cur=localStorage.getItem(LS+'-cur')||cur}catch{}if(!S.opt)S.opt={pl:'',fr:''};pjLoad();start();addEventListener('storage',stRe)};
+const FRN={'サポート(ワンタッチでない)':'サポート(NDG4301)'},/* 前の版(kigu-47 まで)は知らない記号の行を捨てて保存し直すので、ブランク・スペースの行は別の項目 bl({i:行の位置,a・b:前後の行の id,r:行})に分けて保存する(前の版は place のほかの項目をそのまま残す)。この版で分からない記号の行も、捨てずに rowsX に残す */
+ blR=r=>Array.isArray(r?.s)&&r.s.some(isBl),plO=L=>(L||[]).map(p=>p.rows?.some(blR)?{...p,rows:p.rows.filter(r=>!blR(r)),bl:p.rows.flatMap((r,i)=>blR(r)?[{i,r,a:p.rows[i-1]?.id||'',b:p.rows.slice(i+1).find(x=>!blR(x))?.id||''}]:[])}:p),sJ=()=>JSON.stringify({...S,places:plO(S.places)}),
+ plIn=p=>{const {bl,rowsX,...q}=p,a=Array.isArray(p.rows)?[...p.rows]:[];for(const z of Array.isArray(bl)?bl:[])if(z?.r){const f=id=>id?a.findIndex(x=>x?.id===id):-1,u=f(z.a),w=f(z.b);a.splice(u>=0?u+1:w>=0?w:Math.min(+z.i||0,a.length),0,z.r)}if(Array.isArray(rowsX))a.push(...rowsX);const x=a.filter(r=>r&&Array.isArray(r.s)&&r.s.length&&!r.s.every(y=>SYM[y]));q.rows=rowsOk(a);if(x.length)q.rowsX=x;return q},
+ rowsOk=a=>(Array.isArray(a)?a:[]).filter(r=>r&&Array.isArray(r.s)&&r.s.length&&r.s.every(y=>SYM[y])).map(r=>(FRN[r.fr]&&(r.fr=FRN[r.fr]),r));
+const local=()=>{try{const o=JSON.parse(localStorage.getItem(LS));if(o)S={...S,...o};S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(plIn);cur=localStorage.getItem(LS+'-cur')||cur}catch{}if(!S.opt)S.opt={pl:'',fr:''};pjLoad();start();addEventListener('storage',stRe)};
 /* 同じ端末のほかのタブ・ウィンドウで保存されたとき: その内容を読み直す(古い内容で上書きして、ほかの画面で作った工事を消さないため)。書き込みが続くのでまとめて1回 */
 let stT=0;function stRe(e){if(e.storageArea!==localStorage||e.key!==null&&![LS,LS+'-cur',PJK].includes(e.key))return;clearTimeout(stT);stT=setTimeout(()=>{
   if(KP.on)kpClose();if(!$('dlg').hidden)close();multi=null;pend={};pendK='';conv=null;if(undo){undo=null;$('toast').hidden=true}
-  try{const o=JSON.parse(localStorage.getItem(LS));if(o&&typeof o==='object')S={...S,...o}}catch{}S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(p=>({...p,rows:rowsOk(p.rows)}));if(!S.opt)S.opt={pl:'',fr:''};
+  try{const o=JSON.parse(localStorage.getItem(LS));if(o&&typeof o==='object')S={...S,...o}}catch{}S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&typeof p==='object').map(plIn);if(!S.opt)S.opt={pl:'',fr:''};
   try{cur=localStorage.getItem(LS+'-cur')||null}catch{}pjLoad();start()},60)}
 async function boot(){if(!window.claude?.use){ // アーティファクト以外(GitHub Pages など): CSV は saveFile(名前を付けて保存/スマホは共有メニュー/ダウンロード)
   dl={save:({filename,data})=>saveFile(filename,data)};$('csv').hidden=false;local();cInit();return}
@@ -1993,7 +2126,7 @@ Object.assign(A,{ct:{'標準':W4,[FP]:W4,[SE]:[...W4,'シルバー'],[SF]:[...W4
  /* 1連のスイッチ1個＋シングルコンセント2個: 取付枠・プレート一体 */
  muF:1,mu:{'標準':{'M+2':'WTL371211WK/WTL371211HK//WTL371211BK'},[FP]:{'M+2':'WTA75124WK/WTA75124HK//WTA75124BK'},[SF]:{'M+2':s4('WTA85124')}},
  /* 透明の保護カバーは標準のプレート用。種類が簡易耐火のときは簡易耐火プレートのカバーだけ */
- cvt:(t,v)=>t==='標準'||t===FP&&v.i[0]==='f',bk1:['WN3020CW','WN3020H','','WN3020B']});
+ cvt:(t,v)=>t==='標準'||t===FP&&v.i[0]==='f',bk1:['WN3020CW','WN3020H','WN3020F','WN3020B']});
 A.frs[0].m={'2':'WTL150249W/WTL150249H/WTL150249F','2E':'WTL131249W/WTL131249H/WTL131249F','2ET':'WTL153249W/WTL153249H/WTL153249F','2EET':'WTL113249W/WTL113249H/WTL113249F','EET':'WTL113149W/WTL113149H/WTL113149F','2ELK':'WTL116249W/WTL116249H/WTL116249F','2 扉':'WTL135248W/WTL135248H/WTL135248F','2EET 扉':'WTL115249W/WTL115249H/WTL115249F','3':'WTL130349W/WTL130349H/WTL130349F','20A EET':'WTL193149W/WTL193149H/WTL193149F'};A.frs.push({...A.frs[0],n:'絶縁(コンセントも)',mx:1});
 Object.assign(O.p,{[FP]:pl('WNS6701 WNS6702 WNS6703 WNS6772 WNS6773 WNS6704 WNS6774 WNS6705 WNS6706 - - - - - WNS6709 -'),[NM]:NMP,[EX]:EXP});
 Object.assign(O,{ct:Object.fromEntries(O.types.map(t=>[t,O3])),plt:{[NM]:[],[EX]:MT},psx:{[NM]:['','','','','',''],[EX]:['S','S','S','S','Y','A']},nomir:[NM,EX],frs:[{n:'絶縁取付枠',c:'WTL3710K',s:['f'],nm:'絶縁取付枠'}],bk1:['WN3020MCW','WN3020MH','WN3020MB']});
@@ -2001,6 +2134,12 @@ SXNG.pa.k.push('3LK');SXNG.pa.r.push('3LK')}
 /* 特殊の一覧の見出し */
 SPGK.pa=[...SPG,['u','USBコンセント・100V/200V併用'],['p','カバープレート・2連接穴プレート']];SPGK.ps=[...SPG,['h','ロングハンドル・押釦セット(取付枠付)'],['u','USBコンセント'],['p','カバープレート・2連接穴・ミニプレート']];
 SPGK.xp=[['f','リファインシリーズ'],['t','仮設用(常設はメーカー非推奨)'],['k','引掛・L型'],['p','コーナープレート(柔らかい壁の柱ぎわ用)']];SPGK.xpb=[['o','防水コンセント(標準デザイン)']];
+/* 組合せの1マスの部品(BLK=ブランクチップ・EMP=スペース)の登録 */
+const BLKC=(()=>{const g=(a,f)=>Object.fromEntries(a.map(c=>[c,f(c)])),JB=c=>'JEC-BN-0 '+c;return{pf:{'ホワイト':'WN3020020','グレー':'WN3020H'},pc:{'ホワイト':'WN3020SW','ベージュ':'WN3020F'},pa:{'ホワイト':'WN3020CW','グレー':'WN3020H','ベージュ':'WN3020F','ブラック':'WN3020B'},ps:{'ホワイト':'WN3020MCW','グレー':'WN3020MH','ブラック':'WN3020MB'},
+ tw:{'ニューホワイト':'NDG4411(WW)','ベージュ':'NDG4411(CW)'},te:{'ニューホワイト':'NDG4411(WW)','ベージュ':'NDG4411(CW)'},jn:g(['PW','SG','SB'],JB),jj:g(['PW','BK','GY'],JB),jm:{...g(['PW','BK','GY'],JB),'チョコ':'JEC-BN-0-C'},ja:g(['GB','KW','CG'],c=>'JEC-BN-0-'+c),ml:{'ホワイト':'ML1552W'}}})();
+
+/* 「特殊」の一覧の先頭に出す(組合せを作っている間だけ。持ち主「ブランクチップは特殊に入れておいて良い」) */
+for(const k in BLKC){SPI[k]=SPI[k]||{};SPI[k][BLK]={i:BLK,g:'bk',n:'ブランクチップ',y:'BL',c:BLKC[k],md:'1個',oz:1,oc:1};SPI[k][EMP]={i:EMP,g:'bk',n:'スペース(他業者用・部品なし)',y:'SP',c:{},md:'1個',oz:1,oc:1};SPX[k]=[SPI[k][BLK],SPI[k][EMP],...(SPX[k]||[])]}
 render();boot();
 }
 </script><script id="ds-up">
