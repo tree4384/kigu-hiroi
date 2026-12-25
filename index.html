@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-48";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=48" data-col="kigu"></script>
+<script>window.APP_V="kigu-49";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=49" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してコピー・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -523,10 +523,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=48"></script>
-<script src="floor.js?v=48"></script>
-<script src="amx.js?v=48"></script>
-<script src="mkx.js?v=48"></script>
+<script src="spx.js?v=49"></script>
+<script src="floor.js?v=49"></script>
+<script src="amx.js?v=49"></script>
+<script src="mkx.js?v=49"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -584,7 +584,7 @@ function xfApply(){const T=$('tiles');if(!T.querySelector('.xf'))return;let all=
 /* 前の床用シリーズ(t5・t0)を選んだままの端末は、テラダ フロアコンセント(ft)に読みかえる */
 function flFix(){if(SER[S.sel.k]?.hide&&SER.ft)S.sel={k:'ft',t:'標準',c:'標準',m:''}}
 function spList(cnt){const sel=S.sel;if(XF.s!==sel.k){XF.s=sel.k;XF.q=XF.k=XF.a='';XO.clear()}const L=(SPX[sel.k]||[]).filter(x=>multi?x.g==='bk'||!SPI[sel.k]?.[BLK]?.c[sel.c]||x.c[sel.c]!==blCd(sel.k,sel.t,sel.c):x.g!=='bk'),flo=ser(sel.k).f==='floor',big=L.length>40,fk=L.some(x=>x.f)||(XF.k=XF.a='',0),seg=(k,o)=>`<div class="seg xfs">${o.map(([a,b])=>`<button data-${k}="${a}" aria-pressed="${XF[k[1]]===a}">${b}</button>`).join('')}</div>`;
-  return '<p class="tilh" style="margin:8px 2px 0">'+(multi?'タップで組合せに追加します'+(ser(sel.k).gp?'':'。1連占有の器具は単独の連になります'):'写真・名称をタップで拡大写真・品番・注意事項を表示。右欄に数量を入力し「拾い出しに追加」をタップしてください')+'</p>'+(big?`<div class="xf"><input id="xfq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="${flo?'品番・名称(例: '+(sel.k==='fp'?'DU1100':'TFB502')+')':fk?'品番・定格で検索(例: 3220、L6-20)':sel.k==='tw'?'品番・名称で検索(例: WDG5310、丸形)':sel.k==='ml'?'品番・名称で検索(例: ML1287、医用)':'品番・名称で検索'}" aria-label="${flo?'品番・名称で検索':'品番・定格で検索'}" value="${esc(XF.q)}">${flo?seg('xk',[['','すべて'],['e','電源'],['t','弱電'],['b','その他']]):fk?seg('xk',[['','すべて'],['l','引掛形'],['s','平刃形'],...(L.some(x=>x.f==='z')?[['z','抜止形']]:[])])+seg('xa',[['','すべて'],['15','15A'],['20','20A'],['30','30A'],['50','50A〜']]):''}</div><p class="tilh xfe" hidden>該当する品番はありません。絞り込み条件を変更してください</p>`:'')+[['bk','ブランク・スペース'],...(SPGK[sel.k]||SPG)].map(([g,t])=>{const a=L.filter(x=>x.g===g);return a.length?`<div class="xgp"><h4 class="xg${flo&&big?' xgo':''}">${flo&&big?`<button data-xo="${g}" aria-expanded="false">`:''}<span>${t}</span><small>${a.length}種類</small>${flo&&big?'</button>':''}</h4>`+a.map(it=>{const y=it.i,cd=y===EMP?'品番なし(プレートの穴だけ空けておく)':ovr((y===BLK?partsR:spxParts)({...sel,s:[y]})[0]).code,ed=editY===y,n=cnt[y],f=phL(sel,y),th=f?(PHX[f.k]?`<img class="xt" data-px="${esc(f.k)}" alt="">`:`<img class="xt" src="ph/${encodeURIComponent(f.k)}.jpg" alt="" loading="lazy">`):`<span class="xt">${plt([y],sel.k)}</span>`;
+  return '<p class="tilh" style="margin:8px 2px 0">'+(multi?'タップで組合せに追加します'+(ser(sel.k).gp?'':'。1連占有の器具は単独の連になります'):'写真・名称をタップで拡大写真・品番・注意事項を表示。右欄に数量を入力し「拾い出しに追加」をタップしてください')+'</p>'+(big?`<div class="xf"><input id="xfq" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="${flo?'品番・名称(例: '+(sel.k==='fp'?'DU1100':'TFB502')+')':fk?'品番・定格で検索(例: 3220、L6-20)':sel.k==='tw'?'品番・名称で検索(例: WDG5310、丸形)':sel.k==='ml'?'品番・名称で検索(例: ML1287、医用)':'品番・名称で検索'}" aria-label="${flo?'品番・名称で検索':'品番・定格で検索'}" value="${esc(XF.q)}">${flo?seg('xk',[['','すべて'],['e','電源'],['t','弱電'],['b','その他']]):fk?seg('xk',[['','すべて'],['l','引掛形'],['s','平刃形'],...(L.some(x=>x.f==='z')?[['z','抜止形']]:[])])+seg('xa',[['','すべて'],['15','15A'],['20','20A'],['30','30A'],['50','50A〜']]):''}</div><p class="tilh xfe" hidden>該当する品番はありません。絞り込み条件を変更してください</p>`:'')+[['bk','ブランク・スペース'],...(SPGK[sel.k]||SPG)].map(([g,t])=>{const a=L.filter(x=>x.g===g);return a.length?`<div class="xgp"><h4 class="xg${flo&&big?' xgo':''}">${flo&&big?`<button data-xo="${g}" aria-expanded="false">`:''}<span>${t}</span><small>${a.length}種類</small>${flo&&big?'</button>':''}</h4>`+a.map(it=>{const y=it.i,cd=y===EMP?'品番なし':ovr((y===BLK?partsR:spxParts)({...sel,s:[y]})[0]).code,ed=editY===y,n=cnt[y],f=phL(sel,y),th=f?(PHX[f.k]?`<img class="xt" data-px="${esc(f.k)}" alt="">`:`<img class="xt" src="ph/${encodeURIComponent(f.k)}.jpg" alt="" loading="lazy">`):`<span class="xt">${plt([y],sel.k)}</span>`;
   const na=cd?'':String(CN[sel.c]||sel.c),cz=!multi||spZ(sel.k,y);
   return `<div class="xr${cd?'':' none na'}${ed?' ed':''}${multi?' m1':''}"${big?` data-xf="${it.f||''}|${it.a||''}|${esc(xfN([y,it.y,it.n,it.rt,it.io,t,it.sb,it.cl,...Object.keys(it.c||{}),...Object.values(it.c||{})].filter(Boolean).join(' ')))}"`:''}><button class="xn" ${multi?`data-y="${esc(y)}" aria-label="${esc(it.n)}を組合せに追加"${cd&&cz?'':' disabled'}`:`data-pv="${esc(y)}" aria-label="${esc(it.n)}の写真・品番・注意事項"`}>${th}<span class="xx"><b>${wb(it.y||t)}</b><span class="wd">${wb(it.n)}</span><small>${cd?esc(cd)+(cz?'':'　組合せ不可(単独で追加してください)')+(it.ed?'　'+it.ed+' 生産終了予定':'')+(f?.c?'　写真は'+esc(colName(f.c)):wb(phN(sel,y)))+(FLD.nt[y.slice(1)]?'　'+FLD.nt[y.slice(1)]:f&&flo&&PHF.has(f.k)?'　図(写真は未公開)':''):esc(na)+'には該当品なし'}</small></span></button>${multi?'':!cd?`<button class="tq" disabled aria-label="${esc(it.n)}は${esc(na)}には該当品なし">－</button>`:`<button class="tq${n?' has':''}" data-y="${esc(y)}" aria-label="${esc(it.n)}の数量 ${ed?esc(KP.v||'未入力'):n||0}">${ed?(KP.v?esc(KP.v):'<span class="ph">数量</span>'):n?n:'<span class="ph">数量</span>'}</button>`}</div>`}).join('')+'</div>':''}).join('')}
 /* NEMA規格(アメリカン電機。NEMA規格接続器一覧表 2025年7月22日現在): [名前, 黒の本体, 白の本体('' = 白なし)] */
@@ -853,8 +853,7 @@ function spParts(r,out){const o=r.o,s=ser(r.k),pi=out.findIndex(x=>x.slot[0]==='
 /* ブランク・スペースの扱い: 連の中がスイッチだけのとき、SWB にあるシリーズ(ワイドハンドル)は空きも「スイッチ1個分」と数えて専用のブランクチップを使う。ほかはコンセント1個分の穴として数える */
 const isBl=y=>y===BLK||y===EMP,kdOf=(k,y)=>isSp(y)?SPI[k]?.[y]?.oc||spE(k,y)?'c':'s':SYM[y]?.[1]==='s'?'s':'c',
  blAs=(k,a)=>SWB[k]&&a.some(y=>!isBl(y))&&a.every(y=>isBl(y)||kdOf(k,y)==='s')?'●':'1',blSub=(k,G)=>G.map(a=>a.some(isBl)?a.map(y=>isBl(y)?blAs(k,a):y):a),
- /* コンセントの穴用のブランクチップ。NK のシボ加工の器具には、同じシボ加工のもの */blCd=(k,t,c)=>k==='jn'&&/シボ/.test(t)?'JEC-BN-0NK '+c:SPI[k]?.[BLK]?.c[c]||'',
- blNote=(r,x)=>x.slot[0]==='p'&&r.s.includes(EMP)?{...x,name:x.name+'　※スペース'+r.s.filter(y=>y===EMP).length+'個分は空けたまま(他業者用)'}:x;
+ /* コンセントの穴用のブランクチップ。NK のシボ加工の器具には、同じシボ加工のもの */blCd=(k,t,c)=>k==='jn'&&/シボ/.test(t)?'JEC-BN-0NK '+c:SPI[k]?.[BLK]?.c[c]||'';
 /* 空きを 1(コンセント)か ●(スイッチ)に置きかえて枠・ハンドル・プレートを出し、置きかえた本体とハンドルを引いて、ブランクチップの品番を足す(スペースは本体なし。スペースだけの連は、標準の取付枠も数えない) */
 const FIRN={p:'　※簡易耐火プレートで使う場合は鋼製ボックスが必要',t:'　※簡易耐火プレートでの使用可否はメーカーに要確認'};
 function blParts(r){let i=0;const G=(r.g||[r.s.length]).map(n=>r.s.slice(i,i+=n)),D=blSub(r.k,G),C=[],fire=/簡易耐火/.test(r.t);let a=partsB({...r,s:D.flat(),o:'',ov:''});const g0=a.g,
@@ -866,7 +865,7 @@ function blParts(r){let i=0;const G=(r.g||[r.s.length]).map(n=>r.s.slice(i,i+=n)
     if(sw){cut(/^b:●(?=$|[:@])/,nb);const h=partsB({...r,s:Array(n).fill('●'),g:[n],o:'',ov:'',ps:''}).find(x=>x.slot[0]==='h')?.slot;cut({test:v=>v===h},nb)}else cut(/^b:1(?=$|[:@])/,nb);/* 標準の取付枠だけを引く(左の連の器具の専用の枠を引かない) */if(z.every(y=>y===EMP)&&!chG(j)&&!cut({test:(v,x)=>/^fc?(?=$|:)/.test(v)&&!x.fx},1))cut({test:(v,x)=>/^fs(?=$|:)/.test(v)&&!x.fx},1);
     for(const y of z)if(y===BLK){if(sw){const cd=SWB[r.k](r.t,r.c,n)||'',pn=r.k[0]==='p';add('q:'+BLK+':s'+n+(pn?'':':'+r.t)+':'+r.c,pn?'ブランクチップ(スイッチ用・'+(n===2?'ダブル':'トリプル')+')'+(fire?'　※簡易耐火プレートは耐火ブランクチップ(WT3029 など)が別途必要':''):'ブランクアダプタチップ(スイッチ用)',cd,!cd&&!pn?/サスト/.test(r.t)?r.t:'この個数':0)}
       else add('q:'+BLK+(/シボ/.test(r.t)?':NK':'')+':'+r.c,'ブランクチップ'+(fire?FIRN[r.k[0]]||'':''),blCd(r.k,r.t,r.c))}});
-  a=a.map(x=>blNote(r,x));const j=a.findIndex(x=>!/^(b|sw|q|h):/.test(x.slot));a.splice(j<0?a.length:j,0,...C);a.g=g0;return a}
+  const j=a.findIndex(x=>!/^(b|sw|q|h):/.test(x.slot));a.splice(j<0?a.length:j,0,...C);a.g=g0;return a}
 const partsB=r=>{if(ser(r.k).gp)return amParts(r);if(r.s.some(isBl))return blParts(r);if(r.s.some(isSp)){const z=r.s.length===1&&spZ(r.k,r.s[0]);return r.s.length===1&&z!==1&&z!==2?spxParts(r):spCombo(r)}const x=r.m&&RXok(r.k),o=x?xParts(r.k,r.s,r.g,r.c):psNote(r,parts(r.k,r.o&&r.pl!=='none'&&ser(r.k).t0?.[r.t]||r.t,r.c,r.s,grpOf(r),psCap(r)));return r.o&&!x&&r.pl!=='none'?spParts(r,o):o};
 const partsR=r=>{const a=rowOpt(r,partsB(r)),b=a.map(ovr);b.g=a.g;return b};
 /* 行ごとの変更(集計表の行の「プレート・取付枠」): r.pl = ''(器具と同じ色のプレート) | 'none'(プレートなし) | 色の名前、r.fr = ''(標準の取付枠) | 取付枠の種類の名前(SER[k].frs の n)。
@@ -964,7 +963,7 @@ function spCombo(r){const s=ser(r.k),gp=r.g||[r.s.length],out=[],px=[],pg=[],cp=
     const rm=a.filter(isSp).flatMap(y=>spPx(r.k,y)),fr=a.map(y=>SPI[r.k]?.[y]?.fr).find(Boolean),sx=a.map(y=>isSp(y)&&SPI[r.k]?.[y]?.sp).filter(Boolean),sf=sx.includes(s.fco)?s.fco:sx[0];/* 専用サポートが違う器具を同じ連に入れたとき(東芝の NDG1761 と NDG1923)は、並び順で品番が変わらないようシリーズの標準の枠にする。カタログ2025-2026でスイッチ器具はどちらの枠にも付く(WDG4303 はかしめ作業が必要) */
     out.push(...parts(r.k,r.t,r.c,q).map(x=>sf&&/^fc?$/.test(x.slot)&&x.st!=='u'?{...x,code:sf,fx:1,name:x.name.replace(/^ワンタッチ/,'')}:x).filter(x=>{if(x.slot[0]==='p'||x.slot[0]==='f'&&a.every(y=>y===EMP))return false;const j=rm.findIndex(y=>x.slot==='b:'+y||x.slot.startsWith('b:'+y+':'));if(j>=0){rm.splice(j,1);return false}return true}).map(x=>{if(!fr||x.slot!=='f')return x;const slot='f#'+fr[0],[cd,st]=code(r.k,slot,fr[1]);return{...x,slot,code:cd,st,name:fr[0]}}));
     if(w2){const B=s.bk1||[],bc=B[Math.max(0,s.cols.indexOf(r.c))]||'',[c2,s2]=code(r.k,'n:bk1:'+r.c,bc);out.push({k:r.k,slot:'n:bk1:'+r.c,name:'ブランクチップ(空きをふさぐ)',code:c2,st:s2,n:1,o:3,nc:c2?0:r.c})}}
-  out.push(...parts(r.k,r.t,r.c,px,pg.length>1||cp.some(Boolean)?pg:null,cp).filter(x=>x.slot[0]==='p'||x.bk).map(x=>spzQ(r,x)).map(x=>blNote(r,x)));out.g=pg.length;return s.cx?s.cx(r,out):out}
+  out.push(...parts(r.k,r.t,r.c,px,pg.length>1||cp.some(Boolean)?pg:null,cp).filter(x=>x.slot[0]==='p'||x.bk).map(x=>spzQ(r,x)));out.g=pg.length;return s.cx?s.cx(r,out):out}
 /* メーカーの品番詳細ページ(品番ごと。2026-12 に各社の形を実際に開いて確認)。分からないメーカーは null(リンクを出さない)
    パナソニック: 品番詳細(bh_cd・b_cd を付けると定格・色まで出る) / 東芝: 商品データベース / テラダ: 製品ページ(品番を小文字)
    アメリカン電機: 製品ID(型番から作れないため対応表 AMP。無い型番は検索) / 神保電器: 下の JSH・JCD・JPG(2026-12-19 全品番を開いて確認) */
@@ -1076,7 +1075,7 @@ function parts0(k,t,c,syms,gp,cap){
 /* 扉付の図面の記号は S(持ち主 2026-12-24)。中の目印は前からの「2 扉」「2EET 扉」のまま(保存した行・手入力の品番を壊さない)で、見せる記号だけ 2S・2EETS にする */
 const symT=y=>y.replace(/ ?扉(?=[:@]|$)/,'S'),lab=syms=>syms.map(y=>y[0]==='◇'?y.slice(1):y==='ET単'?'ET(単体)':symT(y)).join(' ＋ '),labT=(syms,gp)=>{if(!gp||gp.length<2)return lab(syms);let i=0;return gp.length+'連 '+gp.map(n=>lab(syms.slice(i,i+=n))).join(' ｜ ')};
 /* 組合せで使う1マスの部品: ブランクチップ(BLKC[シリーズ][色]の品番)と、他業者の器具のために空けておくスペース(部品なし。プレートの穴だけ数える) */
-SYM[BLK]=['ブランクチップ','x',1,1];SYM[EMP]=['スペース(他業者用・部品なし)','x',1,1];
+SYM[BLK]=['ブランクチップ','x',1,1];SYM[EMP]=['スペース','x',1,1];
 for(const y of ['_b','_e','_c'])Object.defineProperty(SYM,y,{value:['','c',1]});
 /* 名前に出す図面の記号(JIS C 0303): コンセントは丸に縦2本で壁側を塗る、床は下に三角、スイッチは●。読み上げ・コピー用の文字は .vh に残す */
 const SY=b=>`<svg class="sy" viewBox="0 0 30 30" aria-hidden="true">${b}</svg>`,SYO='fill="none" stroke="currentColor" stroke-width="2.2"',VH=t=>`<span class="vh">${t}</span>`,
@@ -1191,9 +1190,9 @@ function sTabs(list,all,at){const ks=[...new Set(list.map(x=>x.k))];return ks.ma
 $('sum').addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.sp)d.open?SPC.delete(d.dataset.sp):SPC.add(d.dataset.sp)},true);
 const makers=l=>[...new Set(l.map(x=>ser(x.k).m))],plName=p=>p.name||'使用場所'+(S.places.indexOf(p)+1);
 /* 集計用: 該当品なし(品番が空で nc がある部品。本体・プレートなど。例 絶縁取付枠付のため鍵付プレートに使えない器具)は品目に数えない */
-/* 同じ品番をまとめたとき、行ごとに違う注(※スペース・※空き)は「一部」と書きかえる */
-const NTE=/　※(?:スペース\d+個分は空けたまま\(他業者用\)|空き\d+個分はブランクチップ\(別途\)でふさぎます|一部は空きあり\(ブランクチップは別途\)|一部にスペースあり\(他業者用\))/g,
- mrgN=(y,x)=>{if(y.name===x.name)return;const a=y.name+x.name,b=y.name.replace(NTE,'');if(a.replace(NTE,'')===a)return;y.name=b+(/空き\d|空きあり/.test(a)?'　※一部は空きあり(ブランクチップは別途)':'')+(/※スペース\d|にスペースあり/.test(a)?'　※一部にスペースあり(他業者用)':'')};
+/* 同じ品番をまとめたとき、行ごとに違う注(※空き)は「一部」と書きかえる */
+const NTE=/　※(?:空き\d+個分はブランクチップ\(別途\)でふさぎます|一部は空きあり\(ブランクチップは別途\))/g,
+ mrgN=(y,x)=>{if(y.name===x.name)return;const a=y.name+x.name,b=y.name.replace(NTE,'');if(a.replace(NTE,'')===a)return;y.name=b+(/空き\d|空きあり/.test(a)?'　※一部は空きあり(ブランクチップは別途)':'')};
 const mergeS=rows=>merge(rows).filter(x=>x.code||!x.nc);
 function merge(rows){const m=new Map();rows.forEach(r=>{const p=S.places.find(q=>q.rows.includes(r));partsR(r).forEach(x=>{const id=ser(x.k).m+'|'+(x.code||x.k+x.slot),y=m.get(id)||m.set(id,{...x,n:0,at:new Map(),rid:r.id}).get(id);mrgN(y,x);y.n+=x.n*r.n;const a=p?plName(p):'';y.at.set(a,(y.at.get(a)||0)+x.n*r.n)})});const K=[...Object.keys(SER),...allSer()];return [...m.values()].sort((a,b)=>K.indexOf(a.k)-K.indexOf(b.k)||a.o-b.o)}
 /* 器具の正面の絵(メーカーの姿図をもとに): u=口の種類 n普通 g接地 k抜け止め K抜け止め接地 t20A125V接地 h250V15A接地 l20A250V接地(250Vは口が左に縦2つ・接地は右) G・T・H=アメリカン電機の 5-15・5-20・6-15(接地が上)、t=アースターミナル、s=小さい器具、d=扉 */
@@ -2139,7 +2138,7 @@ const BLKC=(()=>{const g=(a,f)=>Object.fromEntries(a.map(c=>[c,f(c)])),JB=c=>'JE
  tw:{'ニューホワイト':'NDG4411(WW)','ベージュ':'NDG4411(CW)'},te:{'ニューホワイト':'NDG4411(WW)','ベージュ':'NDG4411(CW)'},jn:g(['PW','SG','SB'],JB),jj:g(['PW','BK','GY'],JB),jm:{...g(['PW','BK','GY'],JB),'チョコ':'JEC-BN-0-C'},ja:g(['GB','KW','CG'],c=>'JEC-BN-0-'+c),ml:{'ホワイト':'ML1552W'}}})();
 
 /* 「特殊」の一覧の先頭に出す(組合せを作っている間だけ。持ち主「ブランクチップは特殊に入れておいて良い」) */
-for(const k in BLKC){SPI[k]=SPI[k]||{};SPI[k][BLK]={i:BLK,g:'bk',n:'ブランクチップ',y:'BL',c:BLKC[k],md:'1個',oz:1,oc:1};SPI[k][EMP]={i:EMP,g:'bk',n:'スペース(他業者用・部品なし)',y:'SP',c:{},md:'1個',oz:1,oc:1};SPX[k]=[SPI[k][BLK],SPI[k][EMP],...(SPX[k]||[])]}
+for(const k in BLKC){SPI[k]=SPI[k]||{};SPI[k][BLK]={i:BLK,g:'bk',n:'ブランクチップ',y:'BL',c:BLKC[k],md:'1個',oz:1,oc:1};SPI[k][EMP]={i:EMP,g:'bk',n:'スペース',y:'SP',c:{},md:'1個',oz:1,oc:1};SPX[k]=[SPI[k][BLK],SPI[k][EMP],...(SPX[k]||[])]}
 render();boot();
 }
 </script><script id="ds-up">
