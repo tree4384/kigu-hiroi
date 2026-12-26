@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-63";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=63" data-col="kigu"></script>
+<script>window.APP_V="kigu-64";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=64" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してPDF・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -143,8 +143,8 @@ header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{w
 <section id="vPick" hidden>
 <style>
 .chips{position:relative;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:8px;border-bottom:1px solid var(--line);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);font-weight:600;max-width:15em}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip i{font-style:normal;font-size:13px;min-width:22px;text-align:center;border-radius:11px;padding:1px 6px;background:var(--fill);color:var(--sub)}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}.chip[aria-pressed=true] i{background:color-mix(in srgb,var(--on) 22%,transparent);color:inherit}.chip.add{color:var(--acc);position:sticky;right:0;z-index:1;background:var(--card);box-shadow:-12px 0 10px -6px var(--card),8px 0 0 var(--card)}
+.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);font-weight:600;max-width:15em}.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}.chip.add{color:var(--acc);position:sticky;right:0;z-index:1;background:var(--card);box-shadow:-12px 0 10px -6px var(--card),8px 0 0 var(--card)}
 #pick{display:grid;gap:12px}@media(min-width:860px){#pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .sel{display:flex;align-items:center;gap:8px}.sel>span{flex:1}.sel::after,.more::after{content:"";width:8px;height:8px;border:solid var(--acc);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
 </style>
@@ -278,7 +278,7 @@ nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background
 
 .box:has(.whs){max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}.whp{display:flex;gap:8px;align-items:center;margin:0 0 8px;padding:6px 8px;border-radius:10px;background:var(--bg)}.whp .fcs svg.pl{height:34px;width:calc(34px*var(--a))}.whp .phl{flex:1;min-width:0;margin:0;max-height:96px;overflow-y:auto}.whp .phl div{padding:2px 0;gap:8px}.whp .phl div:first-child{border-top:0}.whp .phl b{font-size:13px}.whp .phl span{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whp>p{margin:0;font-size:12px;color:var(--sub)}
 /* はみ出し対策(2026-12-18 総点検 r4/tover.js): 使用場所タブの数量・行の数量欄(5桁)・行の見出し・写真の画面の長い品番・ホイールの予定(数量まで見せる)・集計の数字カード(5桁)・お知らせ(長い工事名) */
-.chip i{flex:none}.step input{width:56px}.li .top>div:not(.fcs):not(.step){min-width:0}.li h3{overflow-wrap:anywhere}
+.step input{width:56px}.li .top>div:not(.fcs):not(.step){min-width:0}.li h3{overflow-wrap:anywhere}
 .phl div,.phl button{flex-wrap:wrap;row-gap:0}.phl span{flex:1 1 8em}.whp .phl span{white-space:normal;overflow:visible;text-overflow:clip}
 .nums b{overflow-wrap:anywhere}.toast span{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere;padding:6px 0}
 @media (max-width:380px){.nums div{padding:10px 8px}.nums b{font-size:25px}.step button{width:38px}.step input{width:52px;font-size:16.5px}}
@@ -337,7 +337,6 @@ header :focus-visible{outline-color:#fff}
 /* 使用場所: 帯のすぐ下の1段。今の場所はアプリの色で塗る */
 .chips{gap:6px;padding:8px 14px;border-bottom:1px solid var(--grid)}
 .chip{padding:0 12px;border-radius:5px;border:0;background:var(--fill);font-weight:700}
-.chip i{font-size:13px;font-weight:700;background:rgba(15,23,29,.1);color:inherit;border-radius:4px}
 .chip.add{border:1.5px solid var(--inl);font-weight:800;box-shadow:-6px 0 0 var(--card),16px 0 0 var(--card)}
 /* 表の「編集」: 部品ごとの数量(右の − 数 ＋ は、行の数量と同じ縦の線にそろえる) */
 .pte{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line)}.pte .prt{flex:1 1 0;min-width:0;border:0}.li .pte .prt{border:0}.pte .prt em{display:none}.pte .step button{background:none;border:1.5px solid var(--inl);border-radius:6px;font-weight:700}.pte .step button:disabled{opacity:.35}
@@ -624,10 +623,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=63"></script>
-<script src="floor.js?v=63"></script>
-<script src="amx.js?v=63"></script>
-<script src="mkx.js?v=63"></script>
+<script src="spx.js?v=64"></script>
+<script src="floor.js?v=64"></script>
+<script src="amx.js?v=64"></script>
+<script src="mkx.js?v=64"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1284,8 +1283,8 @@ const imTk=T=>{const M=new Map();if(imW===innerWidth)T.querySelectorAll('img').f
 const draw={
 pick(){
   flFix();
-  const p=P(),s=ser(S.sel.k),chips=S.places.map((q,i)=>`<button class="chip" data-pl="${q.id}" aria-pressed="${q.id===cur}"${q.id===cur?' aria-haspopup="dialog"':''}><span>${esc(q.name||'使用場所'+(i+1))}</span><i>${q.rows.reduce((a,r)=>a+r.n,0)}</i>${q.id===cur?PEN:''}</button>`).join('');
-  $('chips').innerHTML=(chips||'<button class="chip" data-pl="-" aria-pressed="true" aria-haspopup="dialog"><span>使用場所1</span><i>0</i>'+PEN+'</button>')+'<button class="chip add" data-pl="+" aria-haspopup="dialog">＋ 追加</button>';{const m=chipCur===undefined?1:chipCur!==cur?2:0;chipCur=cur;requestAnimationFrame(()=>chipC(m))}
+  const p=P(),s=ser(S.sel.k),chips=S.places.map((q,i)=>`<button class="chip" data-pl="${q.id}" aria-pressed="${q.id===cur}"${q.id===cur?' aria-haspopup="dialog"':''}><span>${esc(q.name||'使用場所'+(i+1))}</span>${q.id===cur?PEN:''}</button>`).join('');
+  $('chips').innerHTML=(chips||'<button class="chip" data-pl="-" aria-pressed="true" aria-haspopup="dialog"><span>使用場所1</span>'+PEN+'</button>')+'<button class="chip add" data-pl="+" aria-haspopup="dialog">＋ 追加</button>';{const m=chipCur===undefined?1:chipCur!==cur?2:0;chipCur=cur;requestAnimationFrame(()=>chipC(m))}
   $('serTx').innerHTML=ser1H(S.sel);$('serBtn').setAttribute('aria-label','メーカー・シリーズ '+$('serTx').textContent);serFit($('serTx'));$('colRow').innerHTML=colChips(colsOf(S.sel.k,S.sel.t),S.sel.c);const fl=!RXok(S.sel.k);$('mtSeg').hidden=false;$('mtSeg').innerHTML=Object.entries(MDN).filter(([a])=>a!=='f'||allSer().some(k=>mdOf(k)==='f')).map(([a,b])=>`<button data-mt="${a}" aria-pressed="${mdOf(S.sel.k)===a}">${b}</button>`).join('');
   const pc=ptOK()?plcOf(S.sel.k,S.sel.t):[],fs=frsOf(S.sel.k),op=S.opt||(S.opt={pl:'',fr:''}),opl=pc.includes(op.pl)&&op.pl!==pl0c(S.sel.k,S.sel.c,S.sel.t)?op.pl:'',ofr=fs.some(f=>f.n===op.fr)?op.fr:'',sg=(t,k,L,v)=>`<div class="ptrow"><small>${t}</small><div class="seg">${L.map(([a,b])=>`<button data-${k}="${esc(a)}" aria-pressed="${v===a}">${esc(b)}</button>`).join('')}</div></div>`;
   /* 拾い出し画面ではプレート・取付枠を選ばない(持ち主 2026-12-18: 集計表の行で変更する)。拾うときは標準・器具と同色・標準の取付枠 */
