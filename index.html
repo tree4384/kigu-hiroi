@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-65";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=65" data-col="kigu"></script>
+<script>window.APP_V="kigu-66";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=66" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してPDF・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -446,7 +446,7 @@ nav button[aria-current=page]::after{content:"";position:absolute;top:-1px;left:
 .kph b{font-size:28px;font-weight:800;flex:none}.kph>span b{font-size:inherit;line-height:inherit;font-weight:700;color:var(--ink)}
 .kpg button{border-radius:5px;border:1.5px solid var(--inl);font-size:22px;font-weight:600}
 .kpr button{border-radius:5px;border:1.5px solid var(--inl);font-weight:800}
-.toast{bottom:calc(80px + env(safe-area-inset-bottom));border-radius:6px}
+.toast{bottom:calc(80px + env(safe-area-inset-bottom));border-radius:6px}.toast.out{opacity:0;transition:opacity .5s ease-in}
 /* 拾った行 */
 .li{padding:12px 14px;border-top:1px solid var(--grid)}
 .li h3{font-weight:800}
@@ -481,7 +481,8 @@ h2{font-weight:800}
 .box:has(>.plf){display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;align-items:center}.box:has(>.plf){scroll-padding-bottom:66px}.box:has(>.plf)>*{grid-column:1/-1}.box:has(>.plf)>.whs{grid-column:1}.box:has(>.plf)>.plf{grid-column:2}.box:has(>.plf)>.row{margin-top:4px}
 .dlg[style*="height"] .box:has(>.plf){max-height:100%}.box:has(>.plf)>.row .btn{padding:0 4px;min-width:0}.pl2{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}.pl2 small{max-width:100%;font-size:11.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .box #paD,.box #paY{color:var(--ng);font-weight:700}.cvh span{display:inline-block}.cva{margin:0 2px;display:grid;gap:2px;font-size:14px;line-height:1.5}.cva b{color:var(--ink)}.box h2.plq{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
-/* 長い名前のタブも、「＋ 追加」にかくれずに えんぴつ まで見える幅に */.chip{max-width:min(15em,calc(100vw - 134px))}
+/* 使用場所のタブの左右の ‹ ›(計算アプリと同じ) */#chips .nb{flex:none;display:grid;place-items:center;width:40px;height:44px;position:sticky;left:0;z-index:1;border-radius:5px;background:var(--fill);color:var(--ink)}/* 下を通るタブを、ボタンの角・すき間・端の余白でもかくす */#chips .nb::before,#chips .chip.add::before{content:'';position:absolute;z-index:-1;inset:-8px -6px -8px -16px;background:var(--card)}#chips .nb::after{content:'';position:absolute;z-index:-1;inset:0;border-radius:5px;background:var(--fill)}#chips .nb svg{width:18px;height:18px}#chips .nb:disabled{cursor:default}#chips .nb:disabled svg{opacity:.3}#chips .nb:last-child{left:auto;right:0;margin-left:auto}#chips .nb:last-child::before{inset:-8px -16px -8px -6px}#chips .chip.add{right:46px;box-shadow:none;border:0;padding-inline:13px}#chips .chip.add::before{inset:-8px -6px}#chips .chip.add::after{content:'';position:absolute;z-index:-1;inset:0;box-sizing:border-box;border:1.5px solid var(--inl);border-radius:5px}
+/* 長い名前のタブも、「＋ 追加」にかくれずに えんぴつ まで見える幅に */.chip{max-width:min(15em,calc(100vw - 208px))}@media (max-width:359px){#chips{gap:4px}#chips .nb{width:32px}#chips .chip{padding-inline:9px;max-width:calc(100vw - 178px)}#chips .chip.add{right:36px;padding-inline:8px}#chips .nb::before{right:-4px}#chips .nb:last-child::before{right:-16px;left:-4px}#chips .chip.add::before{inset-inline:-4px}}
 @media (max-width:359px){.box:has(>.plf){grid-template-columns:88px minmax(0,1fr);column-gap:8px}.box:has(>.plf)>.row{gap:6px}.box:has(>.plf)>.row .btn{font-size:15px}}
 /* 真ん中の知らせ(flash) */
 #flh{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;pointer-events:none}#flh:empty{display:none}#flh>span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:128px;padding:16px 20px 15px;border-radius:14px;background:light-dark(rgba(16,24,30,.78),rgba(226,236,240,.88));color:light-dark(#fff,#0c1a20);will-change:opacity,transform}#flh b{font-size:15.5px;font-weight:700;line-height:1.3;white-space:nowrap}
@@ -623,10 +624,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=65"></script>
-<script src="floor.js?v=65"></script>
-<script src="amx.js?v=65"></script>
-<script src="mkx.js?v=65"></script>
+<script src="spx.js?v=66"></script>
+<script src="floor.js?v=66"></script>
+<script src="amx.js?v=66"></script>
+<script src="mkx.js?v=66"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1130,7 +1131,8 @@ function cvAsk(all){const [a,b]=convN(),n=all?b:a,j0=JSON.stringify([S.sel,conv,
   $('cvY').onclick=()=>{close();/* 画面を出している間に、ほかの端末からの受け取りで中身が変わったら、変えない(帯から選び直す) */if(!conv||JSON.stringify([S.sel,conv,convN()[all?1:0]])!==j0)return render();doConv(all?S.places:[P()].filter(Boolean));flash('変更しました')};$('box').querySelector('[data-no]').focus({preventScroll:true})}
 function doConv(ps){let bk=0,hk=0,hn='';for(const p of ps){let ch=0;for(const r of [...p.rows])if(cvOK(r)){const vn=spPick(r)?.v.n,h0=hdV(r)?.n;Object.assign(r,{k:S.sel.k,t:S.sel.t,c:S.sel.c,m:S.sel.m||''});bk+=cvFix(r,vn);if(h0&&!r.hd){hk++;hn=h0}const o=p.rows.find(q=>q!==r&&same(q,r)&&q.s.join()===r.s.join()&&(q.g||[]).join()===(r.g||[]).join()&&['o','ov','pl','fr','ps','hd'].every(a=>(q[a]||'')===(r[a]||''))&&nmK(q)===nmK(r)&&dqS(q)===dqS(r));if(o){adR(o,r);p.rows.splice(p.rows.indexOf(r),1)}ch=1}if(ch)savePl(p)}conv=null;
   const ms=[bk&&'保護カバーの設定がないシリーズのため、'+bk+'行を標準のプレートにしました',hk&&'「'+hn+'」を選択できないため、'+hk+'行を標準にしました'].filter(Boolean);if(ms.length)toast(ms.join('。'));render()}
-function gone(p,r,i,L){if(multi)multi.done='';undo={pid:p.id,r:{...r},i,L};$('toastT').textContent='「'+lab(r.s)+'」を削除しました';$('undoB').hidden=false;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>{$('toast').hidden=true;undo=null},6000)}
+/* 下の知らせを ms だけ出し、0.5秒で薄くして消す。薄くなっている間も「元に戻す」は押せる */const toT=(ms,f)=>{const t=$('toast');t.classList.remove('out');clearTimeout(ut);ut=setTimeout(()=>{t.classList.add('out');ut=setTimeout(()=>{t.hidden=true;t.classList.remove('out');f()},500)},ms)};
+function gone(p,r,i,L){if(multi)multi.done='';undo={pid:p.id,r:{...r},i,L};$('toastT').textContent='「'+lab(r.s)+'」を削除しました';$('undoB').hidden=false;$('toast').hidden=false;toT(2500,()=>{undo=null})}
 const lnk=k=>{const s=ser(k);return [[CATURL[k],s.n+(/\.pdf#page=/.test(CATURL[k]||'')?'のカタログ掲載頁(PDF)':/pdf(\.html)?$/.test(CATURL[k]||'')?'のカタログ(PDF)':/esctlg|cextension|dbook/.test(CATURL[k]||'')?'のカタログページ':'の商品ページ')],[MKC[s.m],s.m+'の電子カタログ']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${wb(t)}<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 2.5H9.5V7.5M9.5 2.5L3 9"/></svg></a>`).join('')};
 
 /* ---- 状態と保存 ---- */
@@ -1284,7 +1286,8 @@ const draw={
 pick(){
   flFix();
   const p=P(),s=ser(S.sel.k),chips=S.places.map((q,i)=>`<button class="chip" data-pl="${q.id}" aria-pressed="${q.id===cur}"${q.id===cur?' aria-haspopup="dialog"':''}><span>${esc(q.name||'使用場所'+(i+1))}</span>${q.id===cur?PEN:''}</button>`).join('');
-  $('chips').innerHTML=(chips||'<button class="chip" data-pl="-" aria-pressed="true" aria-haspopup="dialog"><span>使用場所1</span>'+PEN+'</button>')+'<button class="chip add" data-pl="+" aria-haspopup="dialog">＋ 追加</button>';{const m=chipCur===undefined?1:chipCur!==cur?2:0;chipCur=cur;requestAnimationFrame(()=>chipC(m))}
+  const pn=S.places.findIndex(q=>q.id===cur),nb=(d,l,o,x)=>`<button class="nb" data-pn="${d}" aria-label="${l}"${o?' disabled':''}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${x}"/></svg></button>`;
+  $('chips').innerHTML=nb(-1,'前の使用場所',pn<1,'M12 5l-5 5 5 5')+(chips||'<button class="chip" data-pl="-" aria-pressed="true" aria-haspopup="dialog"><span>使用場所1</span>'+PEN+'</button>')+'<button class="chip add" data-pl="+" aria-haspopup="dialog">＋ 追加</button>'+nb(1,'次の使用場所',pn<0||pn>=S.places.length-1,'M8 5l5 5-5 5');{const m=chipCur===undefined?1:chipCur!==cur?2:0;chipCur=cur;requestAnimationFrame(()=>chipC(m))}
   $('serTx').innerHTML=ser1H(S.sel);$('serBtn').setAttribute('aria-label','メーカー・シリーズ '+$('serTx').textContent);serFit($('serTx'));$('colRow').innerHTML=colChips(colsOf(S.sel.k,S.sel.t),S.sel.c);const fl=!RXok(S.sel.k);$('mtSeg').hidden=false;$('mtSeg').innerHTML=Object.entries(MDN).filter(([a])=>a!=='f'||allSer().some(k=>mdOf(k)==='f')).map(([a,b])=>`<button data-mt="${a}" aria-pressed="${mdOf(S.sel.k)===a}">${b}</button>`).join('');
   const pc=ptOK()?plcOf(S.sel.k,S.sel.t):[],fs=frsOf(S.sel.k),op=S.opt||(S.opt={pl:'',fr:''}),opl=pc.includes(op.pl)&&op.pl!==pl0c(S.sel.k,S.sel.c,S.sel.t)?op.pl:'',ofr=fs.some(f=>f.n===op.fr)?op.fr:'',sg=(t,k,L,v)=>`<div class="ptrow"><small>${t}</small><div class="seg">${L.map(([a,b])=>`<button data-${k}="${esc(a)}" aria-pressed="${v===a}">${esc(b)}</button>`).join('')}</div></div>`;
   /* 拾い出し画面ではプレート・取付枠を選ばない(持ち主 2026-12-18: 集計表の行で変更する)。拾うときは標準・器具と同色・標準の取付枠 */
@@ -1309,7 +1312,7 @@ pick(){
   $('rows').innerHTML=p?.rows.length?p.rows.map(r=>`<div class="li">${mx||noSer(r)?`<div class="lih">${serR(r)}${rowDel(r)}</div>`:''}<div class="top"><div class="fcs">${rowFc(r)}</div><div><h3>${labH(r.s,r.g,r.k)}${ptB(r.o)}${plB(r)}${r.dq&&ptG(r).some(g=>g.d)?' <small class="dfn" data-nph><span>組合せ数量に</span><wbr><span>差異あり</span></small>':RLE?' <small class="dfn" data-nph style="visibility:hidden" aria-hidden="true"><span>組合せ数量に</span><wbr><span>差異あり</span></small>':''}</h3>${r.s.length===1&&isSp(r.s[0])?`<div class="sub">${wb(SYM[r.s[0]][0])}</div>`:''}</div><div class="step">${mx||noSer(r)?'':rowDel(r)}<span class="qs"><button data-d="-1" data-r="${r.id}" aria-label="数量を減らす">−</button><input readonly inputmode="none" data-q="${r.id}"${r.n>99999?' class="xlg"':r.n>9999?' class="lg"':r.n>999?' class="md"':''} value="${r.n}" aria-label="${esc(lab(r.s))}の数量(タップで入力)"><button data-d="1" data-r="${r.id}" aria-label="数量を増やす">＋</button></span></div></div>${(()=>{const M=merge([r]),L={p:M.find(x=>x.slot[0]==='p'&&!x.bk),h:M.find(x=>hdA(r,[x]).length)};return M.map(x=>RLE&&(x.code||!x.nc)?prtE(x,r):prtH(x,r,L)).join('')+spNote(r)+rowBar(r,L)})()}</div>`).join(''):`<div class="empty">まだありません</div>`;imA();imB();$('lk1').innerHTML=lnk(S.sel.k);phxFill();rlDraw()},
 sum(){
   if(PDFP&&PDFP.sig!==pdSig())pdOff();const sy=sumKd==='sy',R=S.places.flatMap(p=>p.rows),all=mergeS(R),na=R.filter(r=>{try{return partsR(r).some(x=>!x.code&&x.nc)}catch(e){return false}}).length;
-  $('nums').innerHTML=[[S.places.filter(p=>p.rows.length).length,'使用場所'],[R.reduce((a,r)=>a+r.n,0),'箇所'],sy?[symS(R).length,'種類']:[all.length,'品目']].map(([a,b])=>`<div><small>${b}</small><b>${a}</b></div>`).join('');
+  $('nums').innerHTML=[[S.places.filter(p=>p.rows.length).length,'使用場所'],[R.reduce((a,r)=>a+r.n,0),'取付箇所'],sy?[symS(R).length,'種類']:[all.length,'品目']].map(([a,b])=>`<div><small>${b}</small><b>${a}</b></div>`).join('');
   const no=all.filter(x=>!x.code).length;$('sumNg').textContent=sy?'':[no?'品番未登録の部品が'+no+'件あります。タップして入力してください。':'',na?'該当品なしの部品が'+na+'行にあり、その部品は集計に入っていません。拾い出し表の行の「プレート・取付枠変更」で変更するか、行を削除して別の色・器具で追加してください。':''].join('');
   $('sumSeg').innerHTML=[['all','全体集計'],['pl','使用場所別']].map(([a,b])=>`<button data-c="${a}" aria-pressed="${sumBy===a}">${b}</button>`).join('');$('sumKs').innerHTML=[['cd','品番別'],['sy','シンボル別']].map(([a,b])=>`<button data-sk="${a}" aria-pressed="${sumKd===a}">${b}</button>`).join('');
   $('pdf').disabled=$('csv').disabled=$('hrOut').disabled=!R.length;
@@ -1337,8 +1340,8 @@ const rowOp=r=>{const o=optAv(r),ps=psOpts(r).length>1;return [ps?psLab(r):'',PT
  rowDel=r=>`<button class="mini ng rdel" data-rd="${r.id}" aria-label="${esc(lab(r.s))}を削除">削除</button>`,
  rowBar=(r,L={})=>{let f=null;if(opOK(r))try{f=frOf(r)}catch(e){}const b=RLE||!L.p?(RLE&&L.h?hdBt(r,L.h):'')+opBt(r):'';return b?`<div class="rop"><span class="rob2">${b}</span></div>`:f&&(f.a||!/^(金属枠|絶縁枠)/.test(f.t))&&f.t!=='－'?`<div class="rop"><small class="rfr">取付枠　${wb(f.t+(f.a?'('+(f.a==='付属'?(frP(r)?'プレート':'器具')+'に付属':f.a)+')':''))}</small></div>`:''};
 let chipCur;
-/* 使用場所のタブ: 選んだタブをまん中へ(右端の「＋ 追加」の分を除いた幅で)。m=1 読み込み時(すぐ)、2 切り替え・追加(なめらかに)、0 そのほか(見えていないときだけ) */
-function chipC(m){const c=$('chips'),b=c.querySelector('.chip[aria-pressed=true]');if(!b||c.scrollWidth<=c.clientWidth+1)return;const a=c.querySelector('.chip.add'),w=c.clientWidth-(a?a.offsetWidth+8:0),l=b.offsetLeft-c.scrollLeft;if(!m&&l>=0&&l+b.offsetWidth<=w)return;c.scrollTo({left:Math.max(0,b.offsetLeft-(w-b.offsetWidth)/2),behavior:m===2&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
+/* 使用場所のタブ: 選んだタブをまん中へ(左の ‹ と、右の「＋ 追加」› の分を除いた幅で)。m=1 読み込み時(すぐ)、2 切り替え・追加(なめらかに)、0 そのほか(見えていないときだけ) */
+function chipC(m){const c=$('chips'),b=c.querySelector('.chip[aria-pressed=true]');if(!b||c.scrollWidth<=c.clientWidth+1)return;const x=c.getBoundingClientRect().left,A=c.querySelector('.nb').getBoundingClientRect().right-x+4,Z=c.querySelector('.chip.add').getBoundingClientRect().left-x-4,l=b.offsetLeft-c.scrollLeft;if(!m&&l>=A&&l+b.offsetWidth<=Z)return;c.scrollTo({left:Math.max(0,b.offsetLeft-(A+Z-b.offsetWidth)/2),behavior:m===2&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
 /* 集計の表: シリーズ(k)ごとのカード → 種類(本体・ハンドル・取付枠・プレート・その他)ごとに小計 → 1行1品目。押したときの動き(data-ed・data-pp など)は prt と同じ */
 /* 部品の並び: 種類 → 器具は一覧と同じ順 → ハンドルは プレートの種類(メタリックなど)、標準・ネーム付、片切用・3路4路用・表示付、シングル・ダブル・トリプル → プレートは 種類(標準・簡易耐火…)、コンセント用・スイッチ用・組合せ用、連、個数 → 品番 */
 const hTy=x=>x.slot[0]==='h'?[...ser(x.k).types].sort((a,b)=>b.length-a.length).find(t=>x.slot.slice(2).startsWith(t))||'':'',OXM={},oxN=(k,y)=>{const s=ser(k),m=OXM[k]||(OXM[k]=new Map([...new Set([...STD,'床2E',...(s.f==='set'?Object.keys(s.ne||NEMA):[]),...[['bk'],...(SPGK[k]||SPG)].flatMap(([g])=>(SPX[k]||[]).filter(x=>x.g===g).map(x=>x.i))])].map((v,i)=>[v,i])));return m.get(y)??m.get(y.split(':')[0])??9999},
@@ -1357,7 +1360,7 @@ symS=rows=>{const m=new Map(),K=[...Object.keys(SER),...allSer()];rows.forEach(r
 /* 品名と、種類・色(選べるシリーズだけ) */syN=x=>[x.r.s.length===1?SYM[x.r.s[0]][0]:'',noSer(x.r)?'':serT(x.r)];
 function syTabs(list,at){return[...new Set(list.map(x=>x.h))].map(h=>{const l=list.filter(x=>x.h===h),s=ser(l[0].r.k);
 /* 種類・色が全部の行で同じなら、見出しに1回だけ書く */const T=new Set(l.map(x=>syN(x)[1])),t1=T.size<2?[...T][0]:'';
-  return `<div class="card sc sy2"><div class="sch"><b>${esc(s.m+' '+(noSer(l[0].r)?'シリーズなし':s.n))}${t1?` <small>${esc(t1)}</small>`:''}</b><span>${l.length}種類・${l.reduce((a,x)=>a+x.n,0)}箇所</span></div><table class="st"><thead><tr><th scope="col">シンボル</th><th scope="col" class="nm">品名</th><th scope="col" class="q">箇所</th></tr></thead>${SYK.map((k,i)=>{const g=l.filter(x=>x.i===i);if(!g.length)return '';
+  return `<div class="card sc sy2"><div class="sch"><b>${esc(s.m+' '+(noSer(l[0].r)?'シリーズなし':s.n))}${t1?` <small>${esc(t1)}</small>`:''}</b><span>${l.length}種類・${l.reduce((a,x)=>a+x.n,0)}箇所</span></div><table class="st"><thead><tr><th scope="col">シンボル</th><th scope="col" class="nm">品名</th><th scope="col" class="q">取付箇所</th></tr></thead>${SYK.map((k,i)=>{const g=l.filter(x=>x.i===i);if(!g.length)return '';
     return `<tbody><tr class="cg"><th scope="rowgroup">${k}</th><td class="nm"></td><td class="q">小計 ${g.reduce((a,x)=>a+x.n,0)}</td></tr>${g.map(x=>{const[a,b]=syN(x),w=at?[...x.at].map(([a,c])=>a+'：'+c).join('、'):'',nm=[a&&`<span class="wd">${wb(a)}</span>`,b&&!t1&&`<span class="wd">${wb(b)}</span>`,w&&`<span class="at">${esc(w)}</span>`].filter(Boolean).join('');
       return `<tr class="it"><td class="cd"><div class="syc"><div class="fcs">${rowFc(x.r)}</div><div><div class="syh">${labH(x.r.s,x.g,x.r.k)}${ptB(x.r.o)}${x.d?' <small class="dfn" data-nph><span>組合せ数量に</span><wbr><span>差異あり</span></small>':''}</div>${nm?`<small class="n2">${nm}</small>`:''}</div></div></td><td class="nm">${nm}</td><td class="q">${x.n}</td></tr>`}).join('')}</tbody>`}).join('')}</table></div>`}).join('')}
 function sTabs(list,all,at){const ks=[...new Set(list.map(x=>x.k))];return ks.map(k=>{const l=list.filter(x=>x.k===k),s=ser(k);
@@ -1483,7 +1486,7 @@ function rlMove(out,end){const w=$('rlw'),a=w.getBoundingClientRect(),f=$('rlf')
   w.style.transformOrigin=x+'px '+y+'px';const k=[{transform:'scale(.06)',opacity:.2,borderRadius:'50%'},{opacity:1,offset:.45},{transform:'none',opacity:1,borderRadius:'12px'}],o={duration:out?210:270,easing:out?'cubic-bezier(.5,0,.9,.5)':'cubic-bezier(.15,.8,.25,1)',direction:out?'reverse':'normal'};
   $('rls').animate([{opacity:0},{opacity:1}],{duration:o.duration,direction:o.direction});rlA=w.animate(k,o);if(end){let d=0;const g=()=>{if(!d){d=1;end()}};rlA.onfinish=g;rlA.oncancel=g;setTimeout(g,o.duration+80)}}
 /* マーク・×・外側を二重に押したとき、2回目が、同じ場所に出てきた「＋」やマークに当たらないようにする */
-const rlTap=e=>{if(e.detail){rlX=e.clientX;rlY=e.clientY;rlT=performance.now()}},rlTw=()=>{const e=window.event;if(e?.type==='click')rlTap(e)};document.addEventListener('click',e=>{if(e.detail&&performance.now()-rlT<450&&Math.hypot(e.clientX-rlX,e.clientY-rlY)<30){e.preventDefault();e.stopImmediatePropagation()}},true);
+let rlE=0;const rlTap=e=>{rlE=0;if(e.detail){rlX=e.clientX;rlY=e.clientY;rlT=performance.now()}},rlTw=()=>{const e=window.event;if(e?.type==='click')rlTap(e)};document.addEventListener('click',e=>{if(e.detail&&performance.now()-rlT<450&&Math.hypot(e.clientX-rlX,e.clientY-rlY)<30){if(rlE)rlT=performance.now();e.preventDefault();e.stopImmediatePropagation()}},true);
 function rlOpen(now){if(RLO||!ready||rlM.matches||view!=='pick')return;if(KP.on&&!now)kpDone();if(mxP)render();/* 前に開いたときの名前を残さない */rlDraw();rlS=chY();if(rlS!==scrollY)scrollTo(0,rlS);rlW=innerWidth;RLO=true;document.body.classList.add('rlo');$('rls').hidden=$('rlh').hidden=false;rlIn(true);const w=$('rlw');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','rlT');$('rows').scrollTop=0;$('rlT').focus({preventScroll:true});if(!now)rlMove()}
 function rlOff(){rlA=null;rlEd(false);document.body.classList.remove('rlo');$('rls').hidden=$('rlh').hidden=true;const w=$('rlw');w.style.transformOrigin='';w.style.pointerEvents='';for(const a of ['role','aria-modal','aria-labelledby'])w.removeAttribute(a);rlIn(false);/* 窓を開く前に見ていた位置へ。開いている間に向きを変えたときは戻さず、Chrome が覚えた基準だけ捨てさせる(縦に戻したときに飛ぶため) */if(innerWidth===rlW){if(scrollY!==rlS)scrollTo(0,rlS)}else requestAnimationFrame(()=>scrollBy(0,scrollY?-1:1))}
 function rlClose(now){if(!RLO)return;if(KP.on&&!now)kpDone();RLO=false;$('rlw').style.pointerEvents='none';const e=()=>{if(RLO)return;rlOff();if(!now){$('rlf').focus({preventScroll:true});if(!rmo())$('rlf').animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}};now?e():rlMove(1,e)}
@@ -1756,6 +1759,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.v){/* 数量の決定の二重タップが、下に出てくるタブに当たるのを防ぐ */if(KP.on)kpClose();else if(e.detail&&performance.now()-(KP.ct||-1e4)<400)return;
     /* 下のタブで行って戻ったら、見ていた位置から(持ち主「元々のページはスクロールして表示していた画面から始まる」)。使用場所やシリーズが変わっていたら一番上から。今の画面をもう一度押したら一番上へ */
     const v0=view;VY[v0]=[vyK(v0),chY()];chG=-1e4;view=d.v;if(view==='cat'&&catS!==vyK('pick'))catK=S.sel.k,catC=S.sel.c,catS=vyK('pick');render();const o=VY[view];scrollTo(0,v0!==view&&o&&o[0]===vyK(view)?o[1]:0);dkS()}
+  else if(d.pn){/* ‹ ›: となりの使用場所へ。タブを押したときと同じ(一番上へ戻る)。下を見ているときは、上へ戻ってバーが下へずれるので、二重タップの2回目が題名の帯のボタンに当たらないように */if(scrollY>=2){rlTap(e);rlE=1}const q=S.places[S.places.findIndex(q=>q.id===cur)+ +d.pn];if(!q)return;if(KP.on)kpDone();cur=q.id;plGo();if(!e.detail)requestAnimationFrame(()=>{const f=$('chips').querySelector(`[data-pn="${d.pn}"]`);(f?.disabled?$('chips').querySelector('[aria-pressed=true]'):f)?.focus({preventScroll:true})})}
   else if(d.pl){/* rlTap: 二重タップの2回目が、開いた画面の外側や、動いたとなりのタブに当たらないように */rlTap(e);if(KP.on)kpDone();if(d.pl==='+')plAdd();else if((d.pl==='-'||d.pl===cur)&&scrollY<2)plEdit();/* 下を見ているときに開いているタブを押すと、一番上へ戻るだけ */else{if(d.pl!=='-')cur=d.pl;plGo()}}
   else if('gn' in d){if(e.detail){enX=e.clientX;enY=e.clientY;enT=performance.now()+300}const y0=$('tiles').getBoundingClientRect().top,a=tlA();multi={g:[[]],cur:0,q:'1',msg:''};render();/* 一覧の途中を見ているときは、そのままの所で。一覧の頭が見えているときは、頭をタブのすぐ下へ */if(y0<chS()+12)tlB(a,y0);else trTop()}
   else if('ks' in d){const B=multi,[i,j]=d.ks.split('-').map(Number);if(sel1(B)&&B.cur===i&&B.si===j)uns(B);else{B.cur=i;B.si=j;B.ad=B.nw=0}B.msg='';render();if(!e.detail)document.querySelector(`#tray [data-ks="${d.ks}"]`)?.focus()}
@@ -1930,7 +1934,7 @@ function pjOpen(at){if(KP.on)kpDone();if(!PJ){pjName('工事名の変更',S.job,
 function pjDel(id){const L=pjAll(),i=L.findIndex(x=>x.id===id);if(i<0)return;const was=id===PJ.cur,e={...(was?{id,ord:L[i].ord,...pjOut()}:jc(PJ.list.find(x=>x.id===id)))};close();
   PJ.list=PJ.list.filter(x=>x.id!==id);cDel(id);let ph=null;
   if(was){const n=L[i+1]||L[i-1];if(n)pjGo(n.id,1);else{ph=uid();PJ.list.push({id:ph,ord:e.ord,fresh:1,job:'',places:[],sel:jc(S.sel),opt:{pl:'',fr:''},pc:null});pjGo(ph,1)}}else pjW();
-  flash('削除しました');undo={pj:{e,was,ph}};$('toastT').textContent='工事「'+pjNm(e.job)+'」を削除しました';$('undoB').hidden=false;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>{$('toast').hidden=true;undo=null},6000)}
+  flash('削除しました');undo={pj:{e,was,ph}};$('toastT').textContent='工事「'+pjNm(e.job)+'」を削除しました';$('undoB').hidden=false;$('toast').hidden=false;toT(5000,()=>{undo=null})}
 function pjUndo(u){if(PJ.list.some(x=>x.id===u.e.id))return;PJ.list.push(u.e);cMark(u.e.id);if(!u.was){pjW();render();return}
   const ph=u.ph&&PJ.cur===u.ph&&!S.job&&!S.places.length;if(ph){PJ.list=PJ.list.filter(x=>x.id!==u.ph);cDel(u.ph)}pjGo(u.e.id,ph)}
 /* ---- クラウド保存(2026-12-19。電圧降下・配管選定・区画貫通選定・施工写真台帳と同じ Firebase。fb-cloud.js data-col="kigu")
@@ -2035,7 +2039,7 @@ function cInit(){if(!cOk()||!PJ)return;if(cIniting)return cIniting;
 let flA=null;function flash(t){const d=$('flh');flA?.cancel();d.innerHTML='<span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><b>'+esc(t)+'</b></span>';
   const s=d.firstChild,m=!rmo();if(!s.animate)return void setTimeout(()=>{if(d.firstChild===s)d.innerHTML=''},700);
   const a=flA=s.animate([{opacity:0,transform:m?'scale(.94)':'none'},{opacity:1,transform:'none',offset:.1},{opacity:1,transform:'none',offset:.5,easing:'ease-in-out'},{opacity:0,transform:m?'scale(1.05)':'none'}],{duration:900,fill:'forwards'});a.onfinish=()=>{if(flA===a){flA=null;d.innerHTML=''}}}
-function toast(t){undo=null;$('toastT').textContent=t;$('undoB').hidden=true;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>{$('toast').hidden=true;$('undoB').hidden=false},4000)}
+function toast(t){undo=null;$('toastT').textContent=t;$('undoB').hidden=true;$('toast').hidden=false;toT(3500,()=>{$('undoB').hidden=false})}
 const blank=k=>!ser(k).st&&!Object.keys(S.cat[k]?.codes||{}).length,mkList=f=>makers(allSer().filter(f||(()=>1)).map(k=>({k}))).map(m=>[m,m]),seList=(m,f)=>allSer().filter(k=>ser(k).m===m&&(!f||f(k))).map(k=>[k,ser(k).n+(blank(k)?'(未)':'')]);
 if(window.ResizeObserver){const o=new ResizeObserver(()=>['serTx','catTx'].forEach(i=>serFit($(i))));['serBtn','catBtn'].forEach(i=>o.observe($(i)))}
 /* 色は、すぐ下の色のボタンで選ぶ(選択画面には出さない)。シリーズ・プレートを替えたら同じ色のまま。無いときは同じ系統の名前(ニューホワイト→ホワイト、黒→ブラック など)、それも無ければ先頭の色 */
@@ -2082,7 +2086,7 @@ function pdItems(){
   const d=new Date(),n=sy?symS(R).length:mergeS(R).length,md=(sy?'シンボル別':'品番別')+'・'+(sumBy==='all'?'全体集計':'使用場所別'),day=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),
    nc=sy?0:mergeS(R).filter(x=>!x.code).length,na=sy?0:R.filter(r=>{try{return partsR(r).some(x=>!x.code&&x.nc)}catch(e){return false}}).length;
   return{I,
-   top:`<div class="pd-h"><b>配線器具リスト</b><span>${md}　${day}</span></div>${S.job?`<div class="pd-j"><b>${wb(S.job)}</b></div>`:''}<div class="pd-n">${[['使用場所',P.length],['箇所',su(R)],[sy?'種類':'品目',n]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>${na?`<p class="pd-x">該当品なしの部品が${na}行にあり、その部品はこのリストに入っていません</p>`:''}`,
+   top:`<div class="pd-h"><b>配線器具リスト</b><span>${md}　${day}</span></div>${S.job?`<div class="pd-j"><b>${wb(S.job)}</b></div>`:''}<div class="pd-n">${[['使用場所',P.length],['取付箇所',su(R)],[sy?'種類':'品目',n]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>${na?`<p class="pd-x">該当品なしの部品が${na}行にあり、その部品はこのリストに入っていません</p>`:''}`,
    hd:`<div class="pd-t"><b>配線器具リスト</b><span>${wb(S.job||'')}</span></div>`}}
 /* ページの中身(DOM)を同じ位置でキャンバスに写す: 地の色・線・絵(svg)・文字。文字は1行ずつ、測った位置に書く */
 async function pdDraw(c,root,k,im){
@@ -2734,15 +2738,17 @@ function send(){
   if(r==='bad'){m.textContent='送信できませんでした。内容を確かめて、もう一度送信してください。';ls(KL,null);return}
   qAdd(it);done((navigator.onLine===false?'通信が回復したら自動で送信します。':'送信できませんでした。あとで自動で送信します。')+(it.noimg?'(スクショは大きすぎるため外しました)':''))
  }).catch(function(){fin();ls(KL,{t:Date.now(),h:''});qAdd(it);done('通信が回復したら自動で送信します。')})}
-/* 下に張り付くバー(position:fixed)があれば、ページの最後でバーに隠れないように下を空ける */
+/* 下に張り付くバー(position:fixed)があれば、ページの最後でバーに隠れないように下を空ける。
+   画面の上での位置(getBoundingClientRect・pageYOffset)では測らない: iPhone は一番下で行き過ぎて戻る間、位置がずれて見えるので、すき間が縮んで画面が揺れ、このボタンがバーの裏にかくれた(持ち主 2026-12-26)。動きに左右されない 高さ・bottom・ページの中の位置 で測る */
 var foot=null,fitR=0;
-function fit(){fitR=0;if(!foot||!foot.isConnected)return;var ih=window.innerHeight,iw=window.innerWidth,h=0;
+function fit(){fitR=0;if(!foot||!foot.isConnected)return;var ih=window.innerHeight,iw=window.innerWidth,h=0,y=foot.offsetHeight;
  var els=document.querySelectorAll('body>*,body>*>*');
  for(var i=0;i<els.length;i++){var el=els[i];if(el===foot||el.contains(foot)||el===dlg)continue;var cs=getComputedStyle(el);
-  if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;var r=el.getBoundingClientRect();
-  if(r.height>0&&r.width>=iw*0.5&&r.bottom>=ih-2&&r.top>ih*0.5)h=Math.max(h,ih-r.top)}
+  if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;var H=el.offsetHeight,b=parseFloat(cs.bottom);
+  if(H>0&&el.offsetWidth>=iw*0.5&&b<=2&&H+b<ih*0.5)h=Math.max(h,H+b)}
  var se=document.scrollingElement||document.documentElement,cur=parseFloat(foot.style.paddingBottom)||10;
- var below=se.scrollHeight-(foot.getBoundingClientRect().bottom+window.pageYOffset);
+ for(var o=foot;o;o=o.offsetParent)y+=o.offsetTop;
+ var below=se.scrollHeight-y;
  var pad=h?Math.max(10,Math.ceil(h+6-below)):10;
  if(Math.abs(pad-cur)>1)foot.style.paddingBottom=pad+'px'}
 function fitSoon(){if(!fitR)fitR=(window.requestAnimationFrame||setTimeout)(fit)}
