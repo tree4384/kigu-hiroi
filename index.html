@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-64";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=64" data-col="kigu"></script>
+<script>window.APP_V="kigu-65";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=65" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してPDF・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -233,16 +233,16 @@ h2{font-size:16px;font-weight:600;margin:6px 2px 8px}.empty{padding:22px 14px;te
 .pd-q{text-align:right;line-height:1.2;padding:1px 0}.pd-q b{display:block;white-space:nowrap;font-size:14px;line-height:1.2}.pd-q small{display:block;font-size:9.5px;color:var(--sub);white-space:nowrap}
 .pd-f{position:absolute;left:38px;right:38px;bottom:13px;text-align:right}.pd-f b{font-size:10.5px;color:#10181b}
 #pdfGo{width:100%;margin:0 0 12px}#cpMsg:empty{display:none}
-/* シンボル別の行 */.syc{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 0}.syc>div:last-child{min-width:0}.syc .fcs{min-width:24px;justify-content:center}.syh{font-size:17px;font-weight:800;line-height:1.3}.syh .sbt{margin-left:0}.st .syc .n2{margin:3px 0 0}.syh:has(>.dfn){word-spacing:4px}.syc .dfn{display:inline-block;vertical-align:1px;word-spacing:0;font-size:12px;font-weight:700;line-height:1.25;color:var(--ng)}.syc .dfn>span{white-space:nowrap}.sy2 .st td{vertical-align:middle}.sy2 .sch b small{display:inline-block;font-size:13px;font-weight:600}.sy2 .st .wd{display:inline-block;margin-right:.6em}.syc:has(.sbt) .fcs svg.pl{height:min(54px,calc(96px/var(--a)));width:min(calc(54px*var(--a)),96px)}
+/* シンボル別の行 */.syc{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0}.syc>div:last-child{min-width:0}.syc .fcs{min-width:24px;justify-content:center}.syh{font-size:17px;font-weight:800;line-height:1.3}.syh .sbt{margin-left:0}.st .syc .n2{margin:2px 0 0}.syh:has(>.dfn){word-spacing:4px}.syc .dfn{display:inline-block;vertical-align:1px;word-spacing:0;font-size:12px;font-weight:700;line-height:1.25;color:var(--ng)}.syc .dfn>span{white-space:nowrap}.sy2 .st td{vertical-align:middle}.sy2 .sch b small{display:inline-block;font-size:13px;font-weight:600}.sy2 .st .wd{display:inline-block;margin-right:.6em}.syc:has(.sbt) .fcs svg.pl{height:min(54px,calc(96px/var(--a)));width:min(calc(54px*var(--a)),96px)}
 #sumBtns{margin:4px 0 14px}#sumBtns .btn{flex:1}
 /* 集計の表: 1行1品目(品番・品名・数量)。シリーズ→種類でまとめて小計。狭い幅では品名を品番の下に出す */
-.sc{padding:0;overflow:hidden;container-type:inline-size}.sch{display:flex;align-items:baseline;gap:8px;padding:10px 12px 8px}.sch b{font-weight:650}.sch span{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}.sch span{flex:none}.sch b{min-width:0;overflow-wrap:anywhere}
-.st{width:100%;border-collapse:collapse;font-size:15px}.st th,.st td{padding:0 12px;text-align:left;vertical-align:baseline}.st thead th{font-size:12px;font-weight:500;color:var(--sub);padding-bottom:4px}
+.sc{padding:0;overflow:hidden;container-type:inline-size}.sch{display:flex;align-items:baseline;gap:8px;padding:7px 12px 2px;line-height:1.3}.sch b{font-weight:650}.sch span{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}.sch span{flex:none}.sch b{min-width:0;overflow-wrap:anywhere}
+.st{width:100%;border-collapse:collapse;font-size:15px}.st th,.st td{padding:0 12px;text-align:left;vertical-align:baseline}.st thead th{font-size:12px;font-weight:500;line-height:1.3;color:var(--sub);padding-bottom:3px}
 .st .cg th,.st .cg td{background:var(--fill);font-size:12.5px;font-weight:600;color:var(--sub);padding-top:5px;padding-bottom:5px}.st tr.it+tr.it td{border-top:1px solid var(--line)}
 .st .q{text-align:right;white-space:nowrap;width:1%;font-weight:600}.st .q small{display:block;font-size:11.5px;font-weight:400;color:var(--sub)}
-.st .cd button{display:block;min-height:44px;padding:9px 0;text-align:left;font-weight:600;overflow-wrap:anywhere}.st .cd button:disabled{cursor:default}.st .cd .no{color:var(--ng)}.st .cd .pi{position:static;display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-1px}.st .q2{color:var(--wa);font-weight:600}
-.st .nm{display:none;color:var(--sub);font-size:13.5px;line-height:1.4}.st .n2{display:block;font-size:12.5px;color:var(--sub);margin:-7px 0 8px;line-height:1.35}.st .at{display:block;font-size:12px;overflow-wrap:anywhere}
-@container (min-width:500px){.st .nm{display:table-cell;padding-top:11px;padding-bottom:9px}.st .n2{display:none}.st .cd{width:36%}}
+.st .cd{position:relative}.st .cd button{display:block;padding:5px 0 1px;line-height:1.25;text-align:left;font-weight:600;overflow-wrap:anywhere}.st .cd button::after{content:"";position:absolute;inset:0}.st .cd button:disabled{cursor:default}.st .cd .no{color:var(--ng)}.st .cd .pi{position:static;display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-1px}.st .q2{color:var(--wa);font-weight:600}
+.st .nm{display:none;color:var(--sub);font-size:13.5px;line-height:1.4}.st .n2{display:block;font-size:12.5px;color:var(--sub);margin:0 0 6px;line-height:1.3}.st .at{display:block;font-size:12px;overflow-wrap:anywhere}
+@container (min-width:500px){.st .nm{display:table-cell;padding-top:6px;padding-bottom:6px}.st .n2{display:none}.st thead .nm{padding-top:0;padding-bottom:3px}.st .cd{width:36%}.st .cd button{padding:7px 0}@media (pointer:coarse){.st .cd button{padding:10px 0}.st td.nm{padding-top:9px;padding-bottom:9px}}}
 #sum .sumh{grid-column:1/-1}#sum .dsec{margin-bottom:6px}#sum .dsec>.sc{margin-top:2px}
 .hrb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding:10px 12px}.hrb>span{flex:1 1 14em;font-size:13px;line-height:1.4;color:var(--sub)}.hrb>span b{font-size:15px;color:var(--ink);font-weight:600}.hrb .mini{flex:none}
 .box .row.wr{flex-wrap:wrap}.box .row.wr .btn{flex:1 1 auto}.hre{margin:6px 0 0;padding-left:1.3em;font-size:13px;color:var(--sub);max-height:9.5em;overflow:auto}
@@ -463,10 +463,10 @@ nav button[aria-current=page]::after{content:"";position:absolute;top:-1px;left:
 .nums b{font-size:22.4px;line-height:1.3;font-weight:800}
 .nums small{display:block;font-size:12px;font-weight:600}
 .sch b{font-size:17px;font-weight:800}
-.st .cg th,.st .cg td{background:none;border-top:2px solid var(--refl);color:var(--ink);font-weight:800;padding-top:8px}
+.st .cg th,.st .cg td{background:none;border-top:2px solid var(--refl);color:var(--ink);font-weight:800;line-height:1.3;padding-top:4px;padding-bottom:0}
 .st tr.it+tr.it td{border-top:1px solid var(--grid)}
 .st .cd button{font-size:16px;font-weight:700}
-.st .q{font-size:20px;font-weight:800}
+.st .q{font-size:20px;font-weight:800;line-height:1.2}
 .st .cg .q,.st thead .q{font-size:12.5px}
 .st .q small{font-size:11.5px;font-weight:400}
 h2{font-weight:800}
@@ -623,10 +623,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=64"></script>
-<script src="floor.js?v=64"></script>
-<script src="amx.js?v=64"></script>
-<script src="mkx.js?v=64"></script>
+<script src="spx.js?v=65"></script>
+<script src="floor.js?v=65"></script>
+<script src="amx.js?v=65"></script>
+<script src="mkx.js?v=65"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
