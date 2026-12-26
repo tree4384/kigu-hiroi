@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-57";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=57" data-col="kigu"></script>
+<script>window.APP_V="kigu-58";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=58" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してPDF・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -181,7 +181,7 @@ header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{w
 .tray{border:1px solid var(--acc);border-radius:10px;padding:10px;margin-top:10px}.tray p{margin:0 0 8px}.tray .syms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.tray .syms button{min-height:44px;padding:0 12px;background:var(--soft);border-radius:8px;font-weight:600}
 
 </style>
-<div class="seg" id="mtSeg" style="margin:0 0 8px"></div><button class="fld sel" id="serBtn"><b id="serTx"></b></button><div class="cols" id="colRow"></div><div class="ptrow" id="ptRow" hidden><small>プレート</small><div class="seg" id="ptSeg"></div></div><div id="bxRow"></div><div id="convBar"></div>
+<div class="seg" id="mtSeg" style="margin:0 0 8px"></div><button class="fld sel" id="serBtn"><b id="serTx"></b></button><div class="cols" id="colRow" role="group" aria-label="器具の色"></div><div class="ptrow" id="ptRow" hidden><small>プレート</small><div class="seg" id="ptSeg"></div></div><div id="bxRow"></div><div id="convBar"></div>
 <div id="symW"><p id="symS"></p><form class="row" id="symF" style="margin-top:8px"><label class="fld g"><small id="symLb">記号を入力</small><input id="symIn" autocomplete="off" autocapitalize="characters" enterkeyhint="done"></label><button class="btn">追加</button></form>
 <p class="msg" id="symMsg" role="alert" hidden></p></div>
 <div class="gsel" id="gsel"></div>
@@ -615,10 +615,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=57"></script>
-<script src="floor.js?v=57"></script>
-<script src="amx.js?v=57"></script>
-<script src="mkx.js?v=57"></script>
+<script src="spx.js?v=58"></script>
+<script src="floor.js?v=58"></script>
+<script src="amx.js?v=58"></script>
+<script src="mkx.js?v=58"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1944,7 +1944,9 @@ function cInit(){if(!cOk()||!PJ)return;if(cIniting)return cIniting;
 function toast(t){undo=null;$('toastT').textContent=t;$('undoB').hidden=true;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>{$('toast').hidden=true;$('undoB').hidden=false},4000)}
 const blank=k=>!ser(k).st&&!Object.keys(S.cat[k]?.codes||{}).length,mkList=f=>makers(allSer().filter(f||(()=>1)).map(k=>({k}))).map(m=>[m,m]),seList=(m,f)=>allSer().filter(k=>ser(k).m===m&&(!f||f(k))).map(k=>[k,ser(k).n+(blank(k)?'(未)':'')]);
 if(window.ResizeObserver){const o=new ResizeObserver(()=>['serTx','catTx'].forEach(i=>serFit($(i))));['serBtn','catBtn'].forEach(i=>o.observe($(i)))}
-$('serBtn').onclick=()=>{if(KP.on)kpDone();const md=mdOf(S.sel.k),x=!!md;wheel(MDN[md]+'のメーカー・シリーズ',x?['メーカー','シリーズ']:['メーカー','シリーズ','プレート','色'],x?[ser(S.sel.k).m,S.sel.k]:[ser(S.sel.k).m,S.sel.k,S.sel.t,S.sel.c],(i,V)=>i===2&&ser(V[1]).tn?Object.entries(ser(V[1]).tn):i===0?mkList(inMode):i===1?seList(V[0],inMode):(i===2?ser(V[1]).types:colsOf(V[1],V[2])).map(x=>[x,x]),V=>{const o=S.sel,s=ser(V[1]);S.sel={k:V[1],t:V[2]||s.types[0],c:V[3]||s.cols[0],m:o.m||''};conv=same(o,S.sel)?null:o;if(o.k!==S.sel.k||o.t!==S.sel.t)multi=null;editY=null;$('symMsg').hidden=true;saveMeta();render()})};
+/* 色は、すぐ下の色のボタンで選ぶ(選択画面には出さない)。シリーズ・プレートを替えたら同じ色のまま。無いときは同じ系統の名前(ニューホワイト→ホワイト、黒→ブラック など)、それも無ければ先頭の色 */
+const colB=c=>colName(c).replace(/^(ニュー|ピュア|ソリッド|ソフト)/,'').replace(/ [A-Z]+$/,'').replace(/^白$/,'ホワイト').replace(/^黒$/,'ブラック'),colKeep=(k,t,c)=>{const L=colsOf(k,t);return L.includes(c)?c:L.find(x=>colB(x)===colB(c))||L[0]};
+$('serBtn').onclick=()=>{if(KP.on)kpDone();const md=mdOf(S.sel.k),x=!!md;wheel(MDN[md]+'のメーカー・シリーズ',x?['メーカー','シリーズ']:['メーカー','シリーズ','プレート'],x?[ser(S.sel.k).m,S.sel.k]:[ser(S.sel.k).m,S.sel.k,S.sel.t],(i,V)=>i===2&&ser(V[1]).tn?Object.entries(ser(V[1]).tn):i===0?mkList(inMode):i===1?seList(V[0],inMode):ser(V[1]).types.map(x=>[x,x]),V=>{const o=S.sel,k=V[1],t=V[2]||(o.k===k?o.t:ser(k).types[0]);S.sel={k,t,c:colKeep(k,t,o.c),m:o.m||''};conv=same(o,S.sel)?null:o;if(o.k!==S.sel.k||o.t!==S.sel.t)multi=null;editY=null;$('symMsg').hidden=true;saveMeta();render()})};
 $('catBtn').onclick=()=>wheel('シリーズ',['メーカー','シリーズ'],[ser(catK).m,catK],(i,V)=>i===0?mkList():seList(V[0]),V=>{catK=V[1];render()});
 
 /* 出力 */
