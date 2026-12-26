@@ -8,8 +8,8 @@ const put=()=>{const d=t==='auto'?Q.matches:t==='dark';document.documentElement.
 put();Q.addEventListener?.('change',put);return{put,flip:()=>{t=(t==='auto'?Q.matches:t==='dark')?'light':'dark';try{localStorage.setItem(K,t)}catch{}put()}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>配線器具拾い</title>
-<script>window.APP_V="kigu-56";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
-<script src="fb-cloud.js?v=56" data-col="kigu"></script>
+<script>window.APP_V="kigu-57";/* この画面の版。sw.js の CACHE と同じ番号(tools/mksw.py が両方を1つ上げる) */</script>
+<script src="fb-cloud.js?v=57" data-col="kigu"></script>
 <meta name="claude:search" content="図面の記号(2E、2EET、●3など)をタップして数量を入力すると、選択したメーカー・シリーズのコンセント本体・取付枠・プレートの品番と数量を表示する配線器具の拾い出しアプリ。使用場所別に整理し、全体の注文リストを集計してPDF・CSV出力が可能。シリーズごとにメーカーの商品ページ・電子カタログへのリンク付き。埋込型・露出型(露出コンセント・露出スイッチ)とメーカー・シリーズを選択し、記号の右の欄をタップして画面の数字パッドで数量を入力。記号の絵をタップすると、メーカーのカタログ・商品ページの器具の写真と品番を表示(パナソニック・神保電器・東芝・明工社・アメリカン電機・テラダ)。集計・拾い出し済みのプレート・取付枠・ハンドルなどの部品も品番タップで写真を表示。色の切替、拾い出し済み器具の一括変更、削除した器具の復元にも対応。アイボリー地に白いカードのスマホ向け画面。材料拾い、電材リスト、積算。">
 <style>
 :root{color-scheme:light dark;--acc:light-dark(#0c7380,#4fc3d0);--on:light-dark(#fff,#04252a);--soft:light-dark(#e3f1f2,#1b333a);
@@ -61,7 +61,28 @@ body.kpo main{padding-bottom:330px}
 .gn.pk{margin:0 0 0 6px;background:var(--acc);color:var(--on)}.ptrow{display:flex;align-items:center;gap:8px;margin:8px 0 0}.ptrow>small{flex:none;color:var(--sub);font-size:12px}.ptrow .seg{flex:1;margin:0}.ptrow .seg button{padding-left:1px;padding-right:1px;font-size:13.5px;white-space:nowrap;letter-spacing:-.02em}.ptrow+.ptrow{margin-top:6px}#bxRow .seg{flex-wrap:wrap}#bxRow .seg button{white-space:normal;flex:1 1 auto;min-width:4.5em}
 .tile.lo .tp{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:3px;align-items:center;justify-items:center;align-content:center}.tile.lo .tp>svg:not(.pi){grid-area:1/1}.tile.lo .tp>b{grid-area:1/2/3/3}.tile.lo .tp .pi{position:static;grid-area:2/1;width:10px;height:10px;margin-top:1px}
 .tiles.xl,.tiles.dl{display:block}.xr.m1{grid-template-columns:minmax(0,1fr)}.tiles.dl .xn{grid-template-columns:60px 34px minmax(0,1fr);gap:7px}.xd{display:grid;place-items:center;color:var(--ink)}.xd svg{height:46px;width:32px}.tiles.dl .xn b{font-size:15.5px;display:flex;align-items:center;gap:3px}.tiles.dl .xn b .sy{width:1.15em;height:1.15em}.tiles .xn b .vh{font-size:0;width:0;margin-left:-3px}.xgo{padding:0}.xgo button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;cursor:pointer}.xgo button span{flex:1;min-width:0}.xgo button::after{content:'';width:7px;height:7px;margin:0 4px 0 2px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);opacity:.6;flex:none}.xgo button[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}.xgo button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.xf{display:grid;gap:6px;margin:8px 0 2px}.xf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.xf .seg{margin:0}.xf .seg button{flex:1 1 auto;padding-left:6px;padding-right:6px;font-size:12.5px;white-space:nowrap}.xr[hidden],.xgp[hidden]{display:none}.xg{margin:12px 2px 5px;font-size:12.5px;color:var(--sub);font-weight:650}.xg small{margin-left:6px;font-weight:400}.xr{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;align-items:center;padding:7px 8px 7px 10px;margin:0 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.xr.ed{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}.xr.none{border-style:dashed}.xn{border:0;background:none;padding:0;margin:0;text-align:left;font:inherit;color:var(--ink);display:grid;grid-template-columns:60px minmax(0,1fr);gap:9px;align-items:center;min-width:0}.xn .xx{display:grid;gap:1px;min-width:0}.xt{width:60px;height:60px;object-fit:contain;border-radius:7px;background:#fff;display:grid;place-items:center;color:#777}.xt svg{height:42px;width:25px}.xn b{font-size:14px;overflow-wrap:anywhere}.xn span{font-size:12px;line-height:1.35;overflow-wrap:anywhere}.xn small{font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}.xr .tq{height:38px}.xnt{font-size:11.5px;color:var(--sub);margin:5px 2px 0;line-height:1.45;overflow-wrap:anywhere}.xin{margin:6px 2px 8px;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}.xin dt{color:var(--sub);font-size:11.5px;margin-top:5px}.xin dd{margin:0}
-</style><style id="ds-yb-css">
+</style><style id="ds-te-css">
+/* iPhone の上の霞みよけ(2026-12-26 持ち主「うえが霞んでる 総点検して、基本的に霞まないように」)。5つの現場アプリで同じ中身。
+   iOS 26 からは、ホーム画面のアプリの上のふちに、iPhone がぼかしをかける(題名の帯が白く霞む)。画面のいちばん上のまん中に
+   「動かない(fixed・sticky)・横いっぱい・高さ10pxより上・塗りつぶし(background-color)」の部品があるときだけ、ぼかしをやめて、時計の後ろをその色で塗る。
+   そこで、題名の帯と同じ色の細い帯 #tpe をいつも上に置く(高さ480px以下の横向きは、時計が出ないので置かない)。タブのバー(.rnav・#chips)が上に残っている間は、その下にかくれる(z-index が低い)。高さ1px では効かない */
+#tpe{display:none}
+@media(min-height:481px){html.tpe #tpe{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:3;background-color:var(--hd,var(--plate))}
+/* 題名の帯の中のボタンは上から10px(背の低い画面は6px)で始まる → 細い帯より手前に出して、かくれないようにする(題名の帯の位置・大きさは変えない)。
+   少し下へ動かした所ではボタンがまん中の上を通るが、iPhone は一度見つけた帯が残っている間は霞ませない(タブのバーがある画面の実機の写真で確かめた) */
+html.tpe header :is(.sbtn,button){position:relative;z-index:4}
+/* 外付けキーボードで上へ戻ったとき、欄が細い帯の下に入らないように(:where は、各アプリの上の余白の決まりを上書きしないため) */
+:where(html.tpe){scroll-padding-top:12px}}
+/* 現場一覧(左から出る板)は画面のまん中までで、横いっぱいではない → 出ている間は細い帯を手前に */
+html.tpe:has(#side.open,.dmenu:not([hidden])) #tpe{z-index:41}
+/* 配線器具拾いの背の低い画面: 組合せの箱を出している間は、タブのバーが上に残らず通りすぎるので、細い帯を手前に */
+@media(min-height:481px) and (max-height:620px){html.tpe:has(#vPick:not([hidden]) #tray .tray) #tpe{z-index:6}}
+/* iPad の横向き: 上に残るバーが横いっぱいでない → 細い帯を手前に出し、バーをその下(12px)に残す */
+@media(min-height:481px) and (min-width:1100px){html.tpe{--sat:12px}html.tpe:has(.rnav){scroll-padding-top:calc(var(--rnh) + 12px)}html.tpe #tpe{z-index:7}html.tpe .rnav{top:12px}html.tpe header :is(.sbtn,button){z-index:8}}
+@media print{html.tpe #tpe{display:none}}
+</style>
+<script id="ds-te">/* ホーム画面のアプリ(iPhone・iPad だけにある印)のときだけ使う */try{if(navigator.standalone===true)document.documentElement.classList.add('tpe')}catch(e){}</script>
+<style id="ds-yb-css">
 /* 開発者への要望(5つのアプリで同じ中身。ds-yb と組) */
 .yb-foot{display:flex;justify-content:center;margin:18px 0 0;padding:6px 12px 10px;clear:both}
 .yb-foot .yb-open{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;font-family:var(--font,inherit);font-size:.72rem;line-height:1.4;font-weight:500;color:var(--sub,#6f6e69);padding:5px 10px;border-radius:8px;text-decoration:underline;text-decoration-color:var(--line,#d6d3ca);text-underline-offset:3px;white-space:nowrap;max-width:100%}
@@ -102,7 +123,7 @@ body.kpo main{padding-bottom:330px}
 #ybDlg .yb-bt button[disabled]{opacity:.5;cursor:default}
 .yb-toast{position:fixed;left:50%;width:max-content;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--ink,#141413);color:var(--card,#fff);font-family:var(--font,inherit);font-size:.82rem;font-weight:700;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
 </style>
-</head><body><main>
+</head><body><div id="tpe" aria-hidden="true"></div><main>
 <style>
 header{display:flex;align-items:center;gap:12px;padding:16px 0 12px}header svg{width:40px;height:40px;flex:none}h1{font:400 25px/1.15 var(--serif);letter-spacing:.03em;margin:0;white-space:nowrap}
 #job{margin-left:auto;max-width:46%;min-width:0;display:flex;align-items:center;justify-content:flex-end;text-align:right;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;font-size:16px;border-radius:0;min-height:44px;color:var(--ink)}#job span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#job.un{color:var(--sub)}header h1{flex:none}@media (max-width:360px){header h1{font-size:21px}}#job::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:-5px 3px 0 9px;color:var(--sub)}
@@ -338,14 +359,16 @@ html:has(#vPick:not([hidden])){scroll-padding-top:calc(var(--sat) + 62px)}
 body.kpo #rlf,body.kpo #cmf{visibility:hidden}
 #rls{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.6);touch-action:none}
 body.rlo #rlw{position:fixed;z-index:7;inset:var(--sat) 0 env(safe-area-inset-bottom);margin:auto;width:min(100vw - 32px,620px);height:min(90dvh,calc(100dvh - var(--sat) - env(safe-area-inset-bottom) - 12px));display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-body.rlo #rlh{flex:none;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;border-bottom:1px solid var(--line)}#rlh h2{flex:1;min-width:0;margin:0;font-size:17px;line-height:1.25;outline:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rlh h2 small i{font-style:normal}@media (max-width:374px){#rlh h2 small i{font-size:0;letter-spacing:0}}#rlh h2 small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:600;color:var(--sub)}#rlx{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
+body.rlo #rlh{flex:none;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;border-bottom:1px solid var(--line)}#rlh h2{flex:1;min-width:0;margin:0;font-size:17px;line-height:1.25;outline:0;/* 長い名前は2行まで */overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;word-break:keep-all;overflow-wrap:anywhere}#rlx{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
 #rlb{flex:none;min-height:44px;min-width:64px;padding:0 12px;border-radius:6px;background:var(--soft);color:var(--acc);font-weight:700;font-size:15px}#rlb[aria-expanded=true]{background:var(--acc);color:var(--on)}#rle{flex:none;padding:0 8px 10px;border-bottom:1px solid var(--line)}#symS{display:none}#rle #symS{display:block;margin:8px 2px 0;font-size:13px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}#rle .fld{min-width:0}
 body.rlo #rows{flex:1 1 0;min-height:0;margin:0;border:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}body.rlo.kpo #rows{padding-bottom:330px}
 @media (max-width:859px){#gsel{display:none}}
 @media (max-height:480px){body.rlo.kpo #rlh,body.rlo.kpo #rle{display:none}body.rlo #rlw{height:calc(100dvh - var(--sat) - 16px - env(safe-area-inset-bottom))}}
 @media (min-width:860px){#rlk,#rlf{display:none}}/* 窓の中は少し狭いので、行の左右の余白を詰めて、下の段へ折り返す決まりも早めに効かせる(折れ方が変にならないように) */
-body.rlo #rows .li{padding-inline:8px}@media (max-width:389px){body.rlo .li .top{flex-wrap:wrap}body.rlo .li .top>div:not(.fcs):not(.step){flex:1 1 0}body.rlo .li .top>div:not(.fcs):not(.step):has(.sub,.gn){flex-basis:calc(100% - 60px)}body.rlo .li .top>.step{margin-left:auto}}@media (min-width:390px) and (max-width:429px){body.rlo .li .top:has(.sub~.sub){flex-wrap:wrap}body.rlo .li .top:has(.sub~.sub)>div:not(.fcs):not(.step){flex:1 1 calc(100% - 60px)}body.rlo .li .top:has(.sub~.sub)>.step{margin-left:auto}}
-@media (max-width:359px){#rlb{min-width:52px;padding:0 8px}#rlh h2 small{font-size:11.5px;letter-spacing:-.02em}#rlf{width:48px;height:48px;right:max(6px,env(safe-area-inset-right));bottom:calc(66px + var(--dk,0px) + env(safe-area-inset-bottom))}#cmf{width:50px;height:50px;left:max(6px,env(safe-area-inset-left));bottom:calc(66px + var(--dk,0px) + env(safe-area-inset-bottom))}}
+/* 行のシリーズ名(イメージ図とシンボルの上に小さく1行)。上の余白を使うので、行の高さはほとんど変わらない */
+.li:has(>.ser){padding-top:5px}.li .ser{container-type:inline-size;height:13px;margin-bottom:1px;line-height:13px;color:var(--sub);white-space:nowrap;overflow:hidden}.li .ser>span{display:block;font-size:11px;font-size:clamp(8px,calc(98cqi/var(--l)),11.5px)}
+body.rlo #rows .li{padding-inline:8px}@media (min-width:390px) and (max-width:429px){body.rlo .li .top:has(.sub){gap:4px}body.rlo .li .sub{font-size:11.5px}}@media (max-width:429px){body.rlo .li .top>div:has(>.sub) h3 .dfn{display:inline-block;width:min-content;font-size:10.5px;line-height:1.05;vertical-align:middle}}@media (max-width:389px){body.rlo .li .top{flex-wrap:wrap}body.rlo .li .top>div:not(.fcs):not(.step){flex:1 1 0}body.rlo .li .top>div:not(.fcs):not(.step):has(.sub,.gn){flex-basis:calc(100% - 60px)}body.rlo .li .top>.step{margin-left:auto}}
+@media (max-width:359px){#rlb{min-width:52px;padding:0 8px}#rlf{width:48px;height:48px;right:max(6px,env(safe-area-inset-right));bottom:calc(66px + var(--dk,0px) + env(safe-area-inset-bottom))}#cmf{width:50px;height:50px;left:max(6px,env(safe-area-inset-left));bottom:calc(66px + var(--dk,0px) + env(safe-area-inset-bottom))}}
 /* 1列の画面では、下に表を出さない。マークの中だけ(持ち主「下の拾い出し表は消していいよ」) */@media (max-width:859px){body:not(.rlo) #rlp{display:none}}
 #plC .fld small{white-space:nowrap;overflow:hidden}
 /* Chrome は描き直すたびに見ている位置を20pxほど動かすことがある(数量を決めるたびにずれる)。iPhone と同じく動かさない */
@@ -404,7 +427,7 @@ html{overflow-anchor:none}
 .sbt{display:inline-grid;align-items:end;vertical-align:middle;line-height:1;margin:0 3px}.sbt i{font-style:normal}.stl{display:flex;flex-direction:column;align-items:center;padding-bottom:1px;min-width:0}.stl b{font-weight:700;line-height:1.04;white-space:nowrap}.stb{grid-column:1/-1;box-sizing:border-box;margin:0 -1px;border:1.3px solid currentColor;display:flex;align-items:flex-end}.stc{flex:1 1 0;min-width:0}.sts{height:var(--q);display:grid;place-items:center}.sts .cgl{width:var(--g);height:var(--g)}.sts.bl::after{content:' ';width:calc(var(--g) - 2px);height:calc(var(--g) - 4px);border:1.2px solid currentColor;box-sizing:border-box}.sts.em{background:color-mix(in srgb,currentColor 22%,transparent)}
 .sbx{display:inline-grid;margin:0 1px;vertical-align:middle;line-height:1}.sbx i{font-style:normal}.sl{align-self:end;display:flex;flex-direction:column;align-items:center;padding-bottom:1px;min-width:0}.sl b{font-weight:700;line-height:1.04;white-space:nowrap}.sbx>.sc{box-sizing:border-box;display:grid;place-items:end center;padding-bottom:1px}.sbx>.sc.x{border-left:1px solid color-mix(in srgb,currentColor 40%,transparent)}.sbx>.sc.y{border-top:1px solid color-mix(in srgb,currentColor 40%,transparent)}.sbx>.sc.bl{padding:3px 4px;place-items:stretch}.sbx>.sc.bl::after{content:' ';border:1.2px solid currentColor}.sbx>.sc.em{background:color-mix(in srgb,currentColor 22%,transparent)}.cgl{display:block;width:var(--g,1.12em);height:var(--g,1.12em)}.sf{box-sizing:border-box;border:1.5px solid currentColor;margin:-1px;pointer-events:none}.cb .cbs{grid-area:1/3/span 2;display:flex}#tray .cbx .tmsg{margin:0;font-size:12px;line-height:1.35}.cbx .rob{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;min-height:40px;padding:4px 10px;text-align:left}.cbx .rob small{grid-column:1;line-height:1.2}.cbx .rob span{grid-column:1;min-width:0;line-height:1.25;white-space:normal;word-break:keep-all;font-size:13px}#tray .tmsg{margin:0 0 8px}
 body:not(.kpo) .toast{bottom:calc(76px + var(--dk,0px) + env(safe-area-inset-bottom))}@media (max-width:859px){body:not(.kpo):not(.rlo):has(#vPick:not([hidden])) .toast{bottom:calc(140px + var(--dk,0px) + env(safe-area-inset-bottom))}}
-.li .top:has(.sbt){padding-bottom:6px}.sbw{display:flex;gap:4px 10px;align-items:center;margin:0 2px 8px!important}.sbw>span:first-child{flex:none;max-width:62%}.sbw>span+span{min-width:0}.li .top>div:has(>h3>.sbt){display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.li .top>div:has(>h3>.sbt)>h3{flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.li .top>div:has(>h3>.sbt)>h3 .dfn{margin:0}.li .top:has(>div>h3>.sbt){flex-wrap:wrap}.li .top>div:not(.fcs):not(.step):has(>h3>.sbt){min-width:min-content;flex:1 1 0}.li .top:has(>div>h3>.sbt)>.step{margin-left:auto}.li .top>div:has(>h3>.sbt)>.sub{flex:1 1 74px;font-size:12px;line-height:1.35}.li .sub,.li .sub .sg{overflow-wrap:break-word}.li .top>div:has(>h3>.sbt)>.sub{min-width:min-content}.li .top:has(.sbt) .fcs svg.pl{height:min(54px,calc(96px/var(--a)));width:min(calc(54px*var(--a)),96px)}
+.li .top:has(.sbt){padding-bottom:6px}.sbw{display:flex;gap:4px 10px;align-items:center;margin:0 2px 8px!important}.sbw>span:first-child{flex:none;max-width:62%}.sbw>span+span{min-width:0}.li .top>div:has(>h3>.sbt){display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.li .top>div:has(>h3>.sbt)>h3{flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.li .top>div:has(>h3>.sbt)>h3 .dfn{margin:0}.li .top:has(>div>h3>.sbt){flex-wrap:wrap}.li .top>div:not(.fcs):not(.step):has(>h3>.sbt){min-width:min-content;flex:1 1 0}.li .top:has(>div>h3>.sbt)>.step{margin-left:auto}.li .sub,.li .sub .sg{overflow-wrap:break-word}.li .top>div:has(>h3>.sbt)>.sub{min-width:min-content}.li .top:has(.sbt) .fcs svg.pl{height:min(54px,calc(96px/var(--a)));width:min(calc(54px*var(--a)),96px)}
 @media (max-width:359px){#tray .tr1{gap:4px}#tray .tr1 .seg button{font-size:13px;padding:0 1px;white-space:nowrap}#tray .tr1 .tx{min-width:44px}#tray .row{gap:6px;grid-template-columns:minmax(0,auto) 60px minmax(0,1fr)}#tray .row .btn{padding:0 6px;font-size:14px}}
 @media (max-width:859px){#tray .tray{margin-inline:-16px;padding-inline:16px}}
 @media (min-width:860px){#tray{bottom:calc(56px + env(safe-area-inset-bottom))}}
@@ -592,10 +615,10 @@ var f=function(x){return x.replace(ZW,"").replace(/\u00a0/g," ")};e.clipboardDat
 window.DSPH={cut:cut,walk:walk};
 })();
 </script>
-<script src="spx.js?v=56"></script>
-<script src="floor.js?v=56"></script>
-<script src="amx.js?v=56"></script>
-<script src="mkx.js?v=56"></script>
+<script src="spx.js?v=57"></script>
+<script src="floor.js?v=57"></script>
+<script src="amx.js?v=57"></script>
+<script src="mkx.js?v=57"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1196,6 +1219,9 @@ wb=t=>{t=String(t??'');let o='';for(let i=0;i<t.length;i++){const c=t[i],p=t[i-1
 const noSer=r=>r.s?.length===1&&isSp(r.s[0])&&wpsw(r.k).includes(r.s[0]),serName=r=>{const s=ser(r.k);if(noSer(r))return s.m+' シリーズなし';const t=serT(r);return s.m+' '+s.n+(t?' '+t:'')},
 /* メーカー・シリーズの欄はいつもこの形(持ち主の例): 1行目=メーカー シリーズ、2行目=1字下げてプレート 色。1行目に入らない長いシリーズ名は、メーカーだけを1行目に(serFit) */
 serT=r=>{const s=ser(r.k);return[s.types.length>1?r.t:'',s.cols.length>1?r.c:'',r.m&&RXok(r.k)&&!isX(r.k)?'露出':''].filter(Boolean).join(' ')},
+/* 拾い出し表の行の名前: イメージ図とシンボルの上に1行。--l は文字の長さ(全角=1)で、1行に入る大きさに字を縮める(CSS の .ser) */
+serW=t=>+[...t].reduce((a,c)=>a+(c===' '?.35:/[ -~]/.test(c)?.64:1),0).toFixed(2),
+serR=r=>{const x=ser(r.k),n=noSer(r),t=[x.m,n?'シリーズなし':x.n,n?'':serT(r)].filter(Boolean).join(' ');return `<div class="ser" data-nph style="--l:${serW(t)}"><span>${esc(t)}</span></div>`},
 serH=r=>{const s=ser(r.k),n=noSer(r),t=n?'':serT(r);return `<span class="sg"><span class="sg sm">${wb(s.m)}</span> <span class="sg sn">${n?'シリーズなし':wb(s.n)}</span></span>${t?` <span class="sg st1">${wb(t)}</span>`:''}`},
 ser1H=r=>{const x=ser(r.k),c=colsOf(r.k,r.t);return [x.m,x.n,(x.types||[]).length>1?r.t:'',c.length>1||r.c==='標準'?'':CN[r.c]||r.c].filter(Boolean).map(v=>`<span class="sg">${wb(v)}</span>`).join(' ')},
 serFit=b=>{b.classList.remove('w2');b.style.fontSize='';const w=b.clientWidth,n=b.scrollWidth;if(!w||n<=w)return;const f=parseFloat(getComputedStyle(b).fontSize)*w/n*.995;if(f>=12.5)b.style.fontSize=f+'px';else b.classList.add('w2')};
@@ -1231,7 +1257,10 @@ pick(){
   if(xl)xfApply();phxFill();
   if(!mk)multi=null;/* 組合せ作成は、携帯では左下の丸いマーク(#cmf)、広い画面では一覧の上のボタン(#gsel) */$('cmf').hidden=!mk||!!multi;$('gsel').hidden=!mk||!!multi;$('gsel').innerHTML=mk&&!multi?`<button data-gn="1">＋ 組合せ作成</button>`:'';
   $('tray').innerHTML=multi&&mk?trayH():'';dkS();
-  $('rows').innerHTML=p?.rows.length?p.rows.map(r=>`<div class="li"><div class="top"><div class="fcs">${rowFc(r)}</div><div><h3>${labH(r.s,r.g,r.k)}${ptB(r.o)}${plB(r)}${r.dq&&ptG(r).some(g=>g.d)?' <small class="dfn" data-nph><span>組合せ数量に</span><wbr><span>差異あり</span></small>':RLE?' <small class="dfn" data-nph style="visibility:hidden" aria-hidden="true"><span>組合せ数量に</span><wbr><span>差異あり</span></small>':''}</h3>${r.s.length===1&&isSp(r.s[0])?`<div class="sub">${wb(SYM[r.s[0]][0])}</div>`:''}${!same(r,S.sel)||noSer(r)?`<div class="sub">${serH(r)}</div>`:''}</div><div class="step"><button data-d="-1" data-r="${r.id}" aria-label="数量を減らす">−</button><input readonly inputmode="none" data-q="${r.id}"${r.n>99999?' class="xlg"':r.n>9999?' class="lg"':''} value="${r.n}" aria-label="${esc(lab(r.s))}の数量(タップで入力)"><button data-d="1" data-r="${r.id}" aria-label="数量を増やす">＋</button></div></div>${merge([r]).map(x=>RLE&&(x.code||!x.nc)?prtE(x,r):prt(x,x.n,'',0,x.dd)).join('')}${spNote(r)}${rowBar(r)}</div>`).join(''):`<div class="empty">まだありません</div>`;$('lk1').innerHTML=lnk(S.sel.k);phxFill();rlDraw()},
+  /* メーカー・シリーズ・色は、全部の行が今選んでいるものと同じなら書かない。1行でも違えば、どの行にも書く(1行だけ書いていないと、書き忘れに見えるため)。「シリーズなし」の行もいつも名前が出るので、違う行に数える。
+     一度書いたら、その使用場所を見ている間(携帯は窓を閉じるまで)は消さない(行を消したとたんに全部の行が縮んで、見ていた所がずれるため) */
+  const mx=!!p&&(p.rows.some(r=>!same(r,S.sel)||noSer(r))||mxP===cur&&(RLO||rlM.matches));mxP=mx?cur:'';
+  $('rows').innerHTML=p?.rows.length?p.rows.map(r=>`<div class="li">${mx||noSer(r)?serR(r):''}<div class="top"><div class="fcs">${rowFc(r)}</div><div><h3>${labH(r.s,r.g,r.k)}${ptB(r.o)}${plB(r)}${r.dq&&ptG(r).some(g=>g.d)?' <small class="dfn" data-nph><span>組合せ数量に</span><wbr><span>差異あり</span></small>':RLE?' <small class="dfn" data-nph style="visibility:hidden" aria-hidden="true"><span>組合せ数量に</span><wbr><span>差異あり</span></small>':''}</h3>${r.s.length===1&&isSp(r.s[0])?`<div class="sub">${wb(SYM[r.s[0]][0])}</div>`:''}</div><div class="step"><button data-d="-1" data-r="${r.id}" aria-label="数量を減らす">−</button><input readonly inputmode="none" data-q="${r.id}"${r.n>99999?' class="xlg"':r.n>9999?' class="lg"':''} value="${r.n}" aria-label="${esc(lab(r.s))}の数量(タップで入力)"><button data-d="1" data-r="${r.id}" aria-label="数量を増やす">＋</button></div></div>${merge([r]).map(x=>RLE&&(x.code||!x.nc)?prtE(x,r):prt(x,x.n,'',0,x.dd)).join('')}${spNote(r)}${rowBar(r)}</div>`).join(''):`<div class="empty">まだありません</div>`;$('lk1').innerHTML=lnk(S.sel.k);phxFill();rlDraw()},
 sum(){
   if(PDFP&&PDFP.sig!==pdSig())pdOff();const sy=sumKd==='sy',R=S.places.flatMap(p=>p.rows),all=mergeS(R),na=R.filter(r=>{try{return partsR(r).some(x=>!x.code&&x.nc)}catch(e){return false}}).length;
   $('nums').innerHTML=[[S.places.filter(p=>p.rows.length).length,'使用場所'],[R.reduce((a,r)=>a+r.n,0),'箇所'],sy?[symS(R).length,'種類']:[all.length,'品目']].map(([a,b])=>`<div><small>${b}</small><b>${a}</b></div>`).join('');
@@ -1386,10 +1415,10 @@ const dkS=()=>{let r=$('tray').getBoundingClientRect();const n=$('nav').getBound
 /* 使用場所のタブが画面の上でふさぐ高さ(残さない画面では0)と、止まっている間の印(.stk) */
 const chS=()=>{const c=$('chips');return getComputedStyle(c).position==='sticky'?c.offsetHeight:0},chK=()=>{const c=$('chips');c.classList.toggle('stk',scrollY>0&&!!chS()&&c.getBoundingClientRect().top<=(parseFloat(getComputedStyle(c).top)||0)+.5)};addEventListener('scroll',chK,{passive:true});addEventListener('resize',chK);
 /* ---- 拾い出し表の丸いマーク(携帯だけ) ---- */
-let RLO=false,rlC='',rlA=null,rlX=0,rlY=0,rlT=-1e4,rlS=0,rlW=0;const rlM=matchMedia('(min-width:860px)');
+let mxP='';/* 名前を書いている使用場所(render の mx) */let RLO=false,rlC='',rlA=null,rlX=0,rlY=0,rlT=-1e4,rlS=0,rlW=0;const rlM=matchMedia('(min-width:860px)');
 function rlDraw(){const p=P(),k=p?.rows.length||0;$('rlg').hidden=!k;const n=p?p.rows.reduce((a,r)=>a+r.n,0):0,t=k?`${k}行・${n}箇所`:''/* 「箇所」は集計の画面の「箇所」と同じ数 */,f=$('rlf');
   $('rln').textContent=k?k>99?'99+':k:'';f.classList.toggle('z',!k);f.setAttribute('aria-label',`拾い出し表を開く(${t||'まだありません'})`);
-  $('rlT').innerHTML=esc(p?plName(p):'使用場所1')+`<small>${t?'<i>拾い出し表　</i>'+t:'拾い出し表'}</small>`;
+  $('rlT').innerHTML=esc(p?plName(p):'使用場所1')+'<span class="vh"> 拾い出し表</span>';
   /* 足したときだけ、マークが一度ふくらむ(どこに入ったか分かるように) */
   const [c0,n0]=rlC.split('|');rlC=(p?.id||'')+'|'+n;if(c0===(p?.id||'')&&n>+n0&&!RLO&&!rmo())f.animate([{transform:'scale(1)'},{transform:'scale(1.28)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})}
 /* 開いている間は、うしろの部品を押せない・読み上げないようにする */
@@ -1400,7 +1429,7 @@ function rlMove(out,end){const w=$('rlw'),a=w.getBoundingClientRect(),f=$('rlf')
   $('rls').animate([{opacity:0},{opacity:1}],{duration:o.duration,direction:o.direction});rlA=w.animate(k,o);if(end){let d=0;const g=()=>{if(!d){d=1;end()}};rlA.onfinish=g;rlA.oncancel=g;setTimeout(g,o.duration+80)}}
 /* マーク・×・外側を二重に押したとき、2回目が、同じ場所に出てきた「＋」やマークに当たらないようにする */
 const rlTap=e=>{if(e.detail){rlX=e.clientX;rlY=e.clientY;rlT=performance.now()}},rlTw=()=>{const e=window.event;if(e?.type==='click')rlTap(e)};document.addEventListener('click',e=>{if(e.detail&&performance.now()-rlT<450&&Math.hypot(e.clientX-rlX,e.clientY-rlY)<30){e.preventDefault();e.stopImmediatePropagation()}},true);
-function rlOpen(now){if(RLO||!ready||rlM.matches||view!=='pick')return;if(KP.on&&!now)kpDone();rlDraw();rlS=chY();if(rlS!==scrollY)scrollTo(0,rlS);rlW=innerWidth;RLO=true;document.body.classList.add('rlo');$('rls').hidden=$('rlh').hidden=false;rlIn(true);const w=$('rlw');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','rlT');$('rows').scrollTop=0;$('rlT').focus({preventScroll:true});if(!now)rlMove()}
+function rlOpen(now){if(RLO||!ready||rlM.matches||view!=='pick')return;if(KP.on&&!now)kpDone();if(mxP)render();/* 前に開いたときの名前を残さない */rlDraw();rlS=chY();if(rlS!==scrollY)scrollTo(0,rlS);rlW=innerWidth;RLO=true;document.body.classList.add('rlo');$('rls').hidden=$('rlh').hidden=false;rlIn(true);const w=$('rlw');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','rlT');$('rows').scrollTop=0;$('rlT').focus({preventScroll:true});if(!now)rlMove()}
 function rlOff(){rlA=null;rlEd(false);document.body.classList.remove('rlo');$('rls').hidden=$('rlh').hidden=true;const w=$('rlw');w.style.transformOrigin='';w.style.pointerEvents='';for(const a of ['role','aria-modal','aria-labelledby'])w.removeAttribute(a);rlIn(false);/* 窓を開く前に見ていた位置へ。開いている間に向きを変えたときは戻さず、Chrome が覚えた基準だけ捨てさせる(縦に戻したときに飛ぶため) */if(innerWidth===rlW){if(scrollY!==rlS)scrollTo(0,rlS)}else requestAnimationFrame(()=>scrollBy(0,scrollY?-1:1))}
 function rlClose(now){if(!RLO)return;if(KP.on&&!now)kpDone();RLO=false;$('rlw').style.pointerEvents='none';const e=()=>{if(RLO)return;rlOff();if(!now){$('rlf').focus({preventScroll:true});if(!rmo())$('rlf').animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}};now?e():rlMove(1,e)}
 /* 「編集」: 記号の入力を出す・しまう。広い画面では、入力は今までどおり一覧の上に置く */
@@ -1410,7 +1439,7 @@ $('rlb').onclick=e=>{rlTap(e);if(KP.on)kpDone();rlEd(!RLE)};$('rlq').onclick=e=>
 const rlSee=id=>{const w=$('rows'),i=RLO&&w.querySelector(`[data-q="${id}"]`)?.closest('.li'),v=window.visualViewport;if(!i)return;const a=w.getBoundingClientRect(),b=i.getBoundingClientRect();if(b.top<a.top-1||b.bottom>Math.min(a.bottom,v?v.offsetTop+v.height:innerHeight,KP.on?$('kp').getBoundingClientRect().top:1e9)+1)w.scrollTop+=b.top-a.top};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RLO&&!KP.on&&$('dlg').hidden&&!e.defaultPrevented)rlClose()});
 /* 表が短くて動かないとき・見出しに触れたときに、うしろの画面が動かないように */
-$('rlw').addEventListener('touchmove',e=>{if(RLO&&e.touches.length<2&&(!e.target.closest('#rows')||$('rows').scrollHeight<=$('rows').clientHeight))e.preventDefault()},{passive:false});for(const i of ['kp','toast'])$(i).addEventListener('touchmove',e=>{if(RLO&&e.touches.length<2)e.preventDefault()},{passive:false});
+let rlTY=0;const rlOut=()=>{const b=$('rows').getBoundingClientRect();return rlTY<b.top+1||rlTY>b.bottom-1};/* 表のふちちょうども外と見る */$('rlw').addEventListener('touchstart',e=>{rlTY=e.touches[0].clientY},{passive:true});$('rlw').addEventListener('touchmove',e=>{if(RLO&&e.touches.length<2&&(!e.target.closest('#rows')||rlOut()||$('rows').scrollHeight<=$('rows').clientHeight))e.preventDefault()},{passive:false});for(const i of ['kp','toast'])$(i).addEventListener('touchmove',e=>{if(RLO&&e.touches.length<2)e.preventDefault()},{passive:false});
 /* タブを押したら、いつもいちばん上(最初に写る画面)へ戻す(持ち主「タブページを入れ替えたときは1番上の最初写る画面に戻る」「上に戻るためにスクロールするの面倒やから、ショートカット的な感じでも使える」)。今いるタブをもう一度押しても戻る */
 /* 向きを変えると(横向きではタブを残さない)、Android の Chrome は上に残したタブを基準に画面を合わせ直して一番上へ飛ぶ。タブのすぐ下に見えていた部品を覚えておき、同じ高さへ戻す */
 let chA=[],chT=0;const chM=matchMedia('(min-height:481px)');addEventListener('scroll',()=>{clearTimeout(chT);chT=setTimeout(()=>{if(RLO)return;chA=[];if(view!=='pick'||scrollY<2)return;const y=chS();let e=document.elementsFromPoint(innerWidth/2,y+24).find(x=>x.closest('#vPick')&&!x.closest('#chips,#tray'));for(;e&&e.id!=='vPick';e=e.parentElement)chA.push([e,e.getBoundingClientRect().top-y])},120)},{passive:true});
